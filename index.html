@@ -1,0 +1,3991 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Dot &amp; Ink — Bullet Journal</title>
+
+  <!-- iOS Full-Screen Home Screen App Meta Tags -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" id="ios-status-bar" />
+  <meta name="apple-mobile-web-app-title" content="Dot & Ink" />
+  <meta name="theme-color" content="#FAF7F2" id="theme-color-meta" />
+  <meta name="format-detection" content="telephone=no" />
+
+  <!-- Inline URL-Encoded SVG App Icon (Zero External Dependencies) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='42' fill='%23FAF7F2'/%3E%3Crect x='14' y='14' width='152' height='152' rx='30' fill='none' stroke='%23E6DFD3' stroke-width='4'/%3E%3Ccircle cx='62' cy='62' r='12' fill='%231F1E1C'/%3E%3Ccircle cx='118' cy='62' r='12' fill='%23C85A3F'/%3E%3Ccircle cx='62' cy='118' r='12' fill='%234F775A'/%3E%3Ccircle cx='118' cy='118' r='12' fill='%231F1E1C'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='42' fill='%23FAF7F2'/%3E%3Crect x='14' y='14' width='152' height='152' rx='30' fill='none' stroke='%23E6DFD3' stroke-width='4'/%3E%3Ccircle cx='62' cy='62' r='12' fill='%231F1E1C'/%3E%3Ccircle cx='118' cy='62' r='12' fill='%23C85A3F'/%3E%3Ccircle cx='62' cy='118' r='12' fill='%234F775A'/%3E%3Ccircle cx='118' cy='118' r='12' fill='%231F1E1C'/%3E%3C/svg%3E" />
+
+  <style>
+    /* =====================================================================
+       1. DESIGN TOKENS — Japanese Stationery / Leuchtturm1917 Aesthetic
+       ===================================================================== */
+    :root {
+      --bg-outer: #EAE4DA;
+      --bg-paper: #FAF7F2;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #F1ECE3;
+      --bg-hover: #E9E2D7;
+      --border: #E5DDD0;
+      --border-soft: rgba(229, 221, 208, 0.7);
+      --dot-color: #D7CEC0;
+      --ink: #1F1E1C;
+      --ink-sec: #56524C;
+      --ink-muted: #6E6A63;
+      --ink-faint: #9B958B;
+
+      --accent: #C85A3F;
+      --accent-soft: rgba(200, 90, 63, 0.12);
+      --accent-border: rgba(200, 90, 63, 0.35);
+      --sage: #4F775A;
+      --sage-soft: rgba(79, 119, 90, 0.13);
+      --ochre: #C48B28;
+      --ochre-soft: rgba(196, 139, 40, 0.14);
+      --tag-bg: rgba(72, 107, 138, 0.11);
+      --tag-ink: #385975;
+
+      --backdrop: rgba(31, 30, 28, 0.42);
+      --shadow-sm: 0 1px 3px rgba(31, 30, 28, 0.06);
+      --shadow-md: 0 8px 24px rgba(31, 30, 28, 0.12);
+      --shadow-lg: 0 18px 48px rgba(31, 30, 28, 0.22);
+
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-lg: 18px;
+      --radius-xl: 26px;
+    }
+
+    html.dark {
+      --bg-outer: #0B0A09;
+      --bg-paper: #161513;
+      --bg-card: #211F1C;
+      --bg-subtle: #2A2723;
+      --bg-hover: #332F2A;
+      --border: #332F2A;
+      --border-soft: rgba(51, 47, 42, 0.8);
+      --dot-color: #34302B;
+      --ink: #F2EFE9;
+      --ink-sec: #C1BBB0;
+      --ink-muted: #9A9388;
+      --ink-faint: #6E685F;
+
+      --accent: #E0785E;
+      --accent-soft: rgba(224, 120, 94, 0.16);
+      --accent-border: rgba(224, 120, 94, 0.4);
+      --sage: #72A380;
+      --sage-soft: rgba(114, 163, 128, 0.18);
+      --ochre: #DFA848;
+      --ochre-soft: rgba(223, 168, 72, 0.18);
+      --tag-bg: rgba(109, 151, 188, 0.18);
+      --tag-ink: #8CB6DB;
+
+      --backdrop: rgba(0, 0, 0, 0.68);
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.42);
+      --shadow-lg: 0 20px 54px rgba(0, 0, 0, 0.65);
+    }
+
+    /* =====================================================================
+       2. RESET & BASE ERGONOMICS (iPhone Native Feel)
+       ===================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--bg-outer);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      overscroll-behavior-y: none;
+      overflow: hidden;
+    }
+
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    button {
+      font-family: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    /* Prevent iOS Safari zoom on input focus */
+    input, textarea, select {
+      font-family: inherit;
+      font-size: 16px;
+      color: var(--ink);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      outline: none;
+    }
+
+    input:focus, textarea:focus, select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .hidden { display: none !important; }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      border: 0;
+    }
+
+    .no-scrollbar {
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+
+    /* =====================================================================
+       3. APP SHELL & DOT-GRID PAPER CANVAS
+       ===================================================================== */
+    #app-shell {
+      position: relative;
+      width: 100%;
+      height: 100dvh;
+      background: var(--bg-paper);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    @media (min-width: 768px) {
+      #app-shell {
+        max-width: 430px;
+        height: 94dvh;
+        max-height: 890px;
+        border-radius: 34px;
+        border: 1px solid var(--border);
+        box-shadow: var(--shadow-lg);
+      }
+    }
+
+    .dot-grid-enabled #main-content {
+      background-image: radial-gradient(circle, var(--dot-color) 1.15px, transparent 1.15px);
+      background-size: 20px 20px;
+      background-position: 10px 10px;
+    }
+
+    /* Top Header */
+    .app-header {
+      flex-shrink: 0;
+      padding: max(10px, env(safe-area-inset-top)) 14px 10px;
+      background: color-mix(in srgb, var(--bg-paper) 92%, transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      z-index: 20;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: transform 0.14s ease;
+    }
+    .brand-btn:active { transform: scale(0.93); }
+
+    .header-titles { min-width: 0; }
+    .header-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 650;
+      letter-spacing: -0.015em;
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .header-subtitle {
+      margin: 1px 0 0;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.04em;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .sync-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--sage);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+    .sync-dot.syncing { background: var(--ochre); animation: pulse 1s infinite; }
+    .sync-dot.error { background: var(--accent); }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      min-width: 44px;
+      min-height: 44px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink-sec);
+      transition: background-color 0.15s ease, color 0.15s ease, transform 0.12s ease;
+    }
+    .icon-btn:active { background: var(--bg-subtle); transform: scale(0.94); }
+
+    /* Main Scrollable Canvas */
+    #main-content {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px 15px 28px;
+      position: relative;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    /* =====================================================================
+       4. QUICK CAPTURE BAR (Thumb-Reachable)
+       ===================================================================== */
+    #quick-capture-bar {
+      flex-shrink: 0;
+      position: relative;
+      background: color-mix(in srgb, var(--bg-paper) 95%, transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      padding: 8px 12px 9px;
+      z-index: 25;
+    }
+
+    .capture-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 7px;
+      overflow-x: auto;
+    }
+
+    .segmented-types {
+      display: inline-flex;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-soft);
+      border-radius: 11px;
+      padding: 2px;
+      flex-shrink: 0;
+    }
+
+    .type-pill {
+      padding: 6px 10px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-sec);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.15s ease;
+    }
+    .type-pill.active {
+      background: var(--bg-card);
+      color: var(--ink);
+      font-weight: 600;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .capture-modifiers {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .mini-chip {
+      min-height: 32px;
+      padding: 4px 9px;
+      border-radius: 10px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-sec);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .mini-chip:active { transform: scale(0.95); }
+    .mini-chip.active-priority {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
+      font-weight: 650;
+    }
+    .mini-chip.active-tag {
+      background: var(--tag-bg);
+      border-color: color-mix(in srgb, var(--tag-ink) 35%, transparent);
+      color: var(--tag-ink);
+      font-weight: 600;
+    }
+
+    .capture-context-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 7px;
+      overflow-x: auto;
+    }
+
+    .col-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    /* Live Hashtag Autocomplete Tray */
+    #hashtag-tray {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 2px 0 8px;
+      animation: fadeUp 0.15s ease-out;
+    }
+
+    .tray-tag-btn {
+      min-height: 32px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--tag-bg);
+      color: var(--tag-ink);
+      font-size: 12.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+      border: 1px solid transparent;
+    }
+    .tray-tag-btn:active { transform: scale(0.95); border-color: var(--tag-ink); }
+
+    /* Collection Selector Popover (Anchored above Quick Capture) */
+    #collection-popover {
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      bottom: calc(100% + 8px);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      padding: 8px;
+      z-index: 35;
+      max-height: 250px;
+      overflow-y: auto;
+      animation: fadeUp 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .popover-item {
+      width: 100%;
+      min-height: 42px;
+      padding: 8px 12px;
+      border-radius: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13.5px;
+      font-weight: 500;
+      text-align: left;
+    }
+    .popover-item:active, .popover-item.selected { background: var(--bg-subtle); }
+
+    .capture-form {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    #quick-capture-input {
+      flex: 1;
+      min-height: 44px;
+      padding: 9px 13px;
+      border-radius: 15px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+    }
+
+    .send-btn {
+      min-width: 44px;
+      min-height: 44px;
+      border-radius: 15px;
+      background: var(--accent);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+    .send-btn:active { transform: scale(0.93); }
+
+    /* =====================================================================
+       5. BOTTOM TAB NAVIGATION BAR
+       ===================================================================== */
+    .bottom-nav {
+      flex-shrink: 0;
+      background: color-mix(in srgb, var(--bg-card) 94%, transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      padding: 6px 8px max(8px, env(safe-area-inset-bottom));
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      z-index: 20;
+    }
+
+    .nav-tab {
+      min-height: 46px;
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      color: var(--ink-faint);
+      font-size: 10.5px;
+      font-weight: 500;
+      transition: color 0.15s ease, background-color 0.15s ease;
+    }
+    .nav-tab.active {
+      color: var(--accent);
+      font-weight: 650;
+    }
+    .nav-tab:active { background: var(--bg-subtle); }
+
+    /* =====================================================================
+       6. SPREAD HEADERS, FILTERS & CARDS
+       ===================================================================== */
+    .spread-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-arrow-btn {
+      min-width: 44px;
+      min-height: 44px;
+      border-radius: 13px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--ink-sec);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-sm);
+    }
+    .nav-arrow-btn:active { transform: scale(0.94); background: var(--bg-subtle); }
+
+    .date-pill-label {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 4px 10px;
+      border-radius: 14px;
+      cursor: pointer;
+    }
+    .date-pill-label:active { background: var(--bg-subtle); }
+
+    .date-main-line {
+      display: flex;
+      align-items: baseline;
+      gap: 7px;
+      font-family: var(--font-mono);
+    }
+    .date-weekday {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+    }
+    .date-day {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    .date-month {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--ink-sec);
+    }
+    .date-meta-line {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-muted);
+      margin-top: 1px;
+    }
+
+    .jump-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 650;
+      margin-bottom: 12px;
+    }
+    .jump-pill:active { transform: scale(0.96); }
+
+    /* Smart Migration Banner */
+    .migration-banner {
+      background: var(--bg-card);
+      border: 1px solid var(--accent-border);
+      border-radius: var(--radius-lg);
+      padding: 11px 12px;
+      margin-bottom: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .migration-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 17px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Filter Pills Row */
+    .filter-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      margin-bottom: 12px;
+      padding-bottom: 2px;
+    }
+
+    .filter-pill {
+      min-height: 34px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-sec);
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: all 0.15s ease;
+    }
+    .filter-pill.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--bg-paper);
+      font-weight: 600;
+    }
+
+    /* =====================================================================
+       7. BULLET ENTRY ROWS, HASHTAGS & COLLECTION BADGES
+       ===================================================================== */
+    .entries-list {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .entry-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 3px;
+      padding: 3px 6px 3px 4px;
+      border-radius: 13px;
+      transition: background-color 0.15s ease;
+      animation: fadeUp 0.18s ease-out;
+    }
+    .entry-row:hover { background: color-mix(in srgb, var(--bg-subtle) 65%, transparent); }
+    .entry-row.is-priority {
+      background: var(--accent-soft);
+      border-left: 3px solid var(--accent);
+      padding-left: 5px;
+    }
+
+    .signifier-col {
+      width: 14px;
+      padding-top: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1;
+      flex-shrink: 0;
+      user-select: none;
+    }
+
+    .bullet-btn {
+      min-width: 40px;
+      min-height: 44px;
+      margin-left: -3px;
+      border-radius: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink);
+      flex-shrink: 0;
+      transition: transform 0.14s ease;
+    }
+    .bullet-btn:active { transform: scale(0.86); }
+    .bullet-btn.pop { animation: popBullet 0.22s cubic-bezier(0.22, 1, 0.36, 1); }
+
+    .entry-body {
+      flex: 1;
+      min-width: 0;
+      min-height: 44px;
+      padding: 10px 4px 8px 0;
+      cursor: pointer;
+    }
+
+    .entry-text {
+      font-size: 15px;
+      line-height: 1.42;
+      color: var(--ink);
+      word-break: break-word;
+    }
+    .entry-text.done {
+      color: var(--ink-faint);
+      text-decoration: line-through;
+      text-decoration-color: color-mix(in srgb, var(--sage) 70%, transparent);
+    }
+    .entry-text.cancelled {
+      color: var(--ink-faint);
+      text-decoration: line-through;
+      opacity: 0.75;
+    }
+    .entry-text.moved {
+      color: var(--ink-muted);
+      font-style: italic;
+    }
+
+    /* Inline Clickable #hashtag Pill */
+    .inline-tag {
+      display: inline-block;
+      padding: 0.5px 6px;
+      margin: 0 1px;
+      border-radius: 6px;
+      background: var(--tag-bg);
+      color: var(--tag-ink);
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.35;
+      vertical-align: baseline;
+      text-decoration: none !important;
+      transition: transform 0.12s ease, opacity 0.12s ease;
+    }
+    .inline-tag:active { transform: scale(0.94); opacity: 0.85; }
+
+    /* Sub-meta row (Colour-coded collection badge + date/migration meta) */
+    .entry-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-top: 5px;
+    }
+
+    .col-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1.35;
+      max-width: 180px;
+      transition: transform 0.12s ease;
+    }
+    .col-badge:active { transform: scale(0.95); }
+    .col-badge span.col-badge-name {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .meta-tag {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--ink-muted);
+      background: var(--bg-subtle);
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+
+    .row-quick-btn {
+      align-self: center;
+      flex-shrink: 0;
+      min-height: 36px;
+      padding: 5px 9px;
+      border-radius: 10px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+    .row-quick-btn:active { transform: scale(0.94); }
+
+    /* =====================================================================
+       8. MONTHLY, FUTURE, INDEX & TAG VIEWS
+       ===================================================================== */
+    .segmented-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 3px;
+      margin-bottom: 14px;
+    }
+    .seg-btn {
+      min-height: 38px;
+      border-radius: 11px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--ink-sec);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+    .seg-btn.active {
+      background: var(--bg-card);
+      color: var(--ink);
+      font-weight: 650;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .cal-day-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 5px 0;
+      border-bottom: 1px solid var(--border-soft);
+    }
+    .cal-day-row.is-today {
+      background: var(--accent-soft);
+      margin: 2px -8px;
+      padding: 6px 8px;
+      border-radius: 12px;
+      border-bottom-color: transparent;
+    }
+
+    .cal-date-col {
+      width: 48px;
+      min-height: 38px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      flex-shrink: 0;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 13px 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .section-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin: 0 0 8px 2px;
+    }
+
+    /* Index Collections 2-Column Grid */
+    .collections-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .collection-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.14s ease;
+    }
+    .collection-card:active { transform: scale(0.97); }
+
+    .collection-card-bar { height: 6px; width: 100%; }
+    .collection-card-body {
+      padding: 11px 12px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .collection-card-title {
+      font-size: 14px;
+      font-weight: 650;
+      color: var(--ink);
+      line-height: 1.25;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .collection-card-meta {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-muted);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    /* Hashtag Cloud */
+    .tag-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .tag-cloud-pill {
+      min-height: 34px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--tag-ink);
+      box-shadow: var(--shadow-sm);
+    }
+    .tag-cloud-pill:active { transform: scale(0.95); background: var(--tag-bg); }
+    .tag-cloud-count {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--ink-muted);
+      background: var(--bg-subtle);
+      padding: 1px 6px;
+      border-radius: 999px;
+    }
+
+    /* Collection & Tag Spread Accent Banner */
+    .accent-header-card {
+      border-radius: var(--radius-lg);
+      padding: 13px 14px;
+      margin-bottom: 14px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 44px 20px;
+    }
+    .empty-icon {
+      width: 44px;
+      height: 44px;
+      margin: 0 auto 12px;
+      border-radius: 14px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 18px;
+      color: var(--ink-muted);
+    }
+
+    /* =====================================================================
+       9. BOTTOM SHEETS, MODALS, SWATCHES, TOGGLES & TOAST
+       ===================================================================== */
+    .sheet-backdrop {
+      position: absolute;
+      inset: 0;
+      background: var(--backdrop);
+      backdrop-filter: blur(3px);
+      -webkit-backdrop-filter: blur(3px);
+      z-index: 50;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+    .sheet-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .sheet-panel {
+      width: 100%;
+      max-height: 88%;
+      background: var(--bg-card);
+      border-top: 1px solid var(--border);
+      border-radius: 26px 26px 0 0;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      padding-bottom: max(12px, env(safe-area-inset-bottom));
+      transform: translateY(100%);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .sheet-backdrop.open .sheet-panel { transform: translateY(0); }
+
+    .sheet-panel.tall {
+      height: 92%;
+      max-height: 92%;
+      background: var(--bg-paper);
+    }
+
+    .sheet-handle {
+      flex-shrink: 0;
+      padding: 10px 0 4px;
+      display: flex;
+      justify-content: center;
+    }
+    .sheet-handle::after {
+      content: "";
+      width: 38px;
+      height: 4px;
+      border-radius: 999px;
+      background: var(--border);
+    }
+
+    .sheet-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 6px 18px 18px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    /* Buttons inside Sheets */
+    .btn {
+      min-height: 44px;
+      padding: 10px 14px;
+      border-radius: 13px;
+      font-size: 13.5px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--accent); color: #FFFFFF; }
+    .btn-soft { background: var(--bg-subtle); color: var(--ink); border: 1px solid var(--border); }
+    .btn-paper { background: var(--bg-paper); color: var(--ink); border: 1px solid var(--border); }
+    .btn-danger-soft { background: var(--accent-soft); color: var(--accent); }
+    .btn-full { width: 100%; }
+
+    /* 8-Colour Stationery Ink Swatch Grid */
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+    .swatch-btn {
+      min-height: 44px;
+      padding: 6px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--bg-paper);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--ink-sec);
+    }
+    .swatch-btn.selected {
+      border-color: var(--ink);
+      background: var(--bg-card);
+      color: var(--ink);
+      box-shadow: var(--shadow-sm);
+    }
+    .swatch-circle {
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+    }
+
+    /* Toggle Switch */
+    .toggle-track {
+      width: 46px;
+      height: 26px;
+      border-radius: 999px;
+      background: var(--border);
+      position: relative;
+      flex-shrink: 0;
+      transition: background-color 0.2s ease;
+    }
+    .toggle-track.on { background: var(--accent); }
+    .toggle-thumb {
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.22);
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .toggle-track.on .toggle-thumb { transform: translateX(20px); }
+
+    /* Toast */
+    #toast-wrap {
+      position: absolute;
+      left: 50%;
+      bottom: 84px;
+      transform: translateX(-50%);
+      width: calc(100% - 32px);
+      max-width: 360px;
+      display: flex;
+      justify-content: center;
+      pointer-events: none;
+      z-index: 80;
+    }
+
+    .toast {
+      pointer-events: auto;
+      background: var(--ink);
+      color: var(--bg-paper);
+      border-radius: 14px;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: var(--shadow-md);
+      animation: fadeUp 0.18s ease-out;
+    }
+    .toast-action {
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 12.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 4px 6px;
+    }
+
+    /* Code box for Apps Script Helper */
+    .script-pre {
+      margin: 8px 0 0;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--bg-paper);
+      border: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      line-height: 1.45;
+      color: var(--ink-sec);
+      overflow-x: auto;
+      white-space: pre;
+    }
+
+    /* Keyframes */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes popBullet {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.34); }
+      100% { transform: scale(1); }
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.35; }
+    }
+  </style>
+</head>
+<body class="dot-grid-enabled">
+
+  <div id="app-shell">
+    <!-- =================================================================
+         TOP HEADER BAR
+         ================================================================= -->
+    <header class="app-header">
+      <div class="header-left">
+        <button id="brand-home-btn" class="brand-btn" aria-label="Jump to Today">
+          <svg width="17" height="17" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+            <circle cx="5" cy="5" r="1.8" fill="var(--ink)" />
+            <circle cx="13" cy="5" r="1.8" fill="var(--accent)" />
+            <circle cx="5" cy="13" r="1.8" fill="var(--sage)" />
+            <circle cx="13" cy="13" r="1.8" fill="var(--ink)" />
+          </svg>
+        </button>
+        <div class="header-titles">
+          <h1 id="header-title" class="header-title">Daily Log</h1>
+          <p id="header-subtitle" class="header-subtitle">DOT &amp; INK</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button id="header-search-btn" class="icon-btn" aria-label="Search Journal">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="7.5"></circle>
+            <line x1="20" y1="20" x2="16.5" y2="16.5"></line>
+          </svg>
+        </button>
+        <button id="header-settings-btn" class="icon-btn" aria-label="Settings &amp; Sync">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- =================================================================
+         MAIN SCROLLABLE PAPER SPREAD
+         ================================================================= -->
+    <main id="main-content" class="no-scrollbar"></main>
+
+    <!-- =================================================================
+         THUMB-REACHABLE QUICK CAPTURE BAR
+         ================================================================= -->
+    <section id="quick-capture-bar" aria-label="Rapid Logging">
+      <!-- Floating Collection Selector Popover -->
+      <div id="collection-popover" class="hidden no-scrollbar"></div>
+
+      <!-- Row 1: Bullet Type Segmented Control + * Priority + # Quick Tag -->
+      <div class="capture-controls no-scrollbar">
+        <div class="segmented-types" role="group" aria-label="Entry Type">
+          <button type="button" class="type-pill" data-capture-type="task"><span style="font-family:var(--font-mono)">•</span> Task</button>
+          <button type="button" class="type-pill" data-capture-type="event"><span style="font-family:var(--font-mono)">○</span> Event</button>
+          <button type="button" class="type-pill" data-capture-type="note"><span style="font-family:var(--font-mono)">–</span> Note</button>
+        </div>
+
+        <div class="capture-modifiers">
+          <button type="button" id="capture-priority-btn" class="mini-chip" aria-pressed="false" title="Toggle Priority (*)">
+            <span style="font-family:var(--font-mono);font-weight:700">*</span>
+          </button>
+          <button type="button" id="capture-hash-btn" class="mini-chip" title="Insert #hashtag">
+            <span style="font-family:var(--font-mono);font-weight:700">#</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Row 2: Quick Collection Selector Pill (+ optional Tag Auto-Append pill) -->
+      <div class="capture-context-row no-scrollbar">
+        <button type="button" id="capture-collection-btn" class="mini-chip" aria-expanded="false">
+          <span class="col-dot" id="capture-col-dot" style="background:var(--ink-faint)"></span>
+          <span id="capture-col-label">No Collection</span>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
+
+        <button type="button" id="capture-autotag-btn" class="mini-chip active-tag hidden"></button>
+      </div>
+
+      <!-- Live Hashtag Autocomplete Tray (Appears on '#' or typing '#...') -->
+      <div id="hashtag-tray" class="hidden no-scrollbar"></div>
+
+      <!-- Row 3: Rapid Input + Send -->
+      <form id="quick-capture-form" class="capture-form" autocomplete="off">
+        <input id="quick-capture-input" type="text" placeholder="Rapid log... (. task, o event, - note, #tag)" enterkeyhint="send" />
+        <button type="submit" class="send-btn" aria-label="Log entry">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="19" x2="12" y2="5"></line>
+            <polyline points="5 12 12 5 19 12"></polyline>
+          </svg>
+        </button>
+      </form>
+    </section>
+
+    <!-- =================================================================
+         BOTTOM NAVIGATION BAR (4 Core Spreads)
+         ================================================================= -->
+    <nav class="bottom-nav" aria-label="Journal Spreads">
+      <button type="button" class="nav-tab" data-nav="daily">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="4" y="4" width="16" height="16" rx="3"></rect>
+          <circle cx="9" cy="10" r="1.1" fill="currentColor" stroke="none"></circle>
+          <line x1="12.5" y1="10" x2="16" y2="10"></line>
+          <circle cx="9" cy="14" r="1.1" fill="currentColor" stroke="none"></circle>
+          <line x1="12.5" y1="14" x2="16" y2="14"></line>
+        </svg>
+        <span>Daily</span>
+      </button>
+
+      <button type="button" class="nav-tab" data-nav="monthly">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="4" width="18" height="17" rx="3"></rect>
+          <line x1="3" y1="9.5" x2="21" y2="9.5"></line>
+          <line x1="8" y1="2.5" x2="8" y2="5.5"></line>
+          <line x1="16" y1="2.5" x2="16" y2="5.5"></line>
+        </svg>
+        <span>Monthly</span>
+      </button>
+
+      <button type="button" class="nav-tab" data-nav="future">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="5" y1="6" x2="5" y2="18"></line>
+          <path d="M8.5 12h10.5"></path>
+          <path d="M14 7l5 5-5 5"></path>
+        </svg>
+        <span>Future</span>
+      </button>
+
+      <button type="button" class="nav-tab" data-nav="index">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+          <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+          <line x1="9" y1="7.5" x2="15.5" y2="7.5"></line>
+          <line x1="9" y1="11.5" x2="15.5" y2="11.5"></line>
+        </svg>
+        <span>Index</span>
+      </button>
+    </nav>
+
+    <!-- =================================================================
+         FLOATING TOAST & REUSABLE iOS BOTTOM SHEETS
+         ================================================================= -->
+    <div id="toast-wrap"></div>
+
+    <div id="sheet-backdrop" class="sheet-backdrop" aria-hidden="true">
+      <div id="sheet-panel" class="sheet-panel">
+        <div class="sheet-handle"></div>
+        <div id="sheet-body" class="sheet-scroll no-scrollbar"></div>
+      </div>
+    </div>
+
+    <input type="file" id="json-import-input" accept=".json,application/json" class="hidden" />
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ===================================================================
+         1. CURATED 8-COLOUR STATIONERY INK PALETTE
+         =================================================================== */
+      const INK_PALETTE = [
+        { id: 'terracotta', name: 'Terracotta', hex: '#C85A3F', darkHex: '#E0785E', tintL: 'rgba(200,90,63,0.12)', tintD: 'rgba(224,120,94,0.20)' },
+        { id: 'sage',       name: 'Sage',       hex: '#4F775A', darkHex: '#72A380', tintL: 'rgba(79,119,90,0.13)', tintD: 'rgba(114,163,128,0.20)' },
+        { id: 'slate',      name: 'Slate',      hex: '#486B8A', darkHex: '#6D97BC', tintL: 'rgba(72,107,138,0.13)', tintD: 'rgba(109,151,188,0.21)' },
+        { id: 'ochre',      name: 'Ochre',      hex: '#C48B28', darkHex: '#DFA848', tintL: 'rgba(196,139,40,0.14)', tintD: 'rgba(223,168,72,0.21)' },
+        { id: 'plum',       name: 'Plum',       hex: '#7D5378', darkHex: '#A87CA2', tintL: 'rgba(125,83,120,0.13)', tintD: 'rgba(168,124,162,0.22)' },
+        { id: 'teal',       name: 'Teal',       hex: '#357A7B', darkHex: '#58A4A6', tintL: 'rgba(53,122,123,0.13)', tintD: 'rgba(88,164,166,0.21)' },
+        { id: 'rose',       name: 'Rose',       hex: '#B85D70', darkHex: '#D68193', tintL: 'rgba(184,93,112,0.13)', tintD: 'rgba(214,129,147,0.21)' },
+        { id: 'charcoal',   name: 'Charcoal',   hex: '#555552', darkHex: '#94948F', tintL: 'rgba(85,85,82,0.12)',  tintD: 'rgba(148,148,143,0.20)' }
+      ];
+
+      function getPaletteColor(colorId) {
+        return INK_PALETTE.find(c => c.id === colorId) || INK_PALETTE[0];
+      }
+
+      function getColorStyles(colorId) {
+        const c = getPaletteColor(colorId);
+        const isDark = state.settings.theme === 'dark';
+        return {
+          ink: isDark ? c.darkHex : c.hex,
+          tint: isDark ? c.tintD : c.tintL,
+          name: c.name,
+          id: c.id
+        };
+      }
+
+      /* ===================================================================
+         2. DATE, STRING & UNICODE HASHTAG UTILITIES
+         =================================================================== */
+      const WEEKDAYS_SHORT = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
+      const WEEKDAYS_ONE   = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
+      const MONTHS_SHORT   = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
+      const MONTHS_FULL    = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+
+      const HASHTAG_RE = /#([\p{L}\p{N}_-]+)/gu;
+
+      const pad2 = n => String(n).padStart(2, '0');
+      const toLocalDateStr = d => `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+      const toLocalMonthStr = d => `${d.getFullYear()}-${pad2(d.getMonth() + 1)}`;
+      const getTodayStr = () => toLocalDateStr(new Date());
+      const getCurrentMonthStr = () => toLocalMonthStr(new Date());
+
+      function parseLocalDate(str) {
+        const [y, m, d] = str.split('-').map(Number);
+        return new Date(y, m - 1, d);
+      }
+      function addDays(dateStr, delta) {
+        const d = parseLocalDate(dateStr);
+        d.setDate(d.getDate() + delta);
+        return toLocalDateStr(d);
+      }
+      function addMonths(monthStr, delta) {
+        const [y, m] = monthStr.split('-').map(Number);
+        return toLocalMonthStr(new Date(y, m - 1 + delta, 1));
+      }
+      function getDaysInMonth(monthStr) {
+        const [y, m] = monthStr.split('-').map(Number);
+        return new Date(y, m, 0).getDate();
+      }
+      function formatDailyHeader(dateStr) {
+        const d = parseLocalDate(dateStr);
+        return {
+          weekday: WEEKDAYS_SHORT[d.getDay()],
+          day: d.getDate(),
+          monthShort: MONTHS_SHORT[d.getMonth()],
+          year: d.getFullYear(),
+          full: `${WEEKDAYS_SHORT[d.getDay()]} ${d.getDate()} ${MONTHS_SHORT[d.getMonth()]}`
+        };
+      }
+      function formatShortDate(dateStr) {
+        const d = parseLocalDate(dateStr);
+        return `${MONTHS_SHORT[d.getMonth()]} ${d.getDate()}`;
+      }
+      function formatMonthTitle(monthStr) {
+        const [y, m] = monthStr.split('-').map(Number);
+        return `${MONTHS_FULL[m - 1]} ${y}`;
+      }
+      function formatMonthShort(monthStr) {
+        const [y, m] = monthStr.split('-').map(Number);
+        return `${MONTHS_SHORT[m - 1]} ${y}`;
+      }
+      function formatSyncTime(ts) {
+        if (!ts) return 'Never synced';
+        const diff = Math.floor((Date.now() - ts) / 1000);
+        if (diff < 30) return 'Synced just now';
+        if (diff < 3600) return `Synced ${Math.floor(diff / 60)}m ago`;
+        const d = new Date(ts);
+        return `Synced ${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
+      }
+      function escapeHtml(str) {
+        if (str === null || str === undefined) return '';
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+      function generateId() {
+        return 'bujo_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7);
+      }
+
+      /* Extract normalized lowercase hashtags from text */
+      function extractTags(text) {
+        if (!text) return [];
+        const found = new Set();
+        const re = new RegExp(HASHTAG_RE.source, 'gu');
+        let match;
+        while ((match = re.exec(text)) !== null) {
+          found.add(match[1].toLowerCase());
+        }
+        return Array.from(found);
+      }
+
+      /* Render entry text safely (XSS-proof) with clickable #hashtag pills */
+      function renderTextWithHashtags(text) {
+        if (!text) return '';
+        const re = new RegExp(HASHTAG_RE.source, 'gu');
+        let lastIndex = 0;
+        let out = '';
+        let match;
+
+        while ((match = re.exec(text)) !== null) {
+          if (match.index > lastIndex) {
+            out += escapeHtml(text.slice(lastIndex, match.index));
+          }
+          const rawTag = match[1];
+          const normTag = rawTag.toLowerCase();
+          out += `<button type="button" class="inline-tag" data-action="open-tag" data-tag="${escapeHtml(normTag)}" data-tag-display="${escapeHtml(rawTag)}">#${escapeHtml(rawTag)}</button>`;
+          lastIndex = re.lastIndex;
+        }
+        if (lastIndex < text.length) {
+          out += escapeHtml(text.slice(lastIndex));
+        }
+        return out;
+      }
+
+      /* Compute all active tags across the journal, sorted by frequency */
+      function getAllTagsWithStats(onlyOpen = false) {
+        const counts = new Map();
+        const display = new Map();
+
+        state.entries.forEach(entry => {
+          if (onlyOpen && !(entry.type === 'task' && entry.status === 'open')) return;
+          const re = new RegExp(HASHTAG_RE.source, 'gu');
+          const seenInEntry = new Set();
+          let match;
+          while ((match = re.exec(entry.text || '')) !== null) {
+            const raw = match[1];
+            const norm = raw.toLowerCase();
+            if (!seenInEntry.has(norm)) {
+              seenInEntry.add(norm);
+              counts.set(norm, (counts.get(norm) || 0) + 1);
+              if (!display.has(norm)) display.set(norm, raw);
+            }
+          }
+        });
+
+        return Array.from(counts.entries())
+          .map(([tag, count]) => ({ tag, display: display.get(tag) || tag, count }))
+          .sort((a, b) => b.count - a.count || a.tag.localeCompare(b.tag));
+      }
+
+      /* ===================================================================
+         3. AUTHENTIC BULLET JOURNAL SVG SIGNIFIERS
+         =================================================================== */
+      function getBulletSVG(type, status, size = 19) {
+        if (type === 'event') {
+          return `<svg width="${size}" height="${size}" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="4.6" stroke="currentColor" stroke-width="1.9"/></svg>`;
+        }
+        if (type === 'note') {
+          return `<svg width="${size}" height="${size}" viewBox="0 0 20 20" fill="none" aria-hidden="true"><line x1="5.2" y1="10" x2="14.8" y2="10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`;
+        }
+        switch (status) {
+          case 'completed':
+            return `<svg width="${size}" height="${size}" viewBox="0 0 20 20" fill="none" style="color:var(--sage)" aria-hidden="true"><line x1="5.8" y1="5.8" x2="14.2" y2="14.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><line x1="14.2" y1="5.8" x2="5.8" y2="14.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>`;
+          case 'migrated':
+            return `<svg width="${size}" height="${size}" viewBox="0 0 20 20" fill="none" style="color:var(--accent)" aria-hidden="true"><polyline points="7.5 5.5 13.2 10 7.5 14.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+          case 'scheduled':
+            return `<svg width="${size}" height="${size}" viewBox="0 0 20 20" fill="none" style="color:var(--ink-sec)" aria-hidden="true"><polyline points="12.5 5.5 6.8 10 12.5 14.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+          case 'cancelled':
+            return `<svg width="${size}" height="${size}" viewBox="0 0 20 20" fill="none" style="color:var(--ink-faint)" aria-hidden="true"><circle cx="10" cy="10" r="2.4" fill="currentColor" opacity="0.45"/><line x1="4.5" y1="10" x2="15.5" y2="10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>`;
+          default:
+            return `<svg width="${size}" height="${size}" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="3.2" fill="currentColor"/></svg>`;
+        }
+      }
+
+      /* ===================================================================
+         4. STATE, STARTER DATA & LOCALSTORAGE PERSISTENCE
+         =================================================================== */
+      const STORAGE_KEY = 'dot_and_ink_bujo_v2';
+      const LEGACY_KEY  = 'dot_and_ink_bujo_v1';
+
+      function createStarterState() {
+        const today = getTodayStr();
+        const yesterday = addDays(today, -1);
+        const curMonth = getCurrentMonthStr();
+        const nextMonth = addMonths(curMonth, 1);
+        const inTwoMonths = addMonths(curMonth, 2);
+        const now = Date.now();
+
+        const colIdeas = 'col_ideas';
+        const colWork  = 'col_work';
+        const colRead  = 'col_reading';
+
+        return {
+          version: 2,
+          updatedAt: now,
+          settings: {
+            theme: 'light',
+            dotGrid: true,
+            sync: { url: '', token: '', autoSync: false, lastSyncedAt: null }
+          },
+          collections: [
+            { id: colIdeas, title: 'Ideas',               colorId: 'ochre', createdAt: now - 60000 },
+            { id: colWork,  title: 'Work & Projects',     colorId: 'slate', createdAt: now - 50000 },
+            { id: colRead,  title: 'Reading & Watchlist', colorId: 'sage',  createdAt: now - 40000 }
+          ],
+          entries: [
+            {
+              id: generateId(),
+              scope: 'daily', date: yesterday, month: null, collectionId: null,
+              type: 'task', status: 'open',
+              text: 'Pick up dry cleaning & groceries #errands',
+              priority: false, inspiration: false, metaNote: null, createdAt: now - 86400000
+            },
+            {
+              id: generateId(),
+              scope: 'daily', date: today, month: null, collectionId: colWork,
+              type: 'task', status: 'open',
+              text: 'Finalize Q4 roadmap & send summary #work #focus',
+              priority: true, inspiration: false, metaNote: null, createdAt: now - 7200000
+            },
+            {
+              id: generateId(),
+              scope: 'daily', date: today, month: null, collectionId: null,
+              type: 'task', status: 'completed',
+              text: 'Morning coffee & 10-min daily reset #routine',
+              priority: false, inspiration: false, metaNote: null, createdAt: now - 5400000
+            },
+            {
+              id: generateId(),
+              scope: 'daily', date: today, month: null, collectionId: null,
+              type: 'event', status: 'open',
+              text: '18:30 — Dinner with family in Kowloon #family',
+              priority: false, inspiration: false, metaNote: null, createdAt: now - 3600000
+            },
+            {
+              id: generateId(),
+              scope: 'daily', date: today, month: null, collectionId: colIdeas,
+              type: 'note', status: 'open',
+              text: 'Minimalist morning photography walk along the harbour #靈感 #ideas',
+              priority: false, inspiration: true, metaNote: null, createdAt: now - 1800000
+            },
+            {
+              id: generateId(),
+              scope: 'monthly', date: null, month: curMonth, collectionId: colWork,
+              type: 'task', status: 'open',
+              text: 'Clean up inbox & archive completed docs #work',
+              priority: false, inspiration: false, metaNote: null, createdAt: now - 150000
+            },
+            {
+              id: generateId(),
+              scope: 'monthly', date: null, month: curMonth, collectionId: colRead,
+              type: 'task', status: 'open',
+              text: 'Finish reading The Bullet Journal Method #books',
+              priority: false, inspiration: false, metaNote: null, createdAt: now - 120000
+            },
+            {
+              id: generateId(),
+              scope: 'future', date: null, month: nextMonth, collectionId: null,
+              type: 'event', status: 'open',
+              text: 'Book winter weekend trip & check flights #travel',
+              priority: false, inspiration: false, metaNote: null, createdAt: now - 90000
+            },
+            {
+              id: generateId(),
+              scope: 'future', date: null, month: inTwoMonths, collectionId: null,
+              type: 'task', status: 'open',
+              text: 'Annual health checkup & renew subscriptions #health',
+              priority: false, inspiration: false, metaNote: null, createdAt: now - 80000
+            },
+            {
+              id: generateId(),
+              scope: 'collection', date: null, month: null, collectionId: colRead,
+              type: 'note', status: 'open',
+              text: 'Perfect Days — quiet Tokyo film for Sunday evening #watchlist',
+              priority: false, inspiration: false, metaNote: null, createdAt: now - 60000
+            }
+          ]
+        };
+      }
+
+      function normalizeState(raw) {
+        const base = createStarterState();
+        if (!raw || !Array.isArray(raw.entries) || !Array.isArray(raw.collections)) return base;
+
+        // Ensure every collection has a valid stationery ink colorId
+        const cols = raw.collections.map((c, idx) => ({
+          id: c.id || generateId(),
+          title: c.title || 'Untitled',
+          colorId: INK_PALETTE.some(p => p.id === c.colorId)
+            ? c.colorId
+            : INK_PALETTE[idx % INK_PALETTE.length].id,
+          createdAt: c.createdAt || Date.now()
+        }));
+
+        return {
+          version: 2,
+          updatedAt: raw.updatedAt || Date.now(),
+          settings: {
+            theme: raw.settings?.theme === 'dark' ? 'dark' : 'light',
+            dotGrid: raw.settings?.dotGrid !== false,
+            sync: {
+              url: raw.settings?.sync?.url || '',
+              token: raw.settings?.sync?.token || '',
+              autoSync: Boolean(raw.settings?.sync?.autoSync),
+              lastSyncedAt: raw.settings?.sync?.lastSyncedAt || null
+            }
+          },
+          collections: cols,
+          entries: raw.entries
+        };
+      }
+
+      function loadState() {
+        try {
+          const v2 = localStorage.getItem(STORAGE_KEY);
+          if (v2) return normalizeState(JSON.parse(v2));
+
+          // Seamless upgrade from v1 if present
+          const v1 = localStorage.getItem(LEGACY_KEY);
+          if (v1) {
+            const upgraded = normalizeState(JSON.parse(v1));
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(upgraded));
+            return upgraded;
+          }
+
+          const starter = createStarterState();
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(starter));
+          return starter;
+        } catch (err) {
+          console.error('Storage init fallback:', err);
+          return createStarterState();
+        }
+      }
+
+      let state = loadState();
+
+      const ui = {
+        view: 'daily', // 'daily' | 'monthly' | 'future' | 'index' | 'collection' | 'tag'
+        prevView: 'index',
+        selectedDate: getTodayStr(),
+        dailyFilter: 'all', // 'all' | 'open' | 'priority' | 'event' | 'note'
+        selectedMonth: getCurrentMonthStr(),
+        monthlyTab: 'calendar', // 'calendar' | 'tasks'
+        futureMonthsCount: 6,
+        activeCollectionId: null,
+        activeTag: null,
+        activeTagDisplay: null,
+        tagAutoAppend: true,
+        indexSearch: '',
+        indexTagOnlyOpen: false,
+        migrationDismissed: false,
+        captureType: 'task',
+        capturePriority: false,
+        captureCollectionId: null,
+        collectionPopoverOpen: false,
+        lastDeleted: null,
+        toastTimer: null,
+        syncStatus: 'idle', // 'idle' | 'syncing' | 'ok' | 'error'
+        syncError: '',
+        autoSyncTimer: null
+      };
+
+      function persistState(triggerSync = true) {
+        state.updatedAt = Date.now();
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (err) {
+          console.error(err);
+          showToast('Local storage full — export a JSON backup');
+        }
+        if (triggerSync && state.settings.sync.autoSync && state.settings.sync.url) {
+          scheduleAutoSyncPush();
+        }
+      }
+
+      /* ===================================================================
+         5. GOOGLE DRIVE SYNC ENGINE (Apps Script Web App Hook)
+         =================================================================== */
+      function getSyncablePayload() {
+        return {
+          version: state.version,
+          updatedAt: state.updatedAt,
+          collections: state.collections,
+          entries: state.entries
+        };
+      }
+
+      function scheduleAutoSyncPush() {
+        if (ui.autoSyncTimer) clearTimeout(ui.autoSyncTimer);
+        ui.autoSyncTimer = setTimeout(() => {
+          pushToGoogleDrive(true);
+        }, 2500);
+      }
+
+      async function pushToGoogleDrive(silent = false) {
+        const { url, token } = state.settings.sync;
+        if (!url) {
+          if (!silent) showToast('Add your Apps Script URL in Settings first');
+          return false;
+        }
+        ui.syncStatus = 'syncing';
+        ui.syncError = '';
+        updateHeaderSyncIndicator();
+
+        try {
+          const res = await fetch(url.trim(), {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({
+              action: 'push',
+              token: token || '',
+              data: getSyncablePayload()
+            })
+          });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const json = await res.json();
+          if (json && json.ok === false) throw new Error(json.error || 'Sync rejected');
+
+          state.settings.sync.lastSyncedAt = Date.now();
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          ui.syncStatus = 'ok';
+          updateHeaderSyncIndicator();
+          if (!silent) showToast('Pushed to Google Drive');
+          return true;
+        } catch (err) {
+          ui.syncStatus = 'error';
+          ui.syncError = err.message || 'Network or CORS error';
+          updateHeaderSyncIndicator();
+          if (!silent) showToast('Drive push failed: ' + ui.syncError);
+          return false;
+        }
+      }
+
+      async function pullFromGoogleDrive(silent = false) {
+        const { url, token } = state.settings.sync;
+        if (!url) {
+          if (!silent) showToast('Add your Apps Script URL in Settings first');
+          return false;
+        }
+        ui.syncStatus = 'syncing';
+        ui.syncError = '';
+        updateHeaderSyncIndicator();
+
+        try {
+          const res = await fetch(url.trim(), {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({
+              action: 'pull',
+              token: token || ''
+            })
+          });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const json = await res.json();
+          if (json && json.ok === false) throw new Error(json.error || 'Pull rejected');
+
+          const remote = json.data;
+          if (!remote || !Array.isArray(remote.entries)) {
+            ui.syncStatus = 'ok';
+            if (!silent) showToast('Drive file is empty — Push to initialize');
+            updateHeaderSyncIndicator();
+            return true;
+          }
+
+          // In silent auto-pull on boot, only overwrite if Drive copy is newer
+          if (silent && remote.updatedAt && remote.updatedAt <= state.updatedAt) {
+            state.settings.sync.lastSyncedAt = Date.now();
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            ui.syncStatus = 'ok';
+            updateHeaderSyncIndicator();
+            return true;
+          }
+
+          const merged = normalizeState({
+            ...remote,
+            settings: state.settings
+          });
+          merged.settings.sync.lastSyncedAt = Date.now();
+          state = merged;
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+
+          ui.syncStatus = 'ok';
+          render();
+          if (!silent) showToast(`Pulled ${state.entries.length} entries from Drive`);
+          return true;
+        } catch (err) {
+          ui.syncStatus = 'error';
+          ui.syncError = err.message || 'Network error';
+          updateHeaderSyncIndicator();
+          if (!silent) showToast('Drive pull failed: ' + ui.syncError);
+          return false;
+        }
+      }
+
+      /* ===================================================================
+         6. DOM REFERENCES & APPEARANCE
+         =================================================================== */
+      const mainEl = document.getElementById('main-content');
+      const headerTitle = document.getElementById('header-title');
+      const headerSubtitle = document.getElementById('header-subtitle');
+      const captureBar = document.getElementById('quick-capture-bar');
+      const captureForm = document.getElementById('quick-capture-form');
+      const captureInput = document.getElementById('quick-capture-input');
+      const capturePriorityBtn = document.getElementById('capture-priority-btn');
+      const captureHashBtn = document.getElementById('capture-hash-btn');
+      const captureColBtn = document.getElementById('capture-collection-btn');
+      const captureColDot = document.getElementById('capture-col-dot');
+      const captureColLabel = document.getElementById('capture-col-label');
+      const captureAutoTagBtn = document.getElementById('capture-autotag-btn');
+      const colPopover = document.getElementById('collection-popover');
+      const hashtagTray = document.getElementById('hashtag-tray');
+      const sheetBackdrop = document.getElementById('sheet-backdrop');
+      const sheetPanel = document.getElementById('sheet-panel');
+      const sheetBody = document.getElementById('sheet-body');
+      const toastWrap = document.getElementById('toast-wrap');
+      const jsonImportInput = document.getElementById('json-import-input');
+
+      function applyAppearance() {
+        const isDark = state.settings.theme === 'dark';
+        document.documentElement.classList.toggle('dark', isDark);
+        document.body.classList.toggle('dot-grid-enabled', state.settings.dotGrid);
+
+        const themeMeta = document.getElementById('theme-color-meta');
+        const iosStatus = document.getElementById('ios-status-bar');
+        if (themeMeta) themeMeta.setAttribute('content', isDark ? '#161513' : '#FAF7F2');
+        if (iosStatus) iosStatus.setAttribute('content', isDark ? 'black-translucent' : 'default');
+      }
+
+      function updateHeaderSyncIndicator() {
+        const dotEl = document.getElementById('header-sync-dot');
+        if (!dotEl) return;
+        dotEl.className = 'sync-dot' + (ui.syncStatus === 'syncing' ? ' syncing' : ui.syncStatus === 'error' ? ' error' : '');
+      }
+
+      function setHeader(title, subtitle) {
+        headerTitle.textContent = title;
+        const hasSync = Boolean(state.settings.sync.url);
+        headerSubtitle.innerHTML = `${hasSync ? `<span id="header-sync-dot" class="sync-dot ${ui.syncStatus === 'syncing' ? 'syncing' : ui.syncStatus === 'error' ? 'error' : ''}"></span>` : ''}<span>${escapeHtml(subtitle)}</span>`;
+      }
+
+      /* ===================================================================
+         7. TOAST NOTIFICATIONS (Undo Support)
+         =================================================================== */
+      function showToast(msg, actionLabel = null, onAction = null) {
+        if (ui.toastTimer) clearTimeout(ui.toastTimer);
+        toastWrap.innerHTML = `
+          <div class="toast">
+            <span>${escapeHtml(msg)}</span>
+            ${actionLabel ? `<button type="button" id="toast-action-btn" class="toast-action">${escapeHtml(actionLabel)}</button>` : ''}
+          </div>
+        `;
+        if (actionLabel && onAction) {
+          document.getElementById('toast-action-btn')?.addEventListener('click', () => {
+            onAction();
+            toastWrap.innerHTML = '';
+            clearTimeout(ui.toastTimer);
+          });
+        }
+        ui.toastTimer = setTimeout(() => { toastWrap.innerHTML = ''; }, actionLabel ? 4600 : 2500);
+      }
+
+      /* ===================================================================
+         8. CORE DATA MUTATIONS
+         =================================================================== */
+      function addEntry({ scope, date = null, month = null, collectionId = null, type = 'task', text, priority = false, inspiration = false, metaNote = null }) {
+        const clean = (text || '').trim();
+        if (!clean) return null;
+
+        const entry = {
+          id: generateId(),
+          scope,
+          date,
+          month,
+          collectionId: collectionId || null,
+          type,
+          status: 'open',
+          text: clean,
+          priority: Boolean(priority),
+          inspiration: Boolean(inspiration),
+          metaNote,
+          createdAt: Date.now()
+        };
+        state.entries.push(entry);
+        persistState(true);
+        return entry;
+      }
+
+      function updateEntry(id, patch) {
+        const idx = state.entries.findIndex(e => e.id === id);
+        if (idx === -1) return null;
+        state.entries[idx] = { ...state.entries[idx], ...patch };
+        persistState(true);
+        return state.entries[idx];
+      }
+
+      function deleteEntry(id) {
+        const idx = state.entries.findIndex(e => e.id === id);
+        if (idx === -1) return;
+        const removed = state.entries[idx];
+        ui.lastDeleted = { entry: removed, index: idx };
+        state.entries.splice(idx, 1);
+        persistState(true);
+        render();
+
+        showToast('Entry deleted', 'Undo', () => {
+          if (!ui.lastDeleted) return;
+          const { entry, index } = ui.lastDeleted;
+          state.entries.splice(Math.min(index, state.entries.length), 0, entry);
+          ui.lastDeleted = null;
+          persistState(true);
+          render();
+        });
+      }
+
+      function toggleTaskBullet(id, btnEl) {
+        const entry = state.entries.find(e => e.id === id);
+        if (!entry || entry.type !== 'task') return;
+        const nextStatus = entry.status === 'completed' ? 'open' : 'completed';
+        updateEntry(id, { status: nextStatus });
+        if (btnEl) btnEl.classList.add('pop');
+        setTimeout(() => render(), 130);
+      }
+
+      function migrateEntryToDate(id, targetDate, isScheduled = false) {
+        const orig = state.entries.find(e => e.id === id);
+        if (!orig) return;
+        const targetLabel = formatShortDate(targetDate);
+
+        updateEntry(id, {
+          status: isScheduled ? 'scheduled' : 'migrated',
+          metaNote: `→ ${targetLabel}`
+        });
+
+        let originLabel = null;
+        if (orig.scope === 'daily' && orig.date) originLabel = `from ${formatShortDate(orig.date)}`;
+        else if (orig.scope === 'monthly' && orig.month) originLabel = `from ${formatMonthShort(orig.month)}`;
+        else if (orig.scope === 'future') originLabel = 'from Future Log';
+
+        addEntry({
+          scope: 'daily',
+          date: targetDate,
+          collectionId: orig.collectionId,
+          type: orig.type,
+          text: orig.text,
+          priority: orig.priority,
+          inspiration: orig.inspiration,
+          metaNote: originLabel
+        });
+
+        showToast(`${isScheduled ? 'Scheduled' : 'Migrated'} to ${targetLabel}`);
+        render();
+      }
+
+      function migrateEntryToMonthTasks(id, targetMonth) {
+        const orig = state.entries.find(e => e.id === id);
+        if (!orig) return;
+
+        updateEntry(id, {
+          status: 'migrated',
+          metaNote: `→ ${formatMonthShort(targetMonth)}`
+        });
+
+        addEntry({
+          scope: 'monthly',
+          month: targetMonth,
+          collectionId: orig.collectionId,
+          type: orig.type,
+          text: orig.text,
+          priority: orig.priority,
+          inspiration: orig.inspiration,
+          metaNote: orig.scope === 'future' ? 'from Future Log' : null
+        });
+
+        showToast(`Pulled into ${formatMonthTitle(targetMonth)} Tasks`);
+        render();
+      }
+
+      function scheduleEntryToFuture(id, targetMonth) {
+        const orig = state.entries.find(e => e.id === id);
+        if (!orig) return;
+
+        updateEntry(id, {
+          status: 'scheduled',
+          metaNote: `→ Future ${formatMonthShort(targetMonth)}`
+        });
+
+        addEntry({
+          scope: 'future',
+          month: targetMonth,
+          collectionId: orig.collectionId,
+          type: orig.type,
+          text: orig.text,
+          priority: orig.priority,
+          inspiration: orig.inspiration,
+          metaNote: orig.date ? `from ${formatShortDate(orig.date)}` : null
+        });
+
+        showToast(`Scheduled to Future (${formatMonthShort(targetMonth)})`);
+        render();
+      }
+
+      function getOpenPastTasks() {
+        const today = getTodayStr();
+        return state.entries
+          .filter(e => e.scope === 'daily' && e.date && e.date < today && e.type === 'task' && e.status === 'open')
+          .sort((a, b) => a.date.localeCompare(b.date) || a.createdAt - b.createdAt);
+      }
+
+      function getCollectionById(id) {
+        return state.collections.find(c => c.id === id) || null;
+      }
+
+      /* ===================================================================
+         9. SHARED ENTRY ROW COMPONENT (With Collection Badge & #Hashtags)
+         =================================================================== */
+      function renderEntryRow(entry, opts = {}) {
+        const {
+          hideCollectionBadge = false,
+          showSpreadBadge = false,
+          showQuickToday = false,
+          showQuickChevron = false
+        } = opts;
+
+        const isDone = entry.type === 'task' && entry.status === 'completed';
+        const isCancelled = entry.type === 'task' && entry.status === 'cancelled';
+        const isMoved = entry.type === 'task' && (entry.status === 'migrated' || entry.status === 'scheduled');
+        const isPriorityActive = entry.priority && !isDone && !isCancelled && !isMoved;
+
+        const textStateClass = isDone ? 'done' : isCancelled ? 'cancelled' : isMoved ? 'moved' : '';
+
+        // Colour-coded collection pill
+        let colBadgeHtml = '';
+        if (!hideCollectionBadge && entry.collectionId) {
+          const col = getCollectionById(entry.collectionId);
+          if (col) {
+            const cs = getColorStyles(col.colorId);
+            colBadgeHtml = `
+              <button type="button" class="col-badge" data-action="open-collection" data-col-id="${col.id}" style="background:${cs.tint};color:${cs.ink}">
+                <span class="col-dot" style="background:${cs.ink}"></span>
+                <span class="col-badge-name">${escapeHtml(col.title)}</span>
+              </button>
+            `;
+          }
+        }
+
+        // Optional spread context badge (used inside Tag View, Collection View, Search)
+        let spreadBadgeHtml = '';
+        if (showSpreadBadge) {
+          let label = '';
+          if (entry.scope === 'daily' && entry.date) label = `Daily · ${formatShortDate(entry.date)}`;
+          else if (entry.scope === 'monthly' && entry.month) label = `Monthly · ${formatMonthShort(entry.month)}`;
+          else if (entry.scope === 'future' && entry.month) label = `Future · ${formatMonthShort(entry.month)}`;
+          else if (entry.scope === 'collection') label = 'Collection';
+          if (label) spreadBadgeHtml = `<span class="meta-tag">${escapeHtml(label)}</span>`;
+        }
+
+        const metaNoteHtml = entry.metaNote ? `<span class="meta-tag">${escapeHtml(entry.metaNote)}</span>` : '';
+        const hasMetaRow = colBadgeHtml || spreadBadgeHtml || metaNoteHtml;
+
+        return `
+          <div class="entry-row ${isPriorityActive ? 'is-priority' : ''}" data-entry-id="${entry.id}">
+            <div class="signifier-col">
+              ${entry.priority ? `<span style="color:var(--accent)" title="Priority">*</span>` : ''}
+              ${entry.inspiration ? `<span style="color:var(--ochre)" title="Inspiration">!</span>` : ''}
+            </div>
+
+            <button type="button" class="bullet-btn" data-action="toggle-bullet" data-id="${entry.id}" aria-label="${entry.type === 'task' ? 'Toggle completion' : 'Entry options'}">
+              ${getBulletSVG(entry.type, entry.status, 19)}
+            </button>
+
+            <div class="entry-body" role="button" tabindex="0" data-action="open-entry" data-id="${entry.id}">
+              <div class="entry-text ${textStateClass}">${renderTextWithHashtags(entry.text)}</div>
+              ${hasMetaRow ? `<div class="entry-meta-row">${colBadgeHtml}${spreadBadgeHtml}${metaNoteHtml}</div>` : ''}
+            </div>
+
+            ${showQuickToday && entry.type === 'task' && entry.status === 'open' ? `
+              <button type="button" class="row-quick-btn" data-action="quick-today" data-id="${entry.id}" title="Migrate to Today">&gt; Today</button>
+            ` : ''}
+
+            ${showQuickChevron && entry.status === 'open' ? `
+              <button type="button" class="icon-btn" style="min-width:38px;min-height:38px" data-action="open-entry" data-id="${entry.id}" aria-label="Migrate or Edit">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+              </button>
+            ` : ''}
+          </div>
+        `;
+      }
+
+      /* ===================================================================
+         10. VIEW RENDERERS (Daily, Monthly, Future, Index, Collection, Tag)
+         =================================================================== */
+
+      /* --- 10A. DAILY LOG --- */
+      function renderDailyView() {
+        const dInfo = formatDailyHeader(ui.selectedDate);
+        const today = getTodayStr();
+        const isToday = ui.selectedDate === today;
+
+        setHeader('Daily Log', `${dInfo.weekday} · ${dInfo.monthShort} ${dInfo.day}, ${dInfo.year}`);
+
+        const pastOpen = getOpenPastTasks();
+        const showBanner = isToday && pastOpen.length > 0 && !ui.migrationDismissed;
+
+        const dayEntries = state.entries
+          .filter(e => e.scope === 'daily' && e.date === ui.selectedDate)
+          .sort((a, b) => a.createdAt - b.createdAt);
+
+        const filtered = dayEntries.filter(e => {
+          if (ui.dailyFilter === 'open') return e.type === 'task' && e.status === 'open';
+          if (ui.dailyFilter === 'priority') return e.priority;
+          if (ui.dailyFilter === 'event') return e.type === 'event';
+          if (ui.dailyFilter === 'note') return e.type === 'note';
+          return true;
+        });
+
+        const openCount = dayEntries.filter(e => e.type === 'task' && e.status === 'open').length;
+        const doneCount = dayEntries.filter(e => e.type === 'task' && e.status === 'completed').length;
+
+        mainEl.innerHTML = `
+          <div class="spread-nav">
+            <button type="button" id="prev-day-btn" class="nav-arrow-btn" aria-label="Previous Day">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+            </button>
+
+            <label for="daily-date-picker" class="date-pill-label">
+              <div class="date-main-line">
+                <span class="date-weekday">${dInfo.weekday}</span>
+                <span class="date-day">${dInfo.day}</span>
+                <span class="date-month">${dInfo.monthShort}</span>
+              </div>
+              <div class="date-meta-line">
+                ${isToday ? 'TODAY' : dInfo.year}${(openCount + doneCount) ? ` · ${doneCount}/${openCount + doneCount} tasks` : ''}
+              </div>
+            </label>
+            <input id="daily-date-picker" type="date" value="${ui.selectedDate}" class="sr-only" />
+
+            <button type="button" id="next-day-btn" class="nav-arrow-btn" aria-label="Next Day">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </button>
+          </div>
+
+          ${!isToday ? `<div style="text-align:center"><button type="button" id="jump-today-btn" class="jump-pill">↩ Jump to Today</button></div>` : ''}
+
+          ${showBanner ? `
+            <div class="migration-banner">
+              <button type="button" id="open-migration-btn" style="flex:1;display:flex;align-items:center;gap:10px;text-align:left;min-width:0">
+                <div class="migration-badge">&gt;</div>
+                <div style="min-width:0">
+                  <div style="font-size:13px;font-weight:650;color:var(--ink)">${pastOpen.length} open ${pastOpen.length === 1 ? 'task' : 'tasks'} from earlier</div>
+                  <div style="font-size:11.5px;font-weight:600;color:var(--accent)">Review &amp; Migrate to Today →</div>
+                </div>
+              </button>
+              <button type="button" id="dismiss-migration-btn" class="icon-btn" style="min-width:36px;min-height:36px" aria-label="Dismiss">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+              </button>
+            </div>
+          ` : ''}
+
+          <div class="filter-row no-scrollbar">
+            ${[
+              { id: 'all', label: 'All' },
+              { id: 'open', label: '• Open' },
+              { id: 'priority', label: '* Priority' },
+              { id: 'event', label: '○ Events' },
+              { id: 'note', label: '– Notes' }
+            ].map(f => `<button type="button" class="filter-pill ${ui.dailyFilter === f.id ? 'active' : ''}" data-daily-filter="${f.id}">${f.label}</button>`).join('')}
+          </div>
+
+          <div class="entries-list">
+            ${filtered.length
+              ? filtered.map(e => renderEntryRow(e)).join('')
+              : `
+                <div class="empty-state">
+                  <div class="empty-icon">•</div>
+                  <div style="font-size:14px;font-weight:600;color:var(--ink-sec)">${ui.dailyFilter === 'all' ? 'Clean dot-grid page' : 'No matching entries'}</div>
+                  <div style="font-size:12.5px;color:var(--ink-muted);margin-top:4px">Rapid-log below with • Task, ○ Event, – Note, or #tags.</div>
+                </div>
+              `
+            }
+          </div>
+        `;
+
+        document.getElementById('prev-day-btn')?.addEventListener('click', () => { ui.selectedDate = addDays(ui.selectedDate, -1); render(); });
+        document.getElementById('next-day-btn')?.addEventListener('click', () => { ui.selectedDate = addDays(ui.selectedDate, 1); render(); });
+        document.getElementById('daily-date-picker')?.addEventListener('change', e => { if (e.target.value) { ui.selectedDate = e.target.value; render(); } });
+        document.getElementById('jump-today-btn')?.addEventListener('click', () => { ui.selectedDate = getTodayStr(); render(); });
+        document.getElementById('open-migration-btn')?.addEventListener('click', openMigrationSheet);
+        document.getElementById('dismiss-migration-btn')?.addEventListener('click', () => { ui.migrationDismissed = true; render(); });
+        mainEl.querySelectorAll('[data-daily-filter]').forEach(btn => {
+          btn.addEventListener('click', () => { ui.dailyFilter = btn.dataset.dailyFilter; render(); });
+        });
+      }
+
+      /* --- 10B. MONTHLY LOG --- */
+      function renderMonthlyView() {
+        const monthTitle = formatMonthTitle(ui.selectedMonth);
+        const isCurMonth = ui.selectedMonth === getCurrentMonthStr();
+        setHeader('Monthly Log', monthTitle.toUpperCase());
+
+        const daysCount = getDaysInMonth(ui.selectedMonth);
+        const [yNum, mNum] = ui.selectedMonth.split('-').map(Number);
+        const today = getTodayStr();
+
+        const dailyMap = {};
+        state.entries.forEach(e => {
+          if (e.scope === 'daily' && e.date && e.date.startsWith(ui.selectedMonth)) {
+            if (!dailyMap[e.date]) dailyMap[e.date] = [];
+            dailyMap[e.date].push(e);
+          }
+        });
+
+        const monthlyTasks = state.entries
+          .filter(e => e.scope === 'monthly' && e.month === ui.selectedMonth)
+          .sort((a, b) => a.createdAt - b.createdAt);
+        const openMonthlyCount = monthlyTasks.filter(t => t.type === 'task' && t.status === 'open').length;
+
+        let bodyHtml = '';
+        if (ui.monthlyTab === 'calendar') {
+          let rows = '';
+          for (let d = 1; d <= daysCount; d++) {
+            const dateStr = `${yNum}-${pad2(mNum)}-${pad2(d)}`;
+            const dObj = new Date(yNum, mNum - 1, d);
+            const wd = WEEKDAYS_ONE[dObj.getDay()];
+            const isWknd = dObj.getDay() === 0 || dObj.getDay() === 6;
+            const isToday = dateStr === today;
+            const items = (dailyMap[dateStr] || []).filter(e => e.status !== 'cancelled');
+            const sorted = [...items].sort((a, b) => {
+              const score = it => (it.type === 'event' ? 0 : it.priority ? 1 : it.status === 'open' ? 2 : 3);
+              return score(a) - score(b);
+            });
+            const preview = sorted.slice(0, 3);
+            const more = sorted.length - preview.length;
+
+            rows += `
+              <div class="cal-day-row ${isToday ? 'is-today' : ''}">
+                <button type="button" class="cal-date-col" data-jump-date="${dateStr}">
+                  <span style="width:20px;text-align:right;font-weight:700;color:${isToday ? 'var(--accent)' : 'var(--ink)'}">${d}</span>
+                  <span style="color:${isToday ? 'var(--accent)' : isWknd ? 'var(--accent)' : 'var(--ink-faint)'};opacity:${isWknd && !isToday ? '0.75' : '1'}">${wd}</span>
+                </button>
+
+                <button type="button" data-jump-date="${dateStr}" style="flex:1;min-width:0;min-height:38px;padding:6px 0;text-align:left;display:flex;flex-direction:column;justify-content:center;gap:3px">
+                  ${preview.length
+                    ? preview.map(it => {
+                        const col = it.collectionId ? getCollectionById(it.collectionId) : null;
+                        const dotHtml = col ? `<span class="col-dot" style="background:${getColorStyles(col.colorId).ink}"></span>` : '';
+                        const sym = it.type === 'event' ? '○' : it.type === 'note' ? '–' : it.status === 'completed' ? '×' : it.status === 'migrated' ? '>' : '•';
+                        return `
+                          <div style="display:flex;align-items:center;gap:6px;font-size:12.5px;color:${it.status === 'completed' ? 'var(--ink-faint)' : 'var(--ink)'};text-decoration:${it.status === 'completed' ? 'line-through' : 'none'};overflow:hidden">
+                            <span style="font-family:var(--font-mono);flex-shrink:0;color:${it.type === 'event' ? 'var(--accent)' : it.status === 'completed' ? 'var(--sage)' : 'var(--ink-sec)'}">${sym}</span>
+                            ${dotHtml}
+                            <span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${escapeHtml(it.text)}</span>
+                          </div>
+                        `;
+                      }).join('') + (more > 0 ? `<span style="font-family:var(--font-mono);font-size:10.5px;color:var(--ink-muted)">+${more} more</span>` : '')
+                    : `<span style="color:var(--ink-faint);opacity:0.4;font-size:12px">—</span>`
+                  }
+                </button>
+
+                <button type="button" class="icon-btn" style="min-width:40px;min-height:40px" data-quick-add-date="${dateStr}" aria-label="Add to ${formatShortDate(dateStr)}">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                </button>
+              </div>
+            `;
+          }
+          bodyHtml = `<div>${rows}</div>`;
+        } else {
+          bodyHtml = `
+            <p class="section-label">Big-Picture Tasks · ${monthTitle}</p>
+            <div class="entries-list">
+              ${monthlyTasks.length
+                ? monthlyTasks.map(e => renderEntryRow(e, { showQuickToday: true })).join('')
+                : `
+                  <div class="empty-state">
+                    <div class="empty-icon">•</div>
+                    <div style="font-size:14px;font-weight:600;color:var(--ink-sec)">No monthly tasks yet</div>
+                    <div style="font-size:12.5px;color:var(--ink-muted);margin-top:4px">Log monthly goals below, then migrate them to Today when ready.</div>
+                  </div>
+                `
+              }
+            </div>
+          `;
+        }
+
+        mainEl.innerHTML = `
+          <div class="spread-nav">
+            <button type="button" id="prev-month-btn" class="nav-arrow-btn" aria-label="Previous Month">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+            </button>
+            <div style="text-align:center">
+              <div style="font-family:var(--font-mono);font-size:16px;font-weight:700">${monthTitle}</div>
+              ${isCurMonth
+                ? `<div style="font-family:var(--font-mono);font-size:10.5px;color:var(--ink-muted)">CURRENT MONTH</div>`
+                : `<button type="button" id="jump-cur-month-btn" style="font-family:var(--font-mono);font-size:11px;font-weight:600;color:var(--accent)">↩ Current Month</button>`
+              }
+            </div>
+            <button type="button" id="next-month-btn" class="nav-arrow-btn" aria-label="Next Month">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </button>
+          </div>
+
+          <div class="segmented-2">
+            <button type="button" class="seg-btn ${ui.monthlyTab === 'calendar' ? 'active' : ''}" data-monthly-tab="calendar">Calendar Page</button>
+            <button type="button" class="seg-btn ${ui.monthlyTab === 'tasks' ? 'active' : ''}" data-monthly-tab="tasks">
+              Monthly Tasks <span class="tag-cloud-count">${openMonthlyCount}</span>
+            </button>
+          </div>
+
+          ${bodyHtml}
+        `;
+
+        document.getElementById('prev-month-btn')?.addEventListener('click', () => { ui.selectedMonth = addMonths(ui.selectedMonth, -1); render(); });
+        document.getElementById('next-month-btn')?.addEventListener('click', () => { ui.selectedMonth = addMonths(ui.selectedMonth, 1); render(); });
+        document.getElementById('jump-cur-month-btn')?.addEventListener('click', () => { ui.selectedMonth = getCurrentMonthStr(); render(); });
+        mainEl.querySelectorAll('[data-monthly-tab]').forEach(btn => {
+          btn.addEventListener('click', () => { ui.monthlyTab = btn.dataset.monthlyTab; render(); });
+        });
+        mainEl.querySelectorAll('[data-jump-date]').forEach(btn => {
+          btn.addEventListener('click', () => { ui.selectedDate = btn.dataset.jumpDate; ui.view = 'daily'; render(); });
+        });
+        mainEl.querySelectorAll('[data-quick-add-date]').forEach(btn => {
+          btn.addEventListener('click', () => openQuickDateAddSheet(btn.dataset.quickAddDate));
+        });
+      }
+
+      /* --- 10C. FUTURE LOG --- */
+      function renderFutureView() {
+        setHeader('Future Log', `ROLLING ${ui.futureMonthsCount}-MONTH HORIZON`);
+
+        const base = getCurrentMonthStr();
+        let cards = '';
+        for (let i = 0; i < ui.futureMonthsCount; i++) {
+          const mStr = addMonths(base, i);
+          const mTitle = formatMonthTitle(mStr);
+          const items = state.entries
+            .filter(e => e.scope === 'future' && e.month === mStr)
+            .sort((a, b) => a.createdAt - b.createdAt);
+
+          cards += `
+            <div class="card" style="margin-bottom:12px">
+              <div style="display:flex;align-items:center;justify-content:space-between;padding-bottom:9px;margin-bottom:8px;border-bottom:1px solid var(--border-soft)">
+                <div style="display:flex;align-items:center;gap:8px">
+                  <span style="font-family:var(--font-mono);font-size:14px;font-weight:700">${mTitle}</span>
+                  ${i === 0 ? `<span style="font-family:var(--font-mono);font-size:10px;font-weight:700;padding:2px 6px;border-radius:6px;background:var(--accent-soft);color:var(--accent)">NOW</span>` : ''}
+                </div>
+                <button type="button" class="mini-chip" data-future-add="${mStr}"><span style="font-family:var(--font-mono);font-weight:700">+</span> Add</button>
+              </div>
+              ${items.length
+                ? `<div class="entries-list">${items.map(e => renderEntryRow(e, { showQuickChevron: true })).join('')}</div>`
+                : `<p style="margin:4px 2px;font-size:12.5px;color:var(--ink-faint);font-style:italic">Open horizon — tap + Add for trips, deadlines, or milestones.</p>`
+              }
+            </div>
+          `;
+        }
+
+        mainEl.innerHTML = `
+          ${cards}
+          ${ui.futureMonthsCount < 12 ? `
+            <button type="button" id="expand-future-btn" class="btn btn-paper btn-full" style="border-style:dashed;font-family:var(--font-mono);font-size:12px;color:var(--ink-sec)">
+              + Expand to ${Math.min(12, ui.futureMonthsCount + 6)} Months
+            </button>
+          ` : ''}
+        `;
+
+        mainEl.querySelectorAll('[data-future-add]').forEach(btn => {
+          btn.addEventListener('click', () => openFutureAddSheet(btn.dataset.futureAdd));
+        });
+        document.getElementById('expand-future-btn')?.addEventListener('click', () => {
+          ui.futureMonthsCount = Math.min(12, ui.futureMonthsCount + 6);
+          render();
+        });
+      }
+
+      /* --- 10D. INDEX, GLOBAL SEARCH, HASHTAGS & COLOUR-CODED COLLECTIONS --- */
+      function renderIndexView() {
+        setHeader('Index', 'SEARCH · TAGS · COLLECTIONS');
+
+        const q = ui.indexSearch.trim().toLowerCase();
+        const tags = getAllTagsWithStats(ui.indexTagOnlyOpen);
+
+        // Live Global Search Results (Matches text, #hashtags, and collection names)
+        let searchResultsHtml = '';
+        if (q) {
+          const matchingCols = state.collections.filter(c => c.title.toLowerCase().includes(q));
+          const matchingColIds = new Set(matchingCols.map(c => c.id));
+          const matches = state.entries
+            .filter(e => e.text.toLowerCase().includes(q) || (e.collectionId && matchingColIds.has(e.collectionId)))
+            .sort((a, b) => b.createdAt - a.createdAt);
+
+          searchResultsHtml = `
+            <div style="margin-bottom:18px">
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+                <p class="section-label" style="margin:0">Search Results (${matches.length})</p>
+                <button type="button" id="clear-index-search" style="font-size:12px;font-weight:600;color:var(--accent)">Clear</button>
+              </div>
+              ${matches.length
+                ? `<div class="card" style="padding:6px 8px"><div class="entries-list">${matches.map(e => renderEntryRow(e, { showSpreadBadge: true })).join('')}</div></div>`
+                : `<div class="card" style="text-align:center;color:var(--ink-muted);font-size:13px;padding:24px">No entries matching "${escapeHtml(ui.indexSearch)}"</div>`
+              }
+            </div>
+          `;
+        }
+
+        // Collections Grid
+        const colGridHtml = state.collections.map(col => {
+          const cs = getColorStyles(col.colorId);
+          const colEntries = state.entries.filter(e => e.collectionId === col.id);
+          const openTasks = colEntries.filter(e => e.type === 'task' && e.status === 'open').length;
+
+          return `
+            <button type="button" class="collection-card" data-open-collection="${col.id}">
+              <div class="collection-card-bar" style="background:${cs.ink}"></div>
+              <div class="collection-card-body">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:6px">
+                  <span style="display:inline-flex;align-items:center;gap:5px;padding:2px 7px;border-radius:999px;font-size:10.5px;font-weight:650;background:${cs.tint};color:${cs.ink}">
+                    <span class="col-dot" style="background:${cs.ink};width:6px;height:6px"></span>
+                    ${cs.name}
+                  </span>
+                </div>
+                <div class="collection-card-title">${escapeHtml(col.title)}</div>
+                <div class="collection-card-meta">
+                  <span>${colEntries.length} ${colEntries.length === 1 ? 'item' : 'items'}</span>
+                  ${openTasks ? `<span>· ${openTasks} open</span>` : ''}
+                </div>
+              </div>
+            </button>
+          `;
+        }).join('');
+
+        mainEl.innerHTML = `
+          <!-- Instant Global Search Bar -->
+          <div style="position:relative;margin-bottom:16px">
+            <input id="index-search-input" type="search" value="${escapeHtml(ui.indexSearch)}" placeholder="Search text, #hashtags, or collections..." style="width:100%;min-height:44px;padding:9px 14px 9px 38px;border-radius:15px" />
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--ink-faint)" stroke-width="2.1" style="position:absolute;left:13px;top:50%;transform:translateY(-50%);pointer-events:none">
+              <circle cx="11" cy="11" r="7.5"></circle>
+              <line x1="20" y1="20" x2="16.5" y2="16.5"></line>
+            </svg>
+          </div>
+
+          ${searchResultsHtml}
+
+          <!-- Colour-Coded Collections Section -->
+          <div style="margin-bottom:20px">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
+              <p class="section-label" style="margin:0">Collections (${state.collections.length})</p>
+              <button type="button" id="new-collection-btn" class="btn btn-primary" style="min-height:34px;padding:6px 12px;font-size:12px;border-radius:11px">+ New Collection</button>
+            </div>
+
+            ${state.collections.length
+              ? `<div class="collections-grid">${colGridHtml}</div>`
+              : `<div class="card" style="text-align:center;font-size:13px;color:var(--ink-muted);padding:24px">No collections yet. Create colour-coded pages for Projects, Books, or Ideas.</div>`
+            }
+          </div>
+
+          <!-- Hashtags Section -->
+          <div style="margin-bottom:18px">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
+              <p class="section-label" style="margin:0">Hashtags (${tags.length})</p>
+              <button type="button" id="toggle-tag-open-filter" class="mini-chip ${ui.indexTagOnlyOpen ? 'active-tag' : ''}" style="min-height:28px;font-size:11px">
+                ${ui.indexTagOnlyOpen ? '• Open Tasks Only' : 'All Entries'}
+              </button>
+            </div>
+
+            ${tags.length
+              ? `<div class="tag-cloud">${tags.map(t => `
+                  <button type="button" class="tag-cloud-pill" data-action="open-tag" data-tag="${escapeHtml(t.tag)}" data-tag-display="${escapeHtml(t.display)}">
+                    <span>#${escapeHtml(t.display)}</span>
+                    <span class="tag-cloud-count">${t.count}</span>
+                  </button>
+                `).join('')}</div>`
+              : `<div class="card" style="text-align:center;font-size:12.5px;color:var(--ink-muted);padding:20px">Type <span style="font-family:var(--font-mono);color:var(--ink)">#tag</span> in any entry (including 中文/CJK) to group thoughts automatically.</div>`
+            }
+          </div>
+        `;
+
+        const searchEl = document.getElementById('index-search-input');
+        searchEl?.addEventListener('input', e => {
+          ui.indexSearch = e.target.value;
+          const pos = e.target.selectionStart;
+          renderIndexView();
+          bindSharedEntryHandlers();
+          const refreshed = document.getElementById('index-search-input');
+          if (refreshed) {
+            refreshed.focus();
+            refreshed.setSelectionRange(pos, pos);
+          }
+        });
+        document.getElementById('clear-index-search')?.addEventListener('click', () => { ui.indexSearch = ''; render(); });
+        document.getElementById('new-collection-btn')?.addEventListener('click', () => openCollectionEditorSheet(null));
+        document.getElementById('toggle-tag-open-filter')?.addEventListener('click', () => { ui.indexTagOnlyOpen = !ui.indexTagOnlyOpen; render(); });
+        mainEl.querySelectorAll('[data-open-collection]').forEach(btn => {
+          btn.addEventListener('click', () => openCollectionSpread(btn.dataset.openCollection));
+        });
+      }
+
+      /* --- 10E. COLOUR-CODED COLLECTION DETAIL SPREAD --- */
+      function openCollectionSpread(colId) {
+        ui.prevView = ui.view === 'collection' ? 'index' : ui.view;
+        ui.activeCollectionId = colId;
+        ui.captureCollectionId = colId; // Default Quick Capture to this collection
+        ui.view = 'collection';
+        render();
+        mainEl.scrollTop = 0;
+      }
+
+      function renderCollectionDetailView() {
+        const col = getCollectionById(ui.activeCollectionId);
+        if (!col) { ui.view = 'index'; render(); return; }
+
+        const cs = getColorStyles(col.colorId);
+        setHeader(col.title, `COLLECTION · ${cs.name.toUpperCase()}`);
+
+        const items = state.entries
+          .filter(e => e.collectionId === col.id)
+          .sort((a, b) => a.createdAt - b.createdAt);
+
+        const openCount = items.filter(e => e.type === 'task' && e.status === 'open').length;
+
+        mainEl.innerHTML = `
+          <div class="accent-header-card" style="border-top:4px solid ${cs.ink}">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px">
+              <button type="button" id="col-back-btn" style="min-height:36px;display:inline-flex;align-items:center;gap:4px;font-family:var(--font-mono);font-size:12px;font-weight:650;color:${cs.ink}">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                INDEX
+              </button>
+              <button type="button" id="edit-col-btn" class="mini-chip">Edit Collection</button>
+            </div>
+            <div style="display:flex;align-items:center;gap:9px">
+              <span class="col-dot" style="width:12px;height:12px;background:${cs.ink}"></span>
+              <h2 style="margin:0;font-size:20px;font-weight:700;letter-spacing:-0.02em">${escapeHtml(col.title)}</h2>
+            </div>
+            <p style="margin:5px 0 0;font-family:var(--font-mono);font-size:11.5px;color:var(--ink-muted)">
+              ${items.length} ${items.length === 1 ? 'entry' : 'entries'} · ${openCount} open · Entries tagged from any spread appear here
+            </p>
+          </div>
+
+          <div class="entries-list">
+            ${items.length
+              ? items.map(e => renderEntryRow(e, { hideCollectionBadge: true, showSpreadBadge: e.scope !== 'collection' })).join('')
+              : `
+                <div class="empty-state">
+                  <div class="empty-icon" style="color:${cs.ink};background:${cs.tint};border-color:transparent">•</div>
+                  <div style="font-size:14px;font-weight:600;color:var(--ink-sec)">Empty collection page</div>
+                  <div style="font-size:12.5px;color:var(--ink-muted);margin-top:4px">Rapid-log below — items automatically join "${escapeHtml(col.title)}".</div>
+                </div>
+              `
+            }
+          </div>
+        `;
+
+        document.getElementById('col-back-btn')?.addEventListener('click', () => {
+          ui.view = 'index';
+          ui.captureCollectionId = null;
+          render();
+        });
+        document.getElementById('edit-col-btn')?.addEventListener('click', () => openCollectionEditorSheet(col));
+      }
+
+      /* --- 10F. DEDICATED HASHTAG VIEW --- */
+      function openTagView(normTag, displayTag) {
+        if (ui.view !== 'tag') ui.prevView = ui.view;
+        ui.activeTag = normTag.toLowerCase();
+        ui.activeTagDisplay = displayTag || normTag;
+        ui.tagAutoAppend = true;
+        ui.view = 'tag';
+        render();
+        mainEl.scrollTop = 0;
+      }
+
+      function renderTagView() {
+        const tag = ui.activeTag;
+        const disp = ui.activeTagDisplay || tag;
+        if (!tag) { ui.view = 'index'; render(); return; }
+
+        const matches = state.entries
+          .filter(e => extractTags(e.text).includes(tag))
+          .sort((a, b) => b.createdAt - a.createdAt);
+
+        setHeader(`#${disp}`, `HASHTAG · ${matches.length} ${matches.length === 1 ? 'ENTRY' : 'ENTRIES'}`);
+
+        mainEl.innerHTML = `
+          <div class="accent-header-card" style="border-top:4px solid var(--tag-ink)">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px">
+              <button type="button" id="tag-back-btn" style="min-height:36px;display:inline-flex;align-items:center;gap:4px;font-family:var(--font-mono);font-size:12px;font-weight:650;color:var(--tag-ink)">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                BACK
+              </button>
+              <span style="font-family:var(--font-mono);font-size:11px;color:var(--ink-muted)">${matches.length} ${matches.length === 1 ? 'entry' : 'entries'}</span>
+            </div>
+            <h2 style="margin:0;font-size:21px;font-weight:700;color:var(--tag-ink);letter-spacing:-0.02em">#${escapeHtml(disp)}</h2>
+            <p style="margin:4px 0 0;font-size:12px;color:var(--ink-muted)">Showing all matching bullets across Daily, Monthly, Future &amp; Collections.</p>
+          </div>
+
+          <div class="entries-list">
+            ${matches.length
+              ? matches.map(e => renderEntryRow(e, { showSpreadBadge: true })).join('')
+              : `
+                <div class="empty-state">
+                  <div class="empty-icon" style="color:var(--tag-ink)">#</div>
+                  <div style="font-size:14px;font-weight:600;color:var(--ink-sec)">No entries with #${escapeHtml(disp)}</div>
+                  <div style="font-size:12.5px;color:var(--ink-muted);margin-top:4px">Rapid-log below to add a new bullet tagged #${escapeHtml(disp)}.</div>
+                </div>
+              `
+            }
+          </div>
+        `;
+
+        document.getElementById('tag-back-btn')?.addEventListener('click', () => {
+          ui.view = ui.prevView || 'index';
+          render();
+        });
+      }
+
+      /* ===================================================================
+         11. QUICK CAPTURE BAR, COLLECTION POPOVER & HASHTAG AUTOCOMPLETE
+         =================================================================== */
+      function renderQuickCaptureUI() {
+        const showBar =
+          ui.view === 'daily' ||
+          (ui.view === 'monthly' && ui.monthlyTab === 'tasks') ||
+          ui.view === 'collection' ||
+          ui.view === 'tag';
+
+        captureBar.classList.toggle('hidden', !showBar);
+        if (!showBar) {
+          colPopover.classList.add('hidden');
+          ui.collectionPopoverOpen = false;
+          return;
+        }
+
+        // Contextual Placeholder
+        if (ui.view === 'daily') {
+          captureInput.placeholder = `Log to ${formatShortDate(ui.selectedDate)}... (. o - * #tag)`;
+        } else if (ui.view === 'monthly') {
+          captureInput.placeholder = `Add monthly task (${formatMonthShort(ui.selectedMonth)})...`;
+        } else if (ui.view === 'collection') {
+          const c = getCollectionById(ui.activeCollectionId);
+          captureInput.placeholder = `Add to ${c ? c.title : 'Collection'}...`;
+        } else if (ui.view === 'tag') {
+          captureInput.placeholder = `Log to Today${ui.tagAutoAppend ? ' (auto #' + ui.activeTagDisplay + ')' : ''}...`;
+        }
+
+        // Type pills
+        document.querySelectorAll('.type-pill').forEach(p => {
+          p.classList.toggle('active', p.dataset.captureType === ui.captureType);
+        });
+
+        // Priority button
+        capturePriorityBtn.classList.toggle('active-priority', ui.capturePriority);
+        capturePriorityBtn.setAttribute('aria-pressed', String(ui.capturePriority));
+
+        // Collection Selector Pill
+        const selectedCol = ui.captureCollectionId ? getCollectionById(ui.captureCollectionId) : null;
+        if (selectedCol) {
+          const cs = getColorStyles(selectedCol.colorId);
+          captureColDot.style.background = cs.ink;
+          captureColLabel.textContent = selectedCol.title;
+          captureColBtn.style.background = cs.tint;
+          captureColBtn.style.borderColor = cs.ink;
+          captureColBtn.style.color = cs.ink;
+        } else {
+          captureColDot.style.background = 'var(--ink-faint)';
+          captureColLabel.textContent = 'No Collection';
+          captureColBtn.style.background = '';
+          captureColBtn.style.borderColor = '';
+          captureColBtn.style.color = '';
+        }
+
+        // Auto-tag chip inside Tag View
+        if (ui.view === 'tag' && ui.activeTagDisplay) {
+          captureAutoTagBtn.classList.remove('hidden');
+          captureAutoTagBtn.textContent = ui.tagAutoAppend ? `Auto #${ui.activeTagDisplay} ✓` : `+ #${ui.activeTagDisplay}`;
+          captureAutoTagBtn.classList.toggle('active-tag', ui.tagAutoAppend);
+        } else {
+          captureAutoTagBtn.classList.add('hidden');
+        }
+      }
+
+      function renderCollectionPopover() {
+        if (!ui.collectionPopoverOpen) {
+          colPopover.classList.add('hidden');
+          captureColBtn.setAttribute('aria-expanded', 'false');
+          return;
+        }
+        captureColBtn.setAttribute('aria-expanded', 'true');
+        colPopover.classList.remove('hidden');
+
+        colPopover.innerHTML = `
+          <div style="font-family:var(--font-mono);font-size:10.5px;color:var(--ink-muted);padding:4px 10px 6px;display:flex;justify-content:space-between;align-items:center">
+            <span>ASSIGN COLLECTION</span>
+            <button type="button" id="popover-new-col" style="color:var(--accent);font-weight:700;font-size:11px">+ New</button>
+          </div>
+          <button type="button" class="popover-item ${!ui.captureCollectionId ? 'selected' : ''}" data-pick-col="">
+            <span style="display:flex;align-items:center;gap:9px">
+              <span class="col-dot" style="background:var(--ink-faint)"></span>
+              <span>No Collection</span>
+            </span>
+            ${!ui.captureCollectionId ? `<span style="color:var(--accent);font-weight:700">✓</span>` : ''}
+          </button>
+          ${state.collections.map(col => {
+            const cs = getColorStyles(col.colorId);
+            const active = ui.captureCollectionId === col.id;
+            return `
+              <button type="button" class="popover-item ${active ? 'selected' : ''}" data-pick-col="${col.id}">
+                <span style="display:flex;align-items:center;gap:9px;min-width:0">
+                  <span class="col-dot" style="width:10px;height:10px;background:${cs.ink}"></span>
+                  <span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${escapeHtml(col.title)}</span>
+                </span>
+                ${active ? `<span style="color:${cs.ink};font-weight:700">✓</span>` : ''}
+              </button>
+            `;
+          }).join('')}
+        `;
+
+        colPopover.querySelectorAll('[data-pick-col]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            ui.captureCollectionId = btn.dataset.pickCol || null;
+            ui.collectionPopoverOpen = false;
+            renderCollectionPopover();
+            renderQuickCaptureUI();
+            captureInput.focus();
+          });
+        });
+
+        document.getElementById('popover-new-col')?.addEventListener('click', () => {
+          ui.collectionPopoverOpen = false;
+          renderCollectionPopover();
+          openCollectionEditorSheet(null, newCol => {
+            ui.captureCollectionId = newCol.id;
+            renderQuickCaptureUI();
+          });
+        });
+      }
+
+      /* Live Hashtag Autocomplete Tray Logic */
+      function updateHashtagTray(forceShow = false) {
+        const val = captureInput.value;
+        const caret = captureInput.selectionStart ?? val.length;
+        const beforeCaret = val.slice(0, caret);
+        const match = beforeCaret.match(/(?:^|\s)#([\p{L}\p{N}_-]*)$/u);
+
+        if (!match && !forceShow) {
+          hashtagTray.classList.add('hidden');
+          return;
+        }
+
+        const partial = match ? match[1].toLowerCase() : '';
+        const allTags = getAllTagsWithStats(false);
+        const suggestions = allTags
+          .filter(t => !partial || t.tag.includes(partial))
+          .slice(0, 12);
+
+        if (!suggestions.length) {
+          hashtagTray.classList.add('hidden');
+          return;
+        }
+
+        hashtagTray.classList.remove('hidden');
+        hashtagTray.innerHTML = suggestions.map(t => `
+          <button type="button" class="tray-tag-btn" data-insert-tag="${escapeHtml(t.display)}">#${escapeHtml(t.display)}</button>
+        `).join('');
+
+        hashtagTray.querySelectorAll('[data-insert-tag]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const chosen = btn.dataset.insertTag;
+            const curVal = captureInput.value;
+            const pos = captureInput.selectionStart ?? curVal.length;
+            const left = curVal.slice(0, pos);
+            const right = curVal.slice(pos);
+
+            const replacedLeft = left.replace(/#[\p{L}\p{N}_-]*$/u, `#${chosen} `);
+            const finalLeft = replacedLeft === left
+              ? (left && !/\s$/.test(left) ? `${left} #${chosen} ` : `${left}#${chosen} `)
+              : replacedLeft;
+
+            captureInput.value = finalLeft + right.replace(/^\s+/, '');
+            const newPos = finalLeft.length;
+            captureInput.focus();
+            captureInput.setSelectionRange(newPos, newPos);
+            hashtagTray.classList.add('hidden');
+          });
+        });
+      }
+
+      /* ===================================================================
+         12. MASTER RENDER & DELEGATED ENTRY INTERACTIONS
+         =================================================================== */
+      function renderNavTabs() {
+        const activeNav = (ui.view === 'collection' || ui.view === 'tag') ? 'index' : ui.view;
+        document.querySelectorAll('.nav-tab').forEach(tab => {
+          tab.classList.toggle('active', tab.dataset.nav === activeNav);
+        });
+      }
+
+      function render() {
+        applyAppearance();
+        renderNavTabs();
+        renderQuickCaptureUI();
+
+        if (ui.view === 'daily') renderDailyView();
+        else if (ui.view === 'monthly') renderMonthlyView();
+        else if (ui.view === 'future') renderFutureView();
+        else if (ui.view === 'index') renderIndexView();
+        else if (ui.view === 'collection') renderCollectionDetailView();
+        else if (ui.view === 'tag') renderTagView();
+
+        bindSharedEntryHandlers();
+      }
+
+      function bindSharedEntryHandlers() {
+        mainEl.querySelectorAll('[data-action="toggle-bullet"]').forEach(btn => {
+          btn.addEventListener('click', e => {
+            e.stopPropagation();
+            const entry = state.entries.find(item => item.id === btn.dataset.id);
+            if (!entry) return;
+            if (entry.type === 'task') toggleTaskBullet(entry.id, btn);
+            else openEntryActionSheet(entry.id);
+          });
+        });
+
+        mainEl.querySelectorAll('[data-action="open-entry"]').forEach(el => {
+          el.addEventListener('click', () => openEntryActionSheet(el.dataset.id));
+        });
+
+        mainEl.querySelectorAll('[data-action="open-tag"]').forEach(btn => {
+          btn.addEventListener('click', e => {
+            e.stopPropagation();
+            openTagView(btn.dataset.tag, btn.dataset.tagDisplay);
+          });
+        });
+
+        mainEl.querySelectorAll('[data-action="open-collection"]').forEach(btn => {
+          btn.addEventListener('click', e => {
+            e.stopPropagation();
+            openCollectionSpread(btn.dataset.colId);
+          });
+        });
+
+        mainEl.querySelectorAll('[data-action="quick-today"]').forEach(btn => {
+          btn.addEventListener('click', e => {
+            e.stopPropagation();
+            migrateEntryToDate(btn.dataset.id, getTodayStr(), false);
+          });
+        });
+      }
+
+      /* ===================================================================
+         13. iOS BOTTOM SHEETS (Entry, Collection, Migration, Quick Add, Settings)
+         =================================================================== */
+      function openSheet(html, tall = false) {
+        sheetPanel.classList.toggle('tall', tall);
+        sheetBody.innerHTML = html;
+        sheetBackdrop.classList.add('open');
+        sheetBackdrop.setAttribute('aria-hidden', 'false');
+      }
+
+      function closeSheet() {
+        sheetBackdrop.classList.remove('open');
+        sheetBackdrop.setAttribute('aria-hidden', 'true');
+      }
+
+      sheetBackdrop.addEventListener('click', e => {
+        if (e.target === sheetBackdrop) closeSheet();
+      });
+
+      /* --- 13A. Entry Action Bottom Sheet --- */
+      function openEntryActionSheet(entryId) {
+        const entry = state.entries.find(e => e.id === entryId);
+        if (!entry) return;
+
+        const today = getTodayStr();
+        const tomorrow = addDays(today, 1);
+        const curMonth = getCurrentMonthStr();
+        const allTags = getAllTagsWithStats(false).slice(0, 12);
+
+        const futureMonthOpts = Array.from({ length: 12 }, (_, i) => {
+          const m = addMonths(curMonth, i);
+          return `<option value="${m}">${formatMonthTitle(m)}</option>`;
+        }).join('');
+
+        const showToToday = (entry.scope === 'daily' && entry.date !== today) || entry.scope === 'monthly' || entry.scope === 'future';
+        const showToTomorrow = entry.scope === 'daily' && entry.date === today;
+
+        openSheet(`
+          <div style="display:flex;flex-direction:column;gap:14px">
+            <div style="display:flex;align-items:center;justify-content:space-between">
+              <span class="section-label" style="margin:0">Edit Bullet</span>
+              <button type="button" id="sheet-done-btn" style="font-size:13px;font-weight:700;color:var(--accent);padding:4px 8px">Done</button>
+            </div>
+
+            <!-- Edit Text -->
+            <div style="display:flex;gap:8px">
+              <input id="edit-entry-input" type="text" value="${escapeHtml(entry.text)}" style="flex:1;min-height:44px;padding:9px 12px" />
+              <button type="button" id="save-entry-btn" class="btn btn-primary" style="padding:0 16px">Save</button>
+            </div>
+
+            <!-- Quick Append Existing #Hashtags -->
+            ${allTags.length ? `
+              <div>
+                <p class="section-label">Tap to append #hashtag</p>
+                <div style="display:flex;gap:6px;overflow-x:auto;padding-bottom:2px" class="no-scrollbar">
+                  ${allTags.map(t => `<button type="button" class="tray-tag-btn" data-append-tag="${escapeHtml(t.display)}">+#${escapeHtml(t.display)}</button>`).join('')}
+                </div>
+              </div>
+            ` : ''}
+
+            <!-- Type & Modifiers -->
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+              <div>
+                <p class="section-label">Type</p>
+                <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--bg-paper);padding:3px;border-radius:12px;border:1px solid var(--border)">
+                  ${[{ id:'task', lbl:'•' }, { id:'event', lbl:'○' }, { id:'note', lbl:'–' }].map(t => `
+                    <button type="button" data-sheet-type="${t.id}" style="min-height:38px;border-radius:9px;font-family:var(--font-mono);font-size:16px;font-weight:700;background:${entry.type === t.id ? 'var(--bg-card)' : 'transparent'};color:${entry.type === t.id ? 'var(--accent)' : 'var(--ink-sec)'};box-shadow:${entry.type === t.id ? 'var(--shadow-sm)' : 'none'}">${t.lbl}</button>
+                  `).join('')}
+                </div>
+              </div>
+              <div>
+                <p class="section-label">Signifiers</p>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+                  <button type="button" id="sheet-prio-btn" class="btn" style="padding:0 8px;font-size:12px;background:${entry.priority ? 'var(--accent-soft)' : 'var(--bg-paper)'};color:${entry.priority ? 'var(--accent)' : 'var(--ink-sec)'};border:1px solid ${entry.priority ? 'var(--accent-border)' : 'var(--border)'}">* Priority</button>
+                  <button type="button" id="sheet-inspo-btn" class="btn" style="padding:0 8px;font-size:12px;background:${entry.inspiration ? 'var(--ochre-soft)' : 'var(--bg-paper)'};color:${entry.inspiration ? 'var(--ochre)' : 'var(--ink-sec)'};border:1px solid ${entry.inspiration ? 'var(--ochre)' : 'var(--border)'}">! Idea</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Status (for Tasks) -->
+            ${entry.type === 'task' ? `
+              <div>
+                <p class="section-label">Status</p>
+                <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:7px">
+                  <button type="button" data-sheet-status="open" class="btn btn-paper" style="font-size:12.5px;border-color:${entry.status === 'open' ? 'var(--ink)' : 'var(--border)'}">• Open</button>
+                  <button type="button" data-sheet-status="completed" class="btn" style="font-size:12.5px;background:${entry.status === 'completed' ? 'var(--sage-soft)' : 'var(--bg-paper)'};color:${entry.status === 'completed' ? 'var(--sage)' : 'var(--ink-sec)'};border:1px solid ${entry.status === 'completed' ? 'var(--sage)' : 'var(--border)'}">× Done</button>
+                  <button type="button" data-sheet-status="cancelled" class="btn btn-paper" style="font-size:12.5px;color:${entry.status === 'cancelled' ? 'var(--ink-faint)' : 'var(--ink-sec)'};border-color:${entry.status === 'cancelled' ? 'var(--ink-faint)' : 'var(--border)'}">— Cancel</button>
+                </div>
+              </div>
+            ` : ''}
+
+            <!-- Assign / Remove Colour-Coded Collection -->
+            <div>
+              <p class="section-label">Colour-Coded Collection</p>
+              <div style="display:flex;gap:6px;overflow-x:auto;padding-bottom:2px" class="no-scrollbar">
+                <button type="button" data-assign-col="" class="mini-chip" style="border-color:${!entry.collectionId ? 'var(--ink)' : 'var(--border)'};font-weight:${!entry.collectionId ? '700' : '500'}">None</button>
+                ${state.collections.map(c => {
+                  const cs = getColorStyles(c.colorId);
+                  const active = entry.collectionId === c.id;
+                  return `
+                    <button type="button" data-assign-col="${c.id}" class="mini-chip" style="background:${active ? cs.tint : 'var(--bg-paper)'};color:${active ? cs.ink : 'var(--ink)'};border-color:${active ? cs.ink : 'var(--border)'};font-weight:${active ? '700' : '500'}">
+                      <span class="col-dot" style="background:${cs.ink}"></span>
+                      ${escapeHtml(c.title)}
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+
+            <!-- Migrate & Schedule -->
+            <div style="border-top:1px solid var(--border);padding-top:12px;display:flex;flex-direction:column;gap:8px">
+              <p class="section-label" style="margin:0">Migrate &amp; Schedule</p>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px">
+                ${showToTomorrow ? `<button type="button" id="sheet-mig-tmrw" class="btn btn-paper" style="font-size:12.5px"><span style="font-family:var(--font-mono);color:var(--accent)">&gt;</span> Tomorrow</button>` : ''}
+                ${showToToday ? `<button type="button" id="sheet-mig-today" class="btn btn-paper" style="font-size:12.5px"><span style="font-family:var(--font-mono);color:var(--accent)">&gt;</span> Today</button>` : ''}
+                ${entry.scope === 'future' && entry.month ? `<button type="button" id="sheet-pull-month" class="btn btn-paper" style="font-size:12.5px"><span style="font-family:var(--font-mono);color:var(--accent)">&gt;</span> ${formatMonthShort(entry.month)} Tasks</button>` : ''}
+                <button type="button" id="sheet-pick-date-toggle" class="btn btn-paper" style="font-size:12.5px"><span style="font-family:var(--font-mono)">&lt;</span> Pick Date</button>
+                ${entry.scope !== 'future' ? `<button type="button" id="sheet-pick-future-toggle" class="btn btn-paper" style="font-size:12.5px"><span style="font-family:var(--font-mono)">&lt;</span> Future Month</button>` : ''}
+              </div>
+
+              <div id="sheet-date-box" class="hidden" style="display:flex;gap:8px;padding:8px;background:var(--bg-paper);border-radius:12px;border:1px solid var(--border)">
+                <input id="sheet-date-input" type="date" value="${tomorrow}" style="flex:1;min-height:40px;padding:6px 10px" />
+                <button type="button" id="sheet-date-confirm" class="btn btn-primary" style="min-height:40px;padding:0 14px;font-size:12.5px">Schedule</button>
+              </div>
+
+              <div id="sheet-future-box" class="hidden" style="display:flex;gap:8px;padding:8px;background:var(--bg-paper);border-radius:12px;border:1px solid var(--border)">
+                <select id="sheet-future-select" style="flex:1;min-height:40px;padding:6px 10px">${futureMonthOpts}</select>
+                <button type="button" id="sheet-future-confirm" class="btn btn-primary" style="min-height:40px;padding:0 14px;font-size:12.5px">Move</button>
+              </div>
+            </div>
+
+            <!-- Delete -->
+            <button type="button" id="sheet-delete-btn" class="btn btn-danger-soft btn-full">Delete Entry</button>
+          </div>
+        `);
+
+        const textInput = document.getElementById('edit-entry-input');
+        const saveText = () => {
+          const val = textInput.value.trim();
+          if (val && val !== entry.text) {
+            updateEntry(entryId, { text: val });
+            render();
+            showToast('Entry updated');
+          }
+          closeSheet();
+        };
+
+        document.getElementById('sheet-done-btn')?.addEventListener('click', saveText);
+        document.getElementById('save-entry-btn')?.addEventListener('click', saveText);
+        textInput?.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); saveText(); } });
+
+        sheetBody.querySelectorAll('[data-append-tag]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const t = btn.dataset.appendTag;
+            if (!extractTags(textInput.value).includes(t.toLowerCase())) {
+              textInput.value = `${textInput.value.trim()} #${t}`.trim();
+              updateEntry(entryId, { text: textInput.value });
+              render();
+            }
+          });
+        });
+
+        sheetBody.querySelectorAll('[data-sheet-type]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const nt = btn.dataset.sheetType;
+            updateEntry(entryId, { type: nt, status: nt === 'task' ? entry.status : 'open' });
+            render();
+            openEntryActionSheet(entryId);
+          });
+        });
+
+        document.getElementById('sheet-prio-btn')?.addEventListener('click', () => {
+          updateEntry(entryId, { priority: !entry.priority });
+          render();
+          openEntryActionSheet(entryId);
+        });
+
+        document.getElementById('sheet-inspo-btn')?.addEventListener('click', () => {
+          updateEntry(entryId, { inspiration: !entry.inspiration });
+          render();
+          openEntryActionSheet(entryId);
+        });
+
+        sheetBody.querySelectorAll('[data-sheet-status]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            updateEntry(entryId, { status: btn.dataset.sheetStatus });
+            render();
+            closeSheet();
+          });
+        });
+
+        sheetBody.querySelectorAll('[data-assign-col]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const colId = btn.dataset.assignCol || null;
+            updateEntry(entryId, { collectionId: colId });
+            render();
+            openEntryActionSheet(entryId);
+          });
+        });
+
+        document.getElementById('sheet-mig-tmrw')?.addEventListener('click', () => { migrateEntryToDate(entryId, tomorrow, false); closeSheet(); });
+        document.getElementById('sheet-mig-today')?.addEventListener('click', () => { migrateEntryToDate(entryId, today, false); closeSheet(); });
+        document.getElementById('sheet-pull-month')?.addEventListener('click', () => { if (entry.month) { migrateEntryToMonthTasks(entryId, entry.month); closeSheet(); } });
+
+        document.getElementById('sheet-pick-date-toggle')?.addEventListener('click', () => {
+          document.getElementById('sheet-date-box').classList.toggle('hidden');
+          document.getElementById('sheet-future-box')?.classList.add('hidden');
+        });
+        document.getElementById('sheet-date-confirm')?.addEventListener('click', () => {
+          const picked = document.getElementById('sheet-date-input').value;
+          if (picked) { migrateEntryToDate(entryId, picked, true); closeSheet(); }
+        });
+        document.getElementById('sheet-pick-future-toggle')?.addEventListener('click', () => {
+          document.getElementById('sheet-future-box').classList.toggle('hidden');
+          document.getElementById('sheet-date-box')?.classList.add('hidden');
+        });
+        document.getElementById('sheet-future-confirm')?.addEventListener('click', () => {
+          const m = document.getElementById('sheet-future-select').value;
+          if (m) { scheduleEntryToFuture(entryId, m); closeSheet(); }
+        });
+
+        document.getElementById('sheet-delete-btn')?.addEventListener('click', () => { closeSheet(); deleteEntry(entryId); });
+      }
+
+      /* --- 13B. Create / Edit Colour-Coded Collection Sheet --- */
+      function openCollectionEditorSheet(existingCol = null, onCreated = null) {
+        let selectedColorId = existingCol ? existingCol.colorId : INK_PALETTE[0].id;
+        let deleteArmed = false;
+
+        openSheet(`
+          <form id="col-editor-form" style="display:flex;flex-direction:column;gap:14px">
+            <div style="display:flex;align-items:center;justify-content:space-between">
+              <h3 style="margin:0;font-size:16px;font-weight:700">${existingCol ? 'Edit Collection' : 'New Collection'}</h3>
+              <button type="button" id="ce-cancel" style="font-size:13px;font-weight:600;color:var(--ink-muted);padding:4px 8px">Cancel</button>
+            </div>
+
+            <div>
+              <p class="section-label">Collection Name</p>
+              <input id="ce-name" type="text" value="${existingCol ? escapeHtml(existingCol.title) : ''}" placeholder="e.g. Work, Fitness, Travel, Books..." style="width:100%;min-height:46px;padding:10px 13px" required />
+            </div>
+
+            <div>
+              <p class="section-label">Stationery Ink Colour</p>
+              <div class="swatch-grid">
+                ${INK_PALETTE.map(c => {
+                  const hex = state.settings.theme === 'dark' ? c.darkHex : c.hex;
+                  return `
+                    <button type="button" class="swatch-btn ${selectedColorId === c.id ? 'selected' : ''}" data-pick-swatch="${c.id}">
+                      <span class="swatch-circle" style="background:${hex}"></span>
+                      <span>${c.name}</span>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full">${existingCol ? 'Save Changes' : 'Create Collection'}</button>
+
+            ${existingCol ? `
+              <button type="button" id="ce-delete" class="btn btn-danger-soft btn-full" style="margin-top:2px">Delete Collection</button>
+            ` : ''}
+          </form>
+        `);
+
+        const nameInput = document.getElementById('ce-name');
+        setTimeout(() => nameInput?.focus(), 140);
+        document.getElementById('ce-cancel')?.addEventListener('click', closeSheet);
+
+        sheetBody.querySelectorAll('[data-pick-swatch]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            selectedColorId = btn.dataset.pickSwatch;
+            sheetBody.querySelectorAll('[data-pick-swatch]').forEach(b => b.classList.toggle('selected', b.dataset.pickSwatch === selectedColorId));
+          });
+        });
+
+        document.getElementById('col-editor-form')?.addEventListener('submit', e => {
+          e.preventDefault();
+          const title = nameInput.value.trim();
+          if (!title) return;
+
+          if (existingCol) {
+            existingCol.title = title;
+            existingCol.colorId = selectedColorId;
+            persistState(true);
+            closeSheet();
+            render();
+            showToast('Collection updated');
+          } else {
+            const newCol = { id: generateId(), title, colorId: selectedColorId, createdAt: Date.now() };
+            state.collections.push(newCol);
+            persistState(true);
+            closeSheet();
+            if (onCreated) {
+              onCreated(newCol);
+              render();
+            } else {
+              openCollectionSpread(newCol.id);
+            }
+            showToast(`Created "${title}"`);
+          }
+        });
+
+        const delBtn = document.getElementById('ce-delete');
+        delBtn?.addEventListener('click', () => {
+          if (!deleteArmed) {
+            deleteArmed = true;
+            delBtn.textContent = 'Tap again to delete collection (daily items kept)';
+            delBtn.className = 'btn btn-primary btn-full';
+            return;
+          }
+          state.collections = state.collections.filter(c => c.id !== existingCol.id);
+          // Delete collection-only items; unlink daily/monthly/future entries safely
+          state.entries = state.entries.filter(e => !(e.scope === 'collection' && e.collectionId === existingCol.id));
+          state.entries.forEach(e => { if (e.collectionId === existingCol.id) e.collectionId = null; });
+          if (ui.captureCollectionId === existingCol.id) ui.captureCollectionId = null;
+          persistState(true);
+          closeSheet();
+          ui.view = 'index';
+          ui.activeCollectionId = null;
+          render();
+          showToast('Collection deleted');
+        });
+      }
+
+      /* --- 13C. Smart Migration Review Sheet --- */
+      function openMigrationSheet() {
+        const past = getOpenPastTasks();
+        if (!past.length) { closeSheet(); render(); return; }
+        const today = getTodayStr();
+
+        openSheet(`
+          <div style="display:flex;flex-direction:column;gap:12px">
+            <div style="display:flex;align-items:center;justify-content:space-between">
+              <div>
+                <h3 style="margin:0;font-size:16px;font-weight:700">Review &amp; Migrate</h3>
+                <p style="margin:2px 0 0;font-size:12px;color:var(--ink-muted)">Decide what still deserves your energy today.</p>
+              </div>
+              <button type="button" id="mig-done" style="font-size:13px;font-weight:700;color:var(--accent);padding:4px 8px">Done</button>
+            </div>
+
+            ${past.length > 1 ? `
+              <button type="button" id="mig-all-today" class="btn btn-soft btn-full" style="font-size:12.5px;color:var(--accent)">
+                &gt; Migrate All ${past.length} Open Tasks to Today
+              </button>
+            ` : ''}
+
+            <div style="display:flex;flex-direction:column;gap:9px;max-height:52vh;overflow-y:auto" class="no-scrollbar">
+              ${past.map(t => `
+                <div style="padding:11px;border-radius:14px;background:var(--bg-paper);border:1px solid var(--border)">
+                  <div style="display:flex;justify-content:space-between;gap:8px;margin-bottom:9px">
+                    <div style="font-size:14px;font-weight:500">${t.priority ? '<span style="color:var(--accent);font-family:var(--font-mono);margin-right:4px">*</span>' : ''}${escapeHtml(t.text)}</div>
+                    <span class="meta-tag" style="flex-shrink:0">${formatShortDate(t.date)}</span>
+                  </div>
+                  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px">
+                    <button type="button" class="btn btn-primary" style="min-height:38px;font-size:12px" data-mig="today" data-id="${t.id}">&gt; Today</button>
+                    <button type="button" class="btn" style="min-height:38px;font-size:12px;background:var(--sage-soft);color:var(--sage)" data-mig="done" data-id="${t.id}">× Done</button>
+                    <button type="button" class="btn btn-soft" style="min-height:38px;font-size:12px;color:var(--ink-sec)" data-mig="cancel" data-id="${t.id}">— Cancel</button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `);
+
+        document.getElementById('mig-done')?.addEventListener('click', closeSheet);
+        document.getElementById('mig-all-today')?.addEventListener('click', () => {
+          past.forEach(t => migrateEntryToDate(t.id, today, false));
+          closeSheet();
+          showToast(`Migrated ${past.length} tasks to Today`);
+        });
+        sheetBody.querySelectorAll('[data-mig]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.dataset.id;
+            const act = btn.dataset.mig;
+            if (act === 'today') migrateEntryToDate(id, today, false);
+            else if (act === 'done') { updateEntry(id, { status: 'completed' }); render(); }
+            else if (act === 'cancel') { updateEntry(id, { status: 'cancelled' }); render(); }
+
+            if (getOpenPastTasks().length) openMigrationSheet();
+            else { closeSheet(); showToast('All caught up!'); }
+          });
+        });
+      }
+
+      /* --- 13D. Quick Add to Specific Date (Monthly Calendar) --- */
+      function openQuickDateAddSheet(dateStr) {
+        let localType = 'event';
+        let localCol = '';
+
+        openSheet(`
+          <form id="qd-form" style="display:flex;flex-direction:column;gap:12px">
+            <div style="display:flex;align-items:center;justify-content:space-between">
+              <span style="font-family:var(--font-mono);font-size:13px;font-weight:700">ADD TO ${formatDailyHeader(dateStr).full}</span>
+              <button type="button" id="qd-cancel" style="font-size:12.5px;color:var(--ink-muted)">Cancel</button>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:5px;background:var(--bg-paper);padding:3px;border-radius:12px;border:1px solid var(--border)">
+              <button type="button" class="qd-t seg-btn active" data-t="event">○ Event</button>
+              <button type="button" class="qd-t seg-btn" data-t="task">• Task</button>
+              <button type="button" class="qd-t seg-btn" data-t="note">– Note</button>
+            </div>
+            <input id="qd-input" type="text" placeholder="e.g. 19:00 Dinner #family" style="width:100%;min-height:46px;padding:10px 13px" required />
+            <select id="qd-col" style="width:100%;min-height:42px;padding:8px 12px">
+              <option value="">No Collection</option>
+              ${state.collections.map(c => `<option value="${c.id}">${escapeHtml(c.title)}</option>`).join('')}
+            </select>
+            <button type="submit" class="btn btn-primary btn-full">Add to ${formatShortDate(dateStr)}</button>
+          </form>
+        `);
+
+        const inp = document.getElementById('qd-input');
+        setTimeout(() => inp?.focus(), 130);
+        document.getElementById('qd-cancel')?.addEventListener('click', closeSheet);
+        sheetBody.querySelectorAll('.qd-t').forEach(b => {
+          b.addEventListener('click', () => {
+            localType = b.dataset.t;
+            sheetBody.querySelectorAll('.qd-t').forEach(x => x.classList.toggle('active', x.dataset.t === localType));
+          });
+        });
+        document.getElementById('qd-form')?.addEventListener('submit', e => {
+          e.preventDefault();
+          const txt = inp.value.trim();
+          if (!txt) return;
+          localCol = document.getElementById('qd-col').value || null;
+          addEntry({ scope: 'daily', date: dateStr, collectionId: localCol, type: localType, text: txt });
+          closeSheet();
+          render();
+          showToast(`Added to ${formatShortDate(dateStr)}`);
+        });
+      }
+
+      /* --- 13E. Quick Add to Future Log Month --- */
+      function openFutureAddSheet(monthStr) {
+        let localType = 'task';
+        const mTitle = formatMonthTitle(monthStr);
+
+        openSheet(`
+          <form id="fa-form" style="display:flex;flex-direction:column;gap:12px">
+            <div style="display:flex;align-items:center;justify-content:space-between">
+              <span style="font-family:var(--font-mono);font-size:13px;font-weight:700">FUTURE · ${mTitle.toUpperCase()}</span>
+              <button type="button" id="fa-cancel" style="font-size:12.5px;color:var(--ink-muted)">Cancel</button>
+            </div>
+            <div class="segmented-2" style="margin:0">
+              <button type="button" class="fa-t seg-btn active" data-t="task">• Future Task</button>
+              <button type="button" class="fa-t seg-btn" data-t="event">○ Future Event</button>
+            </div>
+            <input id="fa-input" type="text" placeholder="Deadline, trip, milestone #tag" style="width:100%;min-height:46px;padding:10px 13px" required />
+            <select id="fa-col" style="width:100%;min-height:42px;padding:8px 12px">
+              <option value="">No Collection</option>
+              ${state.collections.map(c => `<option value="${c.id}">${escapeHtml(c.title)}</option>`).join('')}
+            </select>
+            <button type="submit" class="btn btn-primary btn-full">Log to ${mTitle}</button>
+          </form>
+        `);
+
+        const inp = document.getElementById('fa-input');
+        setTimeout(() => inp?.focus(), 130);
+        document.getElementById('fa-cancel')?.addEventListener('click', closeSheet);
+        sheetBody.querySelectorAll('.fa-t').forEach(b => {
+          b.addEventListener('click', () => {
+            localType = b.dataset.t;
+            sheetBody.querySelectorAll('.fa-t').forEach(x => x.classList.toggle('active', x.dataset.t === localType));
+          });
+        });
+        document.getElementById('fa-form')?.addEventListener('submit', e => {
+          e.preventDefault();
+          const txt = inp.value.trim();
+          if (!txt) return;
+          const colId = document.getElementById('fa-col').value || null;
+          addEntry({ scope: 'future', month: monthStr, collectionId: colId, type: localType, text: txt });
+          closeSheet();
+          render();
+          showToast(`Logged to ${mTitle}`);
+        });
+      }
+
+      /* --- 13F. Settings, Google Drive Sync, Backup & iPhone Guide Sheet --- */
+      const APPS_SCRIPT_SNIPPET = `const FILE_NAME = 'dot-and-ink-bujo.json';
+const SECRET_TOKEN = ''; // Optional: set matching token
+
+function doPost(e) {
+  const req = JSON.parse(e.postData.contents || '{}');
+  if (SECRET_TOKEN && req.token !== SECRET_TOKEN) {
+    return jsonOut({ ok: false, error: 'Invalid token' });
+  }
+  const files = DriveApp.getFilesByName(FILE_NAME);
+  if (req.action === 'pull') {
+    if (!files.hasNext()) return jsonOut({ ok: true, data: null });
+    const text = files.next().getBlob().getDataAsString();
+    return jsonOut({ ok: true, data: JSON.parse(text) });
+  }
+  if (req.action === 'push') {
+    const content = JSON.stringify(req.data, null, 2);
+    if (files.hasNext()) files.next().setContent(content);
+    else DriveApp.createFile(FILE_NAME, content, MimeType.PLAIN_TEXT);
+    return jsonOut({ ok: true, savedAt: Date.now() });
+  }
+  return jsonOut({ ok: false, error: 'Unknown action' });
+}
+
+function jsonOut(obj) {
+  return ContentService
+    .createTextOutput(JSON.stringify(obj))
+    .setMimeType(ContentService.MimeType.JSON);
+}`;
+
+      function generateMarkdownExport() {
+        const lines = ['# Dot & Ink — Personal Bullet Journal', `_Exported ${getTodayStr()}_\n`];
+        const sym = e => {
+          const mod = `${e.priority ? '* ' : ''}${e.inspiration ? '! ' : ''}`;
+          if (e.type === 'event') return `${mod}○`;
+          if (e.type === 'note') return `${mod}–`;
+          if (e.status === 'completed') return `${mod}×`;
+          if (e.status === 'migrated') return `${mod}>`;
+          if (e.status === 'scheduled') return `${mod}<`;
+          if (e.status === 'cancelled') return `${mod}—`;
+          return `${mod}•`;
+        };
+        const fmtLine = e => {
+          const col = e.collectionId ? getCollectionById(e.collectionId) : null;
+          const colTag = col ? ` [${col.title}]` : '';
+          const txt = e.status === 'cancelled' ? `~~${e.text}~~` : e.text;
+          return `${sym(e)} ${txt}${colTag}`;
+        };
+
+        const dailies = {};
+        state.entries.filter(e => e.scope === 'daily').forEach(e => {
+          if (!dailies[e.date]) dailies[e.date] = [];
+          dailies[e.date].push(e);
+        });
+        Object.keys(dailies).sort().reverse().forEach(date => {
+          lines.push(`## ${formatDailyHeader(date).full} (${date})`);
+          dailies[date].forEach(e => lines.push(fmtLine(e)));
+          lines.push('');
+        });
+
+        const monthlies = {};
+        state.entries.filter(e => e.scope === 'monthly').forEach(e => {
+          if (!monthlies[e.month]) monthlies[e.month] = [];
+          monthlies[e.month].push(e);
+        });
+        if (Object.keys(monthlies).length) {
+          lines.push('## Monthly Tasks');
+          Object.keys(monthlies).sort().forEach(m => {
+            lines.push(`\n### ${formatMonthTitle(m)}`);
+            monthlies[m].forEach(e => lines.push(fmtLine(e)));
+          });
+          lines.push('');
+        }
+
+        const futures = {};
+        state.entries.filter(e => e.scope === 'future').forEach(e => {
+          if (!futures[e.month]) futures[e.month] = [];
+          futures[e.month].push(e);
+        });
+        if (Object.keys(futures).length) {
+          lines.push('## Future Log');
+          Object.keys(futures).sort().forEach(m => {
+            lines.push(`\n### ${formatMonthTitle(m)}`);
+            futures[m].forEach(e => lines.push(fmtLine(e)));
+          });
+          lines.push('');
+        }
+
+        if (state.collections.length) {
+          lines.push('## Collections');
+          state.collections.forEach(col => {
+            lines.push(`\n### ${col.title}`);
+            const items = state.entries.filter(e => e.collectionId === col.id);
+            if (!items.length) lines.push('_Empty_');
+            else items.forEach(e => lines.push(fmtLine(e)));
+          });
+        }
+        return lines.join('\n');
+      }
+
+      function downloadFile(name, content, mime) {
+        const blob = new Blob([content], { type: mime });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = name;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }
+
+      function copyTextSafe(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        let ok = false;
+        try { ok = document.execCommand('copy'); } catch (_) { ok = false; }
+        document.body.removeChild(ta);
+        return ok;
+      }
+
+      function openSettingsSheet() {
+        const isDark = state.settings.theme === 'dark';
+        const isDot = state.settings.dotGrid;
+        const sync = state.settings.sync;
+        let resetArmed = false;
+
+        const syncStatusText = !sync.url
+          ? 'Local only'
+          : ui.syncStatus === 'syncing'
+            ? 'Syncing...'
+            : ui.syncStatus === 'error'
+              ? `Error: ${ui.syncError}`
+              : formatSyncTime(sync.lastSyncedAt);
+
+        openSheet(`
+          <div style="display:flex;flex-direction:column;gap:18px;padding-bottom:14px">
+            <div style="display:flex;align-items:center;justify-content:space-between;padding-bottom:10px;border-bottom:1px solid var(--border)">
+              <div>
+                <h2 style="margin:0;font-size:18px;font-weight:700">Settings &amp; Sync</h2>
+                <p style="margin:2px 0 0;font-size:12px;color:var(--ink-muted)">Offline-first · Saved instantly on your iPhone</p>
+              </div>
+              <button type="button" id="set-close" style="font-size:13.5px;font-weight:700;color:var(--accent);padding:6px 10px">Done</button>
+            </div>
+
+            <!-- Appearance -->
+            <div>
+              <p class="section-label">Appearance</p>
+              <div class="card" style="padding:0;overflow:hidden">
+                <button type="button" id="set-dot-toggle" style="width:100%;min-height:54px;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border-soft);text-align:left">
+                  <div>
+                    <div style="font-size:14px;font-weight:600">Dot-Grid Paper</div>
+                    <div style="font-size:11.5px;color:var(--ink-muted)">Subtle 5mm Leuchtturm dot grid</div>
+                  </div>
+                  <div class="toggle-track ${isDot ? 'on' : ''}"><div class="toggle-thumb"></div></div>
+                </button>
+                <button type="button" id="set-theme-toggle" style="width:100%;min-height:54px;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;text-align:left">
+                  <div>
+                    <div style="font-size:14px;font-weight:600">Warm Dark Mode</div>
+                    <div style="font-size:11.5px;color:var(--ink-muted)">Soft dark stationery theme</div>
+                  </div>
+                  <div class="toggle-track ${isDark ? 'on' : ''}"><div class="toggle-thumb"></div></div>
+                </button>
+              </div>
+            </div>
+
+            <!-- Google Drive Sync (Apps Script) -->
+            <div>
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+                <p class="section-label" style="margin:0">Google Drive Sync (Apps Script)</p>
+                <span style="font-family:var(--font-mono);font-size:11px;color:${ui.syncStatus === 'error' ? 'var(--accent)' : 'var(--ink-muted)'}">${escapeHtml(syncStatusText)}</span>
+              </div>
+
+              <div class="card" style="display:flex;flex-direction:column;gap:10px">
+                <div>
+                  <label for="sync-url-input" style="display:block;font-size:11.5px;font-weight:600;color:var(--ink-sec);margin-bottom:4px">Apps Script Web App URL</label>
+                  <input id="sync-url-input" type="url" value="${escapeHtml(sync.url)}" placeholder="https://script.google.com/macros/s/.../exec" style="width:100%;min-height:42px;padding:8px 11px" />
+                </div>
+
+                <div>
+                  <label for="sync-token-input" style="display:block;font-size:11.5px;font-weight:600;color:var(--ink-sec);margin-bottom:4px">Secret Token (optional)</label>
+                  <input id="sync-token-input" type="password" value="${escapeHtml(sync.token)}" placeholder="Matches SECRET_TOKEN in script" style="width:100%;min-height:42px;padding:8px 11px" />
+                </div>
+
+                <button type="button" id="sync-auto-toggle" style="width:100%;min-height:44px;display:flex;align-items:center;justify-content:space-between;text-align:left">
+                  <div>
+                    <div style="font-size:13.5px;font-weight:600">Auto-Sync</div>
+                    <div style="font-size:11px;color:var(--ink-muted)">Background push on edits + pull on open</div>
+                  </div>
+                  <div class="toggle-track ${sync.autoSync ? 'on' : ''}"><div class="toggle-thumb"></div></div>
+                </button>
+
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;padding-top:2px">
+                  <button type="button" id="sync-push-btn" class="btn btn-primary" style="font-size:12.5px">↑ Push to Drive</button>
+                  <button type="button" id="sync-pull-btn" class="btn btn-soft" style="font-size:12.5px">↓ Pull from Drive</button>
+                </div>
+
+                <!-- Collapsible Apps Script Setup Code -->
+                <div style="border-top:1px solid var(--border-soft);padding-top:8px">
+                  <button type="button" id="toggle-script-help" style="font-size:12px;font-weight:600;color:var(--accent);display:flex;align-items:center;gap:5px">
+                    <span>▸ View 2-Minute Google Apps Script Code</span>
+                  </button>
+                  <div id="script-help-box" class="hidden">
+                    <p style="margin:6px 0 0;font-size:11.5px;color:var(--ink-muted);line-height:1.45">
+                      Go to <strong>script.google.com</strong> → New Project → paste below → Deploy → Web App (Execute as: <em>Me</em>, Access: <em>Anyone</em>) → paste the URL above.
+                    </p>
+                    <pre class="script-pre">${escapeHtml(APPS_SCRIPT_SNIPPET)}</pre>
+                    <button type="button" id="copy-script-btn" class="btn btn-soft btn-full" style="min-height:38px;font-size:12px;margin-top:8px">⧉ Copy Apps Script Code</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Local Backup & Export -->
+            <div>
+              <p class="section-label">Local Backup &amp; Export</p>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+                <button type="button" id="exp-json-btn" class="btn btn-paper" style="font-size:12.5px">↓ Export JSON</button>
+                <button type="button" id="imp-json-btn" class="btn btn-paper" style="font-size:12.5px">↑ Import JSON</button>
+                <button type="button" id="exp-md-btn" class="btn btn-paper" style="font-size:12.5px">↓ Export .MD</button>
+                <button type="button" id="copy-md-btn" class="btn btn-paper" style="font-size:12.5px">⧉ Copy Markdown</button>
+              </div>
+            </div>
+
+            <!-- BuJo Key -->
+            <div>
+              <p class="section-label">Bullet Journal Key</p>
+              <div class="card" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:12.5px">
+                <div style="display:flex;align-items:center;gap:7px">${getBulletSVG('task','open',16)} Task Open</div>
+                <div style="display:flex;align-items:center;gap:7px">${getBulletSVG('task','completed',16)} Task Done</div>
+                <div style="display:flex;align-items:center;gap:7px">${getBulletSVG('task','migrated',16)} Migrated</div>
+                <div style="display:flex;align-items:center;gap:7px">${getBulletSVG('task','scheduled',16)} Scheduled</div>
+                <div style="display:flex;align-items:center;gap:7px">${getBulletSVG('event','open',16)} Event</div>
+                <div style="display:flex;align-items:center;gap:7px">${getBulletSVG('note','open',16)} Note</div>
+                <div style="display:flex;align-items:center;gap:7px"><span style="width:16px;text-align:center;font-family:var(--font-mono);font-weight:700;color:var(--accent)">*</span> Priority</div>
+                <div style="display:flex;align-items:center;gap:7px"><span style="width:16px;text-align:center;font-family:var(--font-mono);font-weight:700;color:var(--ochre)">!</span> Inspiration</div>
+              </div>
+            </div>
+
+            <!-- Install on iPhone Tip -->
+            <div>
+              <p class="section-label">Install on iPhone</p>
+              <div class="card" style="font-size:12.5px;color:var(--ink-sec);line-height:1.5">
+                Open your hosted page in <strong>Safari</strong> → tap <strong>Share</strong> (square with ↑) → tap <strong>Add to Home Screen</strong>. Dot &amp; Ink will launch full-screen with its own icon and work offline.
+              </div>
+            </div>
+
+            <!-- Reset -->
+            <button type="button" id="reset-all-btn" class="btn btn-danger-soft btn-full" style="font-size:12.5px">
+              Clear All Entries &amp; Start Fresh Notebook
+            </button>
+          </div>
+        `, true);
+
+        const saveSyncFields = () => {
+          state.settings.sync.url = document.getElementById('sync-url-input').value.trim();
+          state.settings.sync.token = document.getElementById('sync-token-input').value;
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        };
+
+        document.getElementById('set-close')?.addEventListener('click', () => { saveSyncFields(); closeSheet(); render(); });
+        document.getElementById('sync-url-input')?.addEventListener('change', saveSyncFields);
+        document.getElementById('sync-token-input')?.addEventListener('change', saveSyncFields);
+
+        document.getElementById('set-dot-toggle')?.addEventListener('click', () => {
+          state.settings.dotGrid = !state.settings.dotGrid;
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          applyAppearance();
+          openSettingsSheet();
+        });
+        document.getElementById('set-theme-toggle')?.addEventListener('click', () => {
+          state.settings.theme = state.settings.theme === 'dark' ? 'light' : 'dark';
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          applyAppearance();
+          render();
+          openSettingsSheet();
+        });
+        document.getElementById('sync-auto-toggle')?.addEventListener('click', () => {
+          saveSyncFields();
+          state.settings.sync.autoSync = !state.settings.sync.autoSync;
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          openSettingsSheet();
+        });
+
+        document.getElementById('sync-push-btn')?.addEventListener('click', async () => {
+          saveSyncFields();
+          await pushToGoogleDrive(false);
+          openSettingsSheet();
+        });
+        document.getElementById('sync-pull-btn')?.addEventListener('click', async () => {
+          saveSyncFields();
+          await pullFromGoogleDrive(false);
+          openSettingsSheet();
+        });
+
+        document.getElementById('toggle-script-help')?.addEventListener('click', () => {
+          document.getElementById('script-help-box').classList.toggle('hidden');
+        });
+        document.getElementById('copy-script-btn')?.addEventListener('click', () => {
+          showToast(copyTextSafe(APPS_SCRIPT_SNIPPET) ? 'Apps Script copied' : 'Select & copy manually');
+        });
+
+        document.getElementById('exp-json-btn')?.addEventListener('click', () => {
+          downloadFile(`dot-and-ink-${getTodayStr()}.json`, JSON.stringify(getSyncablePayload(), null, 2), 'application/json');
+          showToast('Exported JSON backup');
+        });
+        document.getElementById('imp-json-btn')?.addEventListener('click', () => {
+          jsonImportInput.value = '';
+          jsonImportInput.click();
+        });
+        document.getElementById('exp-md-btn')?.addEventListener('click', () => {
+          downloadFile(`bullet-journal-${getTodayStr()}.md`, generateMarkdownExport(), 'text/markdown');
+          showToast('Exported Markdown');
+        });
+        document.getElementById('copy-md-btn')?.addEventListener('click', () => {
+          showToast(copyTextSafe(generateMarkdownExport()) ? 'Markdown copied' : 'Use Export .MD');
+        });
+
+        const resetBtn = document.getElementById('reset-all-btn');
+        resetBtn?.addEventListener('click', () => {
+          if (!resetArmed) {
+            resetArmed = true;
+            resetBtn.textContent = 'Tap again to confirm clearing all entries';
+            resetBtn.className = 'btn btn-primary btn-full';
+            return;
+          }
+          state.entries = [];
+          state.collections = [
+            { id: generateId(), title: 'Ideas', colorId: 'ochre', createdAt: Date.now() }
+          ];
+          ui.captureCollectionId = null;
+          ui.view = 'daily';
+          ui.selectedDate = getTodayStr();
+          persistState(true);
+          closeSheet();
+          render();
+          showToast('Fresh blank notebook ready');
+        });
+      }
+
+      /* --- 13G. JSON Import Merge vs Replace Confirmation Sheet --- */
+      function openImportModeSheet(importedData) {
+        const countE = importedData.entries.length;
+        const countC = importedData.collections.length;
+
+        openSheet(`
+          <div style="display:flex;flex-direction:column;gap:13px">
+            <h3 style="margin:0;font-size:16px;font-weight:700">Import Backup</h3>
+            <p style="margin:0;font-size:13px;color:var(--ink-sec);line-height:1.45">
+              Found <strong>${countE} entries</strong> and <strong>${countC} collections</strong>. How would you like to import?
+            </p>
+            <button type="button" id="imp-merge-btn" class="btn btn-primary btn-full">Merge with Existing Journal</button>
+            <button type="button" id="imp-replace-btn" class="btn btn-danger-soft btn-full">Replace Entire Journal</button>
+            <button type="button" id="imp-cancel-btn" class="btn btn-soft btn-full">Cancel</button>
+          </div>
+        `);
+
+        document.getElementById('imp-cancel-btn')?.addEventListener('click', closeSheet);
+
+        document.getElementById('imp-merge-btn')?.addEventListener('click', () => {
+          const norm = normalizeState({ ...importedData, settings: state.settings });
+          const colIds = new Set(state.collections.map(c => c.id));
+          norm.collections.forEach(c => { if (!colIds.has(c.id)) state.collections.push(c); });
+          const entIds = new Set(state.entries.map(e => e.id));
+          let added = 0;
+          norm.entries.forEach(e => { if (!entIds.has(e.id)) { state.entries.push(e); added++; } });
+          persistState(true);
+          closeSheet();
+          render();
+          showToast(`Merged ${added} new entries`);
+        });
+
+        document.getElementById('imp-replace-btn')?.addEventListener('click', () => {
+          state = normalizeState({ ...importedData, settings: state.settings });
+          ui.view = 'daily';
+          ui.captureCollectionId = null;
+          persistState(true);
+          closeSheet();
+          render();
+          showToast(`Restored ${state.entries.length} entries`);
+        });
+      }
+
+      jsonImportInput.addEventListener('change', e => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(String(reader.result));
+            if (!parsed || !Array.isArray(parsed.entries) || !Array.isArray(parsed.collections)) {
+              throw new Error('Invalid JSON structure');
+            }
+            openImportModeSheet(parsed);
+          } catch (err) {
+            showToast('Invalid JSON backup file');
+          }
+        };
+        reader.readAsText(file);
+      });
+
+      /* ===================================================================
+         14. QUICK CAPTURE EVENTS & SMART PREFIX SHORTCUTS
+         =================================================================== */
+      document.querySelectorAll('.type-pill').forEach(pill => {
+        pill.addEventListener('click', () => {
+          ui.captureType = pill.dataset.captureType;
+          renderQuickCaptureUI();
+          captureInput.focus();
+        });
+      });
+
+      capturePriorityBtn.addEventListener('click', () => {
+        ui.capturePriority = !ui.capturePriority;
+        renderQuickCaptureUI();
+        captureInput.focus();
+      });
+
+      captureHashBtn.addEventListener('click', () => {
+        const val = captureInput.value;
+        const pos = captureInput.selectionStart ?? val.length;
+        const left = val.slice(0, pos);
+        const right = val.slice(pos);
+        const needsSpace = left.length > 0 && !/\s$/.test(left);
+        const insert = (needsSpace ? ' #' : '#');
+        captureInput.value = left + insert + right;
+        const nextPos = left.length + insert.length;
+        captureInput.focus();
+        captureInput.setSelectionRange(nextPos, nextPos);
+        updateHashtagTray(true);
+      });
+
+      captureColBtn.addEventListener('click', e => {
+        e.stopPropagation();
+        ui.collectionPopoverOpen = !ui.collectionPopoverOpen;
+        renderCollectionPopover();
+      });
+
+      captureAutoTagBtn.addEventListener('click', () => {
+        ui.tagAutoAppend = !ui.tagAutoAppend;
+        renderQuickCaptureUI();
+        captureInput.focus();
+      });
+
+      document.addEventListener('click', e => {
+        if (ui.collectionPopoverOpen && !colPopover.contains(e.target) && !captureColBtn.contains(e.target)) {
+          ui.collectionPopoverOpen = false;
+          renderCollectionPopover();
+        }
+      });
+
+      captureInput.addEventListener('input', () => {
+        const v = captureInput.value;
+        if (v.startsWith('- ')) {
+          ui.captureType = 'note';
+          captureInput.value = v.slice(2);
+          renderQuickCaptureUI();
+        } else if (v.startsWith('o ') || v.startsWith('O ')) {
+          ui.captureType = 'event';
+          captureInput.value = v.slice(2);
+          renderQuickCaptureUI();
+        } else if (v.startsWith('. ')) {
+          ui.captureType = 'task';
+          captureInput.value = v.slice(2);
+          renderQuickCaptureUI();
+        } else if (v.startsWith('* ')) {
+          ui.capturePriority = !ui.capturePriority;
+          captureInput.value = v.slice(2);
+          renderQuickCaptureUI();
+        }
+        updateHashtagTray(false);
+      });
+
+      captureForm.addEventListener('submit', e => {
+        e.preventDefault();
+        let text = captureInput.value.trim();
+        if (!text) return;
+
+        if (ui.view === 'tag' && ui.tagAutoAppend && ui.activeTagDisplay) {
+          if (!extractTags(text).includes(ui.activeTag)) {
+            text = `${text} #${ui.activeTagDisplay}`;
+          }
+        }
+
+        if (ui.view === 'daily' || ui.view === 'tag') {
+          const targetDate = ui.view === 'daily' ? ui.selectedDate : getTodayStr();
+          addEntry({
+            scope: 'daily',
+            date: targetDate,
+            collectionId: ui.captureCollectionId,
+            type: ui.captureType,
+            text,
+            priority: ui.capturePriority
+          });
+          if (ui.view === 'daily') {
+            if (
+              (ui.dailyFilter === 'open' && ui.captureType !== 'task') ||
+              (ui.dailyFilter === 'priority' && !ui.capturePriority) ||
+              (ui.dailyFilter === 'event' && ui.captureType !== 'event') ||
+              (ui.dailyFilter === 'note' && ui.captureType !== 'note')
+            ) {
+              ui.dailyFilter = 'all';
+            }
+          }
+        } else if (ui.view === 'monthly' && ui.monthlyTab === 'tasks') {
+          addEntry({
+            scope: 'monthly',
+            month: ui.selectedMonth,
+            collectionId: ui.captureCollectionId,
+            type: ui.captureType,
+            text,
+            priority: ui.capturePriority
+          });
+        } else if (ui.view === 'collection' && ui.activeCollectionId) {
+          addEntry({
+            scope: 'collection',
+            collectionId: ui.captureCollectionId || ui.activeCollectionId,
+            type: ui.captureType,
+            text,
+            priority: ui.capturePriority
+          });
+        }
+
+        captureInput.value = '';
+        ui.capturePriority = false;
+        hashtagTray.classList.add('hidden');
+        render();
+        captureInput.focus();
+
+        requestAnimationFrame(() => {
+          if (ui.view !== 'tag') {
+            mainEl.scrollTo({ top: mainEl.scrollHeight, behavior: 'smooth' });
+          }
+        });
+      });
+
+      /* ===================================================================
+         15. TOP NAVIGATION & HEADER ACTIONS
+         =================================================================== */
+      document.querySelectorAll('.nav-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+          const target = tab.dataset.nav;
+          if (target === 'daily' && ui.view === 'daily') ui.selectedDate = getTodayStr();
+          if (ui.view === 'collection' && target !== 'collection') ui.captureCollectionId = null;
+          ui.view = target;
+          ui.collectionPopoverOpen = false;
+          renderCollectionPopover();
+          render();
+          mainEl.scrollTop = 0;
+        });
+      });
+
+      document.getElementById('brand-home-btn')?.addEventListener('click', () => {
+        ui.view = 'daily';
+        ui.selectedDate = getTodayStr();
+        ui.captureCollectionId = null;
+        render();
+        mainEl.scrollTop = 0;
+      });
+
+      document.getElementById('header-search-btn')?.addEventListener('click', () => {
+        ui.view = 'index';
+        render();
+        mainEl.scrollTop = 0;
+        setTimeout(() => document.getElementById('index-search-input')?.focus(), 80);
+      });
+
+      document.getElementById('header-settings-btn')?.addEventListener('click', openSettingsSheet);
+
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') {
+          closeSheet();
+          if (ui.collectionPopoverOpen) {
+            ui.collectionPopoverOpen = false;
+            renderCollectionPopover();
+          }
+        }
+      });
+
+      /* ===================================================================
+         16. BOOTSTRAP & OPTIONAL AUTO-PULL ON OPEN
+         =================================================================== */
+      render();
+      if (state.settings.sync.autoSync && state.settings.sync.url) {
+        pullFromGoogleDrive(true);
+      }
+    })();
+  </script>
+</body>
+</html>
