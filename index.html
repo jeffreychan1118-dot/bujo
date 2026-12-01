@@ -1,0 +1,2522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Dot & Ink" />
+  <meta name="theme-color" content="#FAF7F2" id="theme-color-meta" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+  <title>Dot &amp; Ink — Personal Bullet Journal</title>
+  <style>
+    :root {
+      --bg-paper: #FAF7F2;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #F2ECE3;
+      --bg-input: #F6F2EB;
+      --ink: #2C2825;
+      --ink-sec: #5E564F;
+      --ink-muted: #8C8278;
+      --ink-faint: #B8AFA6;
+      --border: #E6DFD5;
+      --border-soft: #EFEAE2;
+      --dot-color: rgba(44, 40, 37, 0.11);
+      --accent: #C85A32;
+      --accent-soft: rgba(200, 90, 50, 0.12);
+      --sage: #5B7B65;
+      --sage-soft: rgba(91, 123, 101, 0.14);
+      --slate: #4A6B82;
+      --slate-soft: rgba(74, 107, 130, 0.14);
+      --ochre: #C28B34;
+      --ochre-soft: rgba(194, 139, 52, 0.15);
+      --plum: #7D5A7C;
+      --plum-soft: rgba(125, 90, 124, 0.14);
+      --teal: #2F7D7A;
+      --teal-soft: rgba(47, 125, 122, 0.14);
+      --rose: #B85C6E;
+      --rose-soft: rgba(184, 92, 110, 0.14);
+      --charcoal: #4A4744;
+      --charcoal-soft: rgba(74, 71, 68, 0.12);
+      --tag-bg: rgba(74, 107, 130, 0.11);
+      --tag-ink: #3E5D73;
+      --shadow-sm: 0 1px 3px rgba(44, 40, 37, 0.06);
+      --shadow-md: 0 6px 20px rgba(44, 40, 37, 0.10);
+      --shadow-sheet: 0 -8px 30px rgba(28, 26, 24, 0.18);
+      --radius: 14px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang TC", "Noto Sans TC", "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    body.dark {
+      --bg-paper: #1C1A18;
+      --bg-card: #262320;
+      --bg-subtle: #312D29;
+      --bg-input: #2B2824;
+      --ink: #F2ECE4;
+      --ink-sec: #C7BEB4;
+      --ink-muted: #93897E;
+      --ink-faint: #665E56;
+      --border: #3A3530;
+      --border-soft: #2F2B27;
+      --dot-color: rgba(242, 236, 228, 0.09);
+      --accent: #E07A52;
+      --accent-soft: rgba(224, 122, 82, 0.18);
+      --sage: #7DA389;
+      --sage-soft: rgba(125, 163, 137, 0.18);
+      --slate: #759BB5;
+      --slate-soft: rgba(117, 155, 181, 0.18);
+      --ochre: #DFAA52;
+      --ochre-soft: rgba(223, 170, 82, 0.18);
+      --plum: #A983A8;
+      --plum-soft: rgba(169, 131, 168, 0.18);
+      --teal: #57A6A3;
+      --teal-soft: rgba(87, 166, 163, 0.18);
+      --rose: #D47D8E;
+      --rose-soft: rgba(212, 125, 142, 0.18);
+      --charcoal: #A6A09A;
+      --charcoal-soft: rgba(166, 160, 154, 0.16);
+      --tag-bg: rgba(117, 155, 181, 0.18);
+      --tag-ink: #8FB3CC;
+      --shadow-sm: 0 1px 4px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 6px 22px rgba(0, 0, 0, 0.38);
+      --shadow-sheet: 0 -8px 32px rgba(0, 0, 0, 0.55);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0; padding: 0; height: 100%; width: 100%;
+      background: var(--bg-subtle); color: var(--ink);
+      font-family: var(--font-sans); font-size: 15px; line-height: 1.45;
+      overflow: hidden;
+    }
+    button, input, textarea, select { font-family: inherit; color: inherit; }
+    button { cursor: pointer; border: none; background: none; padding: 0; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* App Shell (iPhone frame on desktop, full bleed on mobile) */
+    #app-shell {
+      position: relative; margin: 0 auto; width: 100%; max-width: 480px;
+      height: 100%; height: 100dvh; display: flex; flex-direction: column;
+      background-color: var(--bg-paper); overflow: hidden;
+      box-shadow: 0 0 40px rgba(0, 0, 0, 0.12);
+    }
+    body.dot-grid #app-shell {
+      background-image: radial-gradient(var(--dot-color) 1.15px, transparent 1.15px);
+      background-size: 18px 18px;
+    }
+
+    /* Top Header */
+    #app-header {
+      flex-shrink: 0; padding: calc(10px + var(--safe-top)) 14px 10px;
+      background: var(--bg-paper); border-bottom: 1px solid var(--border-soft);
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      z-index: 15;
+    }
+    .header-left { min-width: 0; flex: 1; }
+    .header-title {
+      margin: 0; font-size: 18px; font-weight: 760; letter-spacing: -0.02em;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .header-sub {
+      margin: 1px 0 0; font-family: var(--font-mono); font-size: 10px;
+      letter-spacing: 0.06em; color: var(--ink-muted); text-transform: uppercase;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .header-actions { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+    .icon-btn {
+      min-width: 38px; min-height: 38px; border-radius: 11px;
+      display: inline-flex; align-items: center; justify-content: center;
+      color: var(--ink-sec); background: transparent; transition: background 0.15s;
+    }
+    .icon-btn:active { background: var(--bg-subtle); transform: scale(0.95); }
+
+    /* Main Scroll Area */
+    #main-content {
+      flex: 1; overflow-y: auto; overflow-x: hidden;
+      padding: 12px 14px 18px; -webkit-overflow-scrolling: touch;
+    }
+
+    /* Quick Capture Bar (pinned above bottom nav on Daily & Inbox) */
+    #capture-wrap {
+      flex-shrink: 0; background: var(--bg-card);
+      border-top: 1px solid var(--border); padding: 7px 10px 8px;
+      z-index: 18; position: relative;
+    }
+    #capture-wrap.hidden { display: none; }
+    #tag-ac-tray {
+      display: none; gap: 6px; overflow-x: auto; padding: 0 2px 7px;
+      margin-bottom: 2px; border-bottom: 1px solid var(--border-soft);
+    }
+    #tag-ac-tray.open { display: flex; }
+    .ac-pill {
+      flex-shrink: 0; padding: 4px 10px; border-radius: 999px;
+      background: var(--tag-bg); color: var(--tag-ink);
+      font-size: 12px; font-weight: 600;
+    }
+    .capture-tools {
+      display: flex; align-items: center; gap: 5px; overflow-x: auto;
+      padding-bottom: 6px;
+    }
+    .type-pill {
+      flex-shrink: 0; padding: 4px 9px; border-radius: 999px;
+      font-size: 12px; font-weight: 650; color: var(--ink-sec);
+      background: var(--bg-subtle); border: 1px solid transparent;
+      display: inline-flex; align-items: center; gap: 4px;
+    }
+    .type-pill.active {
+      background: var(--accent-soft); color: var(--accent); border-color: var(--accent);
+    }
+    .type-pill.prio-on {
+      background: var(--ochre-soft); color: var(--ochre); border-color: var(--ochre);
+    }
+    .capture-row { display: flex; align-items: center; gap: 7px; }
+    #capture-input {
+      flex: 1; min-width: 0; min-height: 40px; padding: 8px 12px;
+      border-radius: 12px; border: 1px solid var(--border);
+      background: var(--bg-input); font-size: 14.5px; outline: none;
+    }
+    #capture-input:focus { border-color: var(--accent); background: var(--bg-card); }
+    #capture-send {
+      min-width: 40px; min-height: 40px; border-radius: 12px;
+      background: var(--accent); color: #FFF; font-weight: 700;
+      display: inline-flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    #capture-send:active { transform: scale(0.95); }
+
+    /* Bottom Navigation */
+    #bottom-nav {
+      flex-shrink: 0; display: grid; grid-template-columns: repeat(5, 1fr);
+      background: var(--bg-card); border-top: 1px solid var(--border);
+      padding: 5px 4px calc(6px + var(--safe-bottom)); z-index: 20;
+    }
+    .nav-btn {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 2px; min-height: 44px; color: var(--ink-muted); font-size: 10.5px; font-weight: 620;
+      position: relative; border-radius: 10px;
+    }
+    .nav-btn.active { color: var(--accent); }
+    .nav-badge {
+      position: absolute; top: 2px; right: calc(50% - 20px);
+      min-width: 16px; height: 16px; padding: 0 4px; border-radius: 999px;
+      background: var(--accent); color: #FFF; font-family: var(--font-mono);
+      font-size: 9.5px; font-weight: 750; display: inline-flex; align-items: center; justify-content: center;
+    }
+
+    /* Common UI Components */
+    .card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 12px 13px; box-shadow: var(--shadow-sm);
+    }
+    .section-label {
+      margin: 0 0 7px; font-family: var(--font-mono); font-size: 10.5px;
+      font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      min-height: 40px; padding: 8px 14px; border-radius: 11px;
+      font-size: 13.5px; font-weight: 650; transition: transform 0.12s;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--accent); color: #FFF; }
+    .btn-subtle { background: var(--bg-subtle); color: var(--ink); }
+    .btn-danger { background: var(--accent-soft); color: var(--accent); }
+    .btn-full { width: 100%; }
+
+    .filter-row {
+      display: flex; align-items: center; gap: 6px; overflow-x: auto;
+      margin-bottom: 10px; padding-bottom: 2px;
+    }
+    .filter-pill {
+      flex-shrink: 0; padding: 5px 11px; border-radius: 999px;
+      font-size: 12px; font-weight: 650; color: var(--ink-sec);
+      background: var(--bg-card); border: 1px solid var(--border);
+    }
+    .filter-pill.active {
+      background: var(--ink); color: var(--bg-paper); border-color: var(--ink);
+    }
+    .segmented {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 4px;
+      background: var(--bg-subtle); padding: 3px; border-radius: 12px; margin-bottom: 11px;
+    }
+    .segmented-3 { grid-template-columns: repeat(3, 1fr); }
+    .seg-btn {
+      min-height: 34px; border-radius: 9px; font-size: 12.5px; font-weight: 650;
+      color: var(--ink-sec);
+    }
+    .seg-btn.active {
+      background: var(--bg-card); color: var(--ink); box-shadow: var(--shadow-sm);
+    }
+
+    /* Daily Date Bar & Migration Banner */
+    .date-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      margin-bottom: 10px; background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 13px; padding: 5px 7px; box-shadow: var(--shadow-sm);
+    }
+    .date-nav-btn {
+      min-width: 34px; min-height: 34px; border-radius: 9px;
+      display: inline-flex; align-items: center; justify-content: center;
+      color: var(--ink-sec); background: var(--bg-subtle); font-weight: 700;
+    }
+    .date-picker-wrap {
+      position: relative; flex: 1; text-align: center;
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .date-label-btn {
+      font-size: 14px; font-weight: 720; color: var(--ink); padding: 4px 8px;
+    }
+    #native-date-input {
+      position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; cursor: pointer;
+    }
+    .today-chip {
+      padding: 5px 9px; border-radius: 8px; font-size: 11.5px; font-weight: 700;
+      background: var(--accent-soft); color: var(--accent);
+    }
+    .mig-banner {
+      width: 100%; margin-bottom: 10px; padding: 9px 12px; border-radius: 12px;
+      background: var(--ochre-soft); border: 1px solid rgba(194, 139, 52, 0.35);
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      text-align: left; color: var(--ink);
+    }
+
+    /* Entry Rows */
+    .entries-list { display: flex; flex-direction: column; gap: 7px; }
+    .entry-row {
+      display: flex; align-items: flex-start; gap: 6px;
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 13px; padding: 9px 10px 9px 7px; box-shadow: var(--shadow-sm);
+    }
+    .entry-row.is-priority { border-left: 3.5px solid var(--accent); }
+    .signifier-col {
+      width: 12px; flex-shrink: 0; display: flex; flex-direction: column;
+      align-items: center; padding-top: 3px; font-size: 12px; font-weight: 800; line-height: 1;
+    }
+    .bullet-btn {
+      min-width: 28px; min-height: 28px; flex-shrink: 0;
+      display: inline-flex; align-items: center; justify-content: center;
+      border-radius: 8px; color: var(--ink);
+    }
+    .bullet-btn:active { background: var(--bg-subtle); }
+    .entry-body { flex: 1; min-width: 0; padding-top: 2px; cursor: pointer; }
+    .entry-text {
+      font-size: 14.5px; line-height: 1.4; color: var(--ink);
+      word-break: break-word;
+    }
+    .entry-text.done { text-decoration: line-through; color: var(--ink-muted); }
+    .entry-text.cancelled { text-decoration: line-through; color: var(--ink-faint); }
+    .entry-text.migrated { color: var(--ink-muted); font-style: italic; }
+    .entry-meta-row {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-top: 5px;
+    }
+    .meta-tag {
+      display: inline-flex; align-items: center; gap: 3px;
+      padding: 2px 7px; border-radius: 6px; font-family: var(--font-mono);
+      font-size: 10.5px; font-weight: 600; background: var(--bg-subtle); color: var(--ink-sec);
+    }
+    .col-badge {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 2px 7px; border-radius: 999px; font-size: 10.5px; font-weight: 680;
+    }
+    .col-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; display: inline-block; }
+    .tag-pill {
+      display: inline-block; padding: 0 5px; border-radius: 5px;
+      background: var(--tag-bg); color: var(--tag-ink); font-weight: 620; font-size: 13px;
+    }
+    .url-chip {
+      display: inline-flex; align-items: center; gap: 3px;
+      padding: 2px 7px; border-radius: 6px; font-size: 10.5px; font-weight: 650;
+      background: var(--slate-soft); color: var(--slate); text-decoration: none;
+    }
+    .pending-badge {
+      display: inline-flex; align-items: center; gap: 4px; padding: 2px 7px; border-radius: 6px;
+      font-family: var(--font-mono); font-size: 10.5px; font-weight: 680;
+      background: var(--bg-subtle); color: var(--ink-sec);
+    }
+    .pending-badge.amber { background: var(--ochre-soft); color: var(--ochre); }
+    .pending-badge.urgent { background: var(--accent-soft); color: var(--accent); }
+    .row-quick-btn {
+      flex-shrink: 0; padding: 5px 8px; border-radius: 8px;
+      background: var(--accent-soft); color: var(--accent);
+      font-size: 11px; font-weight: 700; align-self: center;
+    }
+
+    /* Evening Check-in Card */
+    .evening-card {
+      margin-top: 14px; background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 14px; overflow: hidden; box-shadow: var(--shadow-sm);
+    }
+    .evening-head {
+      width: 100%; padding: 11px 13px; display: flex; align-items: center;
+      justify-content: space-between; gap: 8px; text-align: left;
+    }
+    .evening-body { padding: 0 13px 13px; border-top: 1px solid var(--border-soft); }
+    .evening-body.collapsed { display: none; }
+    .evening-chevron { transition: transform 0.2s ease; color: var(--ink-muted); }
+    .evening-chevron.open { transform: rotate(180deg); }
+    .field-label {
+      display: block; font-size: 11.5px; font-weight: 700; color: var(--ink-sec);
+      margin: 10px 0 4px;
+    }
+    .text-area, .text-input, .select-input {
+      width: 100%; padding: 9px 11px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--bg-input);
+      font-size: 13.5px; outline: none;
+    }
+    .text-area { resize: vertical; min-height: 62px; line-height: 1.45; }
+    .text-area:focus, .text-input:focus, .select-input:focus {
+      border-color: var(--accent); background: var(--bg-card);
+    }
+
+    /* Inbox Cards & Pinned Slim Bar */
+    .pinned-slim-card {
+      width: 100%; min-height: 42px; padding: 9px 12px; margin-bottom: 10px;
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-left: 3.5px solid var(--accent); border-radius: 13px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      box-shadow: var(--shadow-sm); text-align: left;
+    }
+    .pinned-slim-card:active { transform: scale(0.985); }
+    .inbox-card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 10px; margin-bottom: 9px; box-shadow: var(--shadow-sm);
+    }
+    .inbox-card .entry-row { border: none; box-shadow: none; padding: 0; background: transparent; }
+    .inbox-actions {
+      display: grid; grid-template-columns: 1fr 1fr auto; gap: 6px;
+      margin-top: 9px; padding-top: 8px; border-top: 1px solid var(--border-soft);
+    }
+    .inbox-btn {
+      min-height: 34px; padding: 6px 10px; border-radius: 9px;
+      font-size: 12px; font-weight: 700; text-align: center;
+    }
+
+    /* Zero-Scroll Index 2x3 Square-Card Grid */
+    .domain-square-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px;
+    }
+    .domain-square-card {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 15px;
+      overflow: hidden; text-align: left; display: flex; flex-direction: column;
+      min-height: 122px; box-shadow: var(--shadow-sm);
+    }
+    .domain-square-card:active { transform: scale(0.97); }
+    .domain-square-bar { height: 4px; width: 100%; flex-shrink: 0; }
+    .domain-square-body { padding: 9px 10px 10px; display: flex; flex-direction: column; flex: 1; min-width: 0; }
+    .domain-square-head { display: flex; align-items: center; justify-content: space-between; gap: 4px; margin-bottom: 6px; }
+    .domain-square-title {
+      font-size: 13.5px; font-weight: 720; color: var(--ink);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .domain-square-count {
+      font-family: var(--font-mono); font-size: 10px; color: var(--ink-muted);
+      background: var(--bg-subtle); padding: 1px 6px; border-radius: 999px; flex-shrink: 0;
+    }
+    .domain-bullet-list {
+      list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2.5px;
+    }
+    .domain-bullet-list li {
+      font-size: 11.5px; color: var(--ink-sec); line-height: 1.32;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+
+    /* Zero-Scroll Insights Cockpit */
+    .stacked-bar {
+      display: flex; height: 14px; width: 100%; border-radius: 999px;
+      overflow: hidden; background: var(--bg-subtle); gap: 1.5px;
+    }
+    .stacked-seg { height: 100%; transition: width 0.3s ease; }
+    .legend-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 9px; }
+    .legend-chip {
+      display: inline-flex; align-items: center; gap: 5px; padding: 4px 8px;
+      border-radius: 999px; background: var(--bg-paper); border: 1px solid var(--border);
+      font-size: 11px; font-weight: 620; color: var(--ink-sec);
+    }
+    .cockpit-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; margin-bottom: 11px;
+    }
+    .cockpit-tile {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 12px 12px 11px; text-align: left; display: flex; flex-direction: column;
+      justify-content: space-between; min-height: 98px; box-shadow: var(--shadow-sm);
+    }
+    .cockpit-tile:active { transform: scale(0.97); }
+    .cockpit-tile-top { display: flex; align-items: center; justify-content: space-between; gap: 4px; }
+    .cockpit-tile-label {
+      font-family: var(--font-mono); font-size: 10px; font-weight: 700;
+      letter-spacing: 0.05em; text-transform: uppercase; color: var(--ink-muted);
+    }
+    .cockpit-tile-val {
+      font-family: var(--font-mono); font-size: 20px; font-weight: 760;
+      color: var(--ink); margin: 5px 0 3px; line-height: 1.1;
+    }
+    .cockpit-tile-sub { font-size: 11px; color: var(--ink-sec); line-height: 1.3; }
+
+    /* Plan Views */
+    .cal-day-row {
+      display: flex; align-items: flex-start; gap: 8px; padding: 7px 9px;
+      border-bottom: 1px solid var(--border-soft); background: var(--bg-card);
+    }
+    .cal-day-row.is-today { background: var(--accent-soft); }
+    .cal-day-num {
+      width: 46px; flex-shrink: 0; font-family: var(--font-mono);
+      font-size: 11.5px; font-weight: 700; color: var(--ink-sec); padding-top: 2px;
+    }
+    .cal-day-entries { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+    .cal-mini-item {
+      font-size: 12.5px; color: var(--ink); white-space: nowrap;
+      overflow: hidden; text-overflow: ellipsis; cursor: pointer;
+    }
+    .cal-add-btn {
+      min-width: 28px; min-height: 28px; border-radius: 7px;
+      background: var(--bg-subtle); color: var(--ink-sec); font-weight: 700;
+      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+
+    /* Collections Grid inside Domain Sheet */
+    .collections-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+    .collection-card {
+      background: var(--bg-paper); border: 1px solid var(--border); border-radius: 13px;
+      overflow: hidden; text-align: left; display: flex; flex-direction: column;
+    }
+    .collection-card-bar { height: 4px; width: 100%; }
+    .collection-card-body { padding: 10px; }
+    .collection-card-title { font-size: 13.5px; font-weight: 700; color: var(--ink); margin-bottom: 3px; }
+    .collection-card-meta { font-family: var(--font-mono); font-size: 10.5px; color: var(--ink-muted); }
+
+    /* Tag Cloud */
+    .tag-cloud { display: flex; flex-wrap: wrap; gap: 7px; }
+    .tag-cloud-pill {
+      display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px;
+      border-radius: 999px; background: var(--tag-bg); color: var(--tag-ink);
+      font-size: 13px; font-weight: 650;
+    }
+    .tag-cloud-count {
+      font-family: var(--font-mono); font-size: 10.5px; opacity: 0.75;
+    }
+
+    /* Empty State */
+    .empty-state {
+      text-align: center; padding: 28px 18px; background: var(--bg-card);
+      border: 1px dashed var(--border); border-radius: 14px;
+    }
+    .empty-icon { font-size: 26px; margin-bottom: 6px; color: var(--ink-muted); }
+
+    /* Bottom Sheet Modal */
+    #sheet-backdrop {
+      position: fixed; inset: 0; background: rgba(20, 18, 16, 0.48);
+      z-index: 50; display: none; align-items: flex-end; justify-content: center;
+    }
+    #sheet-backdrop.open { display: flex; }
+    #sheet-panel {
+      width: 100%; max-width: 480px; max-height: 88dvh;
+      background: var(--bg-paper); border-radius: 20px 20px 0 0;
+      box-shadow: var(--shadow-sheet); display: flex; flex-direction: column;
+      overflow: hidden; animation: slideUp 0.18s ease-out;
+    }
+    @keyframes slideUp { from { transform: translateY(24px); opacity: 0.6; } to { transform: translateY(0); opacity: 1; } }
+    .sheet-handle {
+      width: 38px; height: 4px; border-radius: 999px; background: var(--border);
+      margin: 8px auto 4px; flex-shrink: 0;
+    }
+    #sheet-body {
+      padding: 8px 16px calc(22px + var(--safe-bottom)); overflow-y: auto; flex: 1;
+    }
+
+    /* Toast */
+    #toast {
+      position: fixed; left: 50%; bottom: calc(74px + var(--safe-bottom));
+      transform: translateX(-50%) translateY(16px);
+      background: #2C2825; color: #FAF7F2; padding: 10px 14px; border-radius: 12px;
+      font-size: 13px; font-weight: 600; box-shadow: var(--shadow-md);
+      display: flex; align-items: center; gap: 10px; z-index: 80;
+      opacity: 0; pointer-events: none; transition: opacity 0.18s, transform 0.18s;
+      max-width: calc(100% - 28px);
+    }
+    body.dark #toast { background: #F2ECE4; color: #1C1A18; }
+    #toast.show { opacity: 1; pointer-events: auto; transform: translateX(-50%) translateY(0); }
+    .toast-undo {
+      padding: 4px 9px; border-radius: 7px; background: var(--accent);
+      color: #FFF; font-size: 12px; font-weight: 700;
+    }
+
+    /* Colour Swatches */
+    .swatch-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+    .swatch-btn {
+      width: 28px; height: 28px; border-radius: 50%; border: 2px solid transparent;
+    }
+    .swatch-btn.selected { border-color: var(--ink); transform: scale(1.1); }
+    .code-pre {
+      background: var(--bg-input); border: 1px solid var(--border); border-radius: 10px;
+      padding: 10px; font-family: var(--font-mono); font-size: 11px; line-height: 1.45;
+      overflow-x: auto; white-space: pre-wrap; word-break: break-word; max-height: 220px;
+    }
+  </style>
+</head>
+<body class="dot-grid">
+  <div id="app-shell">
+    <header id="app-header">
+      <div class="header-left">
+        <h1 class="header-title" id="header-title">Dot &amp; Ink</h1>
+        <p class="header-sub" id="header-sub">DAILY LOG</p>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="btn-search" aria-label="Global Search" title="Search">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><line x1="20" y1="20" x2="16.65" y2="16.65"></line></svg>
+        </button>
+        <button type="button" class="icon-btn" id="btn-settings" aria-label="Settings" title="Settings">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+        </button>
+      </div>
+    </header>
+
+    <main id="main-content" class="no-scrollbar"></main>
+
+    <section id="capture-wrap" aria-label="Quick Capture">
+      <div id="tag-ac-tray" class="no-scrollbar"></div>
+      <div class="capture-tools no-scrollbar">
+        <button type="button" class="type-pill active" data-cap-type="task">• Task</button>
+        <button type="button" class="type-pill" data-cap-type="event">○ Event</button>
+        <button type="button" class="type-pill" data-cap-type="note">– Note</button>
+        <button type="button" class="type-pill" data-cap-type="spark">~ Spark</button>
+        <button type="button" class="type-pill" id="cap-prio-btn">* Priority</button>
+        <button type="button" class="type-pill" id="cap-hash-btn"># Tag</button>
+        <button type="button" class="type-pill" id="cap-col-btn">Folder: None</button>
+      </div>
+      <div class="capture-row">
+        <input type="text" id="capture-input" placeholder="Rapid log... (. task, o event, - note, ~ spark)" autocomplete="off" />
+        <button type="button" id="capture-send" aria-label="Add Entry">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg>
+        </button>
+      </div>
+    </section>
+
+    <nav id="bottom-nav" aria-label="Primary Navigation">
+      <button type="button" class="nav-btn active" data-tab="daily">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="3"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+        <span>Daily</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="inbox">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"></polyline><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"></path></svg>
+        <span>Inbox</span>
+        <span class="nav-badge" id="inbox-badge" style="display:none">0</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="plan">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><circle cx="4" cy="6" r="1"></circle><circle cx="4" cy="12" r="1"></circle><circle cx="4" cy="18" r="1"></circle></svg>
+        <span>Plan</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="index">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg>
+        <span>Index</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="insights">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 20V10"></path><path d="M18 20V4"></path><path d="M6 20v-4"></path></svg>
+        <span>Insights</span>
+      </button>
+    </nav>
+  </div>
+
+  <div id="sheet-backdrop" role="dialog" aria-modal="true">
+    <div id="sheet-panel">
+      <div class="sheet-handle"></div>
+      <div id="sheet-body" class="no-scrollbar"></div>
+    </div>
+  </div>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ================= 1. CONSTANTS & PALETTE ================= */
+      const STORAGE_KEY = 'dot_and_ink_bujo_v1';
+      const LEGACY_KEYS = ['dotAndInkData', 'bujo_data'];
+      const MONTHS_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+      const MONTHS_FULL = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+      const WEEKDAYS_SHORT = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+
+      const PALETTE = [
+        { id: 'terracotta', name: 'Terracotta', hex: '#C85A32', soft: 'var(--accent-soft)', ink: 'var(--accent)' },
+        { id: 'slate',      name: 'Slate',      hex: '#4A6B82', soft: 'var(--slate-soft)',  ink: 'var(--slate)' },
+        { id: 'sage',       name: 'Sage',       hex: '#5B7B65', soft: 'var(--sage-soft)',   ink: 'var(--sage)' },
+        { id: 'ochre',      name: 'Ochre',      hex: '#C28B34', soft: 'var(--ochre-soft)',  ink: 'var(--ochre)' },
+        { id: 'plum',       name: 'Plum',       hex: '#7D5A7C', soft: 'var(--plum-soft)',   ink: 'var(--plum)' },
+        { id: 'teal',       name: 'Teal',       hex: '#2F7D7A', soft: 'var(--teal-soft)',   ink: 'var(--teal)' },
+        { id: 'rose',       name: 'Rose',       hex: '#B85C6E', soft: 'var(--rose-soft)',   ink: 'var(--rose)' },
+        { id: 'charcoal',   name: 'Charcoal',   hex: '#4A4744', soft: 'var(--charcoal-soft)', ink: 'var(--charcoal)' }
+      ];
+
+      const DEFAULT_DOMAINS = [
+        { id: 'dom_work',     name: 'Work',     zh: '工作',     colorId: 'terracotta' },
+        { id: 'dom_career',   name: 'Career',   zh: '職業發展', colorId: 'slate' },
+        { id: 'dom_family',   name: 'Family',   zh: '家庭',     colorId: 'sage' },
+        { id: 'dom_finance',  name: 'Finance',  zh: '財務',     colorId: 'ochre' },
+        { id: 'dom_personal', name: 'Personal', zh: '興趣',     colorId: 'plum' }
+      ];
+
+      const DEFAULT_COLLECTIONS = [
+        { id: 'col_work',     title: 'Daily Ops',      domainId: 'dom_work',     colorId: 'terracotta' },
+        { id: 'col_career',   title: 'Career Roadmap', domainId: 'dom_career',   colorId: 'slate' },
+        { id: 'col_family',   title: 'Home & Family',  domainId: 'dom_family',   colorId: 'sage' },
+        { id: 'col_finance',  title: 'Wealth & Budget',domainId: 'dom_finance',  colorId: 'ochre' },
+        { id: 'col_personal', title: 'Ideas & Reading',domainId: 'dom_personal', colorId: 'plum' }
+      ];
+
+      const DEFAULT_MANUAL = [
+        '1. Protect 09:00-11:30 for deep Work or Career focus.',
+        '2. Dump fleeting ideas & links into ~ Inbox; clear to 0 every Sunday.',
+        '3. Migrate tasks at most twice — on the 3rd time, break down or Drop (—).',
+        '4. Log 1 Friction & 1 Win every evening to spot energy leaks.'
+      ].join('\n');
+
+      const APPS_SCRIPT_CODE = [
+        'const FILE_NAME = "dot-and-ink-bujo.json";',
+        'const SECRET_TOKEN = ""; // Optional: set a private passphrase',
+        '',
+        'function doGet(e) {',
+        '  if (SECRET_TOKEN && (!e.parameter || e.parameter.token !== SECRET_TOKEN)) {',
+        '    return ContentService.createTextOutput(JSON.stringify({ ok: false, error: "Unauthorized" })).setMimeType(ContentService.MimeType.JSON);',
+        '  }',
+        '  const files = DriveApp.getFilesByName(FILE_NAME);',
+        '  if (!files.hasNext()) return ContentService.createTextOutput(JSON.stringify({ ok: true, data: null })).setMimeType(ContentService.MimeType.JSON);',
+        '  const text = files.next().getBlob().getDataAsString();',
+        '  return ContentService.createTextOutput(JSON.stringify({ ok: true, data: JSON.parse(text) })).setMimeType(ContentService.MimeType.JSON);',
+        '}',
+        '',
+        'function doPost(e) {',
+        '  const payload = JSON.parse(e.postData.contents || "{}");',
+        '  if (SECRET_TOKEN && payload.token !== SECRET_TOKEN) {',
+        '    return ContentService.createTextOutput(JSON.stringify({ ok: false, error: "Unauthorized" })).setMimeType(ContentService.MimeType.JSON);',
+        '  }',
+        '  const jsonStr = JSON.stringify(payload.data || {}, null, 2);',
+        '  const files = DriveApp.getFilesByName(FILE_NAME);',
+        '  if (files.hasNext()) { files.next().setContent(jsonStr); } else { DriveApp.createFile(FILE_NAME, jsonStr, MimeType.PLAIN_TEXT); }',
+        '  return ContentService.createTextOutput(JSON.stringify({ ok: true, savedAt: new Date().toISOString() })).setMimeType(ContentService.MimeType.JSON);',
+        '}'
+      ].join('\n');
+
+      /* ================= 2. UTILITIES ================= */
+      const pad2 = n => String(n).padStart(2, '0');
+      const todayStr = () => {
+        const d = new Date();
+        return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+      };
+      const parseLocalDate = str => {
+        if (!str || !/^\d{4}-\d{2}-\d{2}$/.test(str)) return new Date();
+        const [y, m, d] = str.split('-').map(Number);
+        return new Date(y, m - 1, d);
+      };
+      const addDays = (dateStr, delta) => {
+        const d = parseLocalDate(dateStr);
+        d.setDate(d.getDate() + delta);
+        return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+      };
+      const addMonths = (ym, delta) => {
+        const [y, m] = ym.split('-').map(Number);
+        const d = new Date(y, m - 1 + delta, 1);
+        return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}`;
+      };
+      const diffDays = (fromStr, toStr) => {
+        if (!fromStr || !toStr) return 0;
+        return Math.round((parseLocalDate(toStr) - parseLocalDate(fromStr)) / 86400000);
+      };
+      const formatDateFull = dateStr => {
+        if (!dateStr) return '';
+        const d = parseLocalDate(dateStr);
+        return `${MONTHS_SHORT[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}`;
+      };
+      const formatDateWithDay = dateStr => {
+        if (!dateStr) return '';
+        const d = parseLocalDate(dateStr);
+        return `${MONTHS_SHORT[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()} · ${WEEKDAYS_SHORT[d.getDay()]}`;
+      };
+      const formatMonthTitle = ym => {
+        const [y, m] = ym.split('-').map(Number);
+        return `${MONTHS_FULL[m - 1]} ${y}`;
+      };
+      const formatMonthShort = ym => {
+        const [y, m] = ym.split('-').map(Number);
+        return `${MONTHS_SHORT[m - 1]} ${y}`;
+      };
+      const formatAge = (originDate, refDate = todayStr()) => {
+        const days = Math.max(0, diffDays(originDate, refDate));
+        if (days < 365) return `${days}d`;
+        const yrs = Math.floor(days / 365);
+        const rem = days % 365;
+        return rem > 0 ? `${yrs}y ${rem}d` : `${yrs}y`;
+      };
+      const genId = () => 'id_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7);
+      const escapeHtml = s => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      const getPalette = id => PALETTE.find(p => p.id === id) || PALETTE[0];
+      const extractTags = text => {
+        const out = [];
+        const re = /#([\p{L}\p{N}_-]+)/gu;
+        let m;
+        while ((m = re.exec(String(text || ''))) !== null) out.push(m[1]);
+        return out;
+      };
+      const extractUrl = text => {
+        const m = String(text || '').match(/https?:\/\/[^\s]+/i);
+        return m ? m[0] : null;
+      };
+      const copyTextSafe = text => {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.focus();
+          ta.select();
+          const ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+          if (ok) return true;
+        } catch (e) {}
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).catch(() => {});
+          return true;
+        }
+        return false;
+      };
+
+      /* ================= 3. STATE & MIGRATION ================= */
+      function buildSeedState() {
+        const t = todayStr();
+        const yest = addDays(t, -1);
+        const old = addDays(t, -14);
+        const curYm = t.slice(0, 7);
+        const nextYm = addMonths(curYm, 1);
+        const now = new Date().toISOString();
+        return {
+          domains: DEFAULT_DOMAINS.map(d => ({ ...d })),
+          collections: DEFAULT_COLLECTIONS.map(c => ({ ...c })),
+          manual: DEFAULT_MANUAL,
+          reflections: {},
+          settings: { dark: false, dotGrid: true, syncUrl: '', syncToken: '', autoSync: false, lastSync: null },
+          entries: [
+            {
+              id: genId(), text: 'Review monthly ETF allocation & cashflow #理財', detail: 'Check dividend rebalance and emergency fund target.',
+              type: 'task', status: 'open', date: yest, originDate: old, futureMonth: null,
+              collectionId: 'col_finance', stage: 'learning', priority: false, inspiration: false,
+              migrateCount: 2, deleted: false, deletedAt: null, createdAt: new Date(Date.now() - 14 * 86400000).toISOString()
+            },
+            {
+              id: genId(), text: 'Finalize weekly deliverables & send update #work', detail: '- Confirm timeline\n- Highlight risks\n- Share next milestone',
+              type: 'task', status: 'open', date: t, originDate: t, futureMonth: null,
+              collectionId: 'col_work', stage: 'learning', priority: true, inspiration: false,
+              migrateCount: 0, deleted: false, deletedAt: null, createdAt: now
+            },
+            {
+              id: genId(), text: '19:00 Family dinner #family', detail: '',
+              type: 'event', status: 'open', date: t, originDate: t, futureMonth: null,
+              collectionId: 'col_family', stage: 'raw', priority: false, inspiration: false,
+              migrateCount: 0, deleted: false, deletedAt: null, createdAt: now
+            },
+            {
+              id: genId(), text: 'Bullet Journal 3-layer workflow https://bulletjournal.com #career #靈感', detail: '',
+              type: 'spark', status: 'open', date: null, originDate: t, futureMonth: null,
+              collectionId: null, stage: 'raw', priority: false, inspiration: true,
+              migrateCount: 0, deleted: false, deletedAt: null, createdAt: now
+            },
+            {
+              id: genId(), text: 'Weekend golden hour street photography walk #興趣 #靈感', detail: '',
+              type: 'spark', status: 'open', date: null, originDate: t, futureMonth: null,
+              collectionId: null, stage: 'raw', priority: false, inspiration: false,
+              migrateCount: 0, deleted: false, deletedAt: null, createdAt: now
+            },
+            {
+              id: genId(), text: 'Plan family weekend trip #family', detail: '',
+              type: 'event', status: 'open', date: null, originDate: t, futureMonth: nextYm,
+              collectionId: 'col_family', stage: 'raw', priority: false, inspiration: false,
+              migrateCount: 0, deleted: false, deletedAt: null, createdAt: now
+            }
+          ]
+        };
+      }
+
+      function normalizeState(raw) {
+        if (!raw || typeof raw !== 'object') return buildSeedState();
+        const domains = Array.isArray(raw.domains) && raw.domains.length ? raw.domains : DEFAULT_DOMAINS.map(d => ({ ...d }));
+        const domIds = new Set(domains.map(d => d.id));
+        const collections = (Array.isArray(raw.collections) && raw.collections.length ? raw.collections : DEFAULT_COLLECTIONS.map(c => ({ ...c }))).map(c => ({
+          id: c.id || genId(),
+          title: String(c.title || 'Untitled'),
+          domainId: domIds.has(c.domainId) ? c.domainId : domains[0].id,
+          colorId: getPalette(c.colorId).id
+        }));
+        const colIds = new Set(collections.map(c => c.id));
+        const entries = (Array.isArray(raw.entries) ? raw.entries : []).map(e => {
+          const created = e.createdAt || new Date().toISOString();
+          const dateVal = e.date || null;
+          const orig = e.originDate || dateVal || String(created).slice(0, 10) || todayStr();
+          return {
+            id: e.id || genId(),
+            text: String(e.text || ''),
+            detail: String(e.detail !== undefined ? e.detail : (e.detailNote || '')),
+            type: ['task', 'event', 'note', 'spark'].includes(e.type) ? e.type : 'task',
+            status: ['open', 'done', 'migrated', 'scheduled', 'cancelled'].includes(e.status) ? e.status : 'open',
+            date: dateVal,
+            originDate: orig,
+            futureMonth: e.futureMonth || null,
+            collectionId: colIds.has(e.collectionId) ? e.collectionId : null,
+            stage: ['raw', 'learning', 'distilled'].includes(e.stage) ? e.stage : 'raw',
+            priority: Boolean(e.priority),
+            inspiration: Boolean(e.inspiration),
+            migrateCount: Number(e.migrateCount !== undefined ? e.migrateCount : (e.migrationCount || 0)),
+            deleted: Boolean(e.deleted),
+            deletedAt: e.deleted ? (e.deletedAt || created) : null,
+            createdAt: created
+          };
+        });
+        return {
+          domains,
+          collections,
+          manual: typeof raw.manual === 'string' ? raw.manual : (typeof raw.userManual === 'string' ? raw.userManual : DEFAULT_MANUAL),
+          reflections: raw.reflections && typeof raw.reflections === 'object' ? raw.reflections : {},
+          settings: Object.assign({ dark: false, dotGrid: true, syncUrl: '', syncToken: '', autoSync: false, lastSync: null }, raw.settings || {}),
+          entries
+        };
+      }
+
+      function loadState() {
+        try {
+          let rawStr = localStorage.getItem(STORAGE_KEY);
+          if (!rawStr) {
+            for (const k of LEGACY_KEYS) {
+              const legacy = localStorage.getItem(k);
+              if (legacy) { rawStr = legacy; break; }
+            }
+          }
+          if (!rawStr) return buildSeedState();
+          return normalizeState(JSON.parse(rawStr));
+        } catch (err) {
+          return buildSeedState();
+        }
+      }
+
+      let state = loadState();
+      let syncTimer = null;
+
+      function saveState(triggerSync = true) {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+        if (triggerSync && state.settings.autoSync && state.settings.syncUrl) {
+          clearTimeout(syncTimer);
+          syncTimer = setTimeout(() => pushToDrive(true), 1800);
+        }
+      }
+
+      /* ================= 4. UI STATE ================= */
+      const ui = {
+        tab: 'daily',
+        selectedDate: todayStr(),
+        dailyFilter: 'all',
+        eveningOpen: false,
+        inboxFilter: 'all',
+        planMode: 'monthly',
+        planMonth: todayStr().slice(0, 7),
+        futureCount: 6,
+        insightsRange: '30d',
+        capType: 'task',
+        capPriority: false,
+        capCollectionId: null,
+        tagSort: 'count'
+      };
+
+      /* ================= 5. DOM REFS & HELPERS ================= */
+      const mainEl = document.getElementById('main-content');
+      const headerTitle = document.getElementById('header-title');
+      const headerSub = document.getElementById('header-sub');
+      const captureWrap = document.getElementById('capture-wrap');
+      const captureInput = document.getElementById('capture-input');
+      const tagAcTray = document.getElementById('tag-ac-tray');
+      const inboxBadge = document.getElementById('inbox-badge');
+      const sheetBackdrop = document.getElementById('sheet-backdrop');
+      const sheetBody = document.getElementById('sheet-body');
+      const toastEl = document.getElementById('toast');
+
+      const getDomain = id => state.domains.find(d => d.id === id) || null;
+      const getCollection = id => state.collections.find(c => c.id === id) || null;
+      const getEntryDomain = e => {
+        const c = e.collectionId ? getCollection(e.collectionId) : null;
+        return c ? getDomain(c.domainId) : null;
+      };
+      const getActiveEntries = () => state.entries.filter(e => !e.deleted);
+      const getInboxEntries = () => getActiveEntries()
+        .filter(e => e.type === 'spark' && !e.collectionId && e.status === 'open')
+        .sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || ''));
+      const getStalledTasks = () => getActiveEntries()
+        .filter(e => e.type === 'task' && e.status === 'open' && (e.migrateCount || 0) >= 2)
+        .sort((a, b) => (b.migrateCount || 0) - (a.migrateCount || 0));
+      const getDroppedEntries = () => getActiveEntries()
+        .filter(e => e.status === 'cancelled')
+        .sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || ''));
+      const getTrashedEntries = () => state.entries
+        .filter(e => e.deleted)
+        .sort((a, b) => (b.deletedAt || '').localeCompare(a.deletedAt || ''));
+      const getOpenPastTasks = () => {
+        const t = todayStr();
+        return getActiveEntries().filter(e => e.type === 'task' && e.status === 'open' && e.date && e.date < t);
+      };
+
+      function getAllTags(sortBy = 'count') {
+        const map = new Map();
+        getActiveEntries().forEach(e => {
+          extractTags(e.text).forEach(tag => {
+            const key = tag.toLowerCase();
+            if (!map.has(key)) map.set(key, { key, display: tag, count: 0 });
+            map.get(key).count += 1;
+          });
+        });
+        const arr = Array.from(map.values());
+        return sortBy === 'name'
+          ? arr.sort((a, b) => a.display.localeCompare(b.display))
+          : arr.sort((a, b) => b.count - a.count || a.display.localeCompare(b.display));
+      }
+
+      let toastTimer = null;
+      function showToast(msg, undoFn = null) {
+        clearTimeout(toastTimer);
+        toastEl.innerHTML = `<span>${escapeHtml(msg)}</span>` + (undoFn ? `<button type="button" class="toast-undo" id="toast-undo-btn">Undo</button>` : '');
+        toastEl.classList.add('show');
+        if (undoFn) {
+          document.getElementById('toast-undo-btn')?.addEventListener('click', () => {
+            undoFn();
+            toastEl.classList.remove('show');
+          });
+        }
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), undoFn ? 4500 : 2600);
+      }
+
+      function openSheet(html) {
+        sheetBody.innerHTML = html;
+        sheetBackdrop.classList.add('open');
+        sheetBody.scrollTop = 0;
+      }
+      function closeSheet() {
+        sheetBackdrop.classList.remove('open');
+      }
+      sheetBackdrop.addEventListener('click', e => { if (e.target === sheetBackdrop) closeSheet(); });
+
+      function applyTheme() {
+        document.body.classList.toggle('dark', Boolean(state.settings.dark));
+        document.body.classList.toggle('dot-grid', Boolean(state.settings.dotGrid));
+        const meta = document.getElementById('theme-color-meta');
+        if (meta) meta.setAttribute('content', state.settings.dark ? '#1C1A18' : '#FAF7F2');
+      }
+
+      /* ================= 6. CRUD & ACTIONS ================= */
+      function addEntry(opts) {
+        const clean = String(opts.text || '').trim();
+        if (!clean) return null;
+        const entry = {
+          id: genId(),
+          text: clean,
+          detail: String(opts.detail || ''),
+          type: opts.type || 'task',
+          status: opts.status || 'open',
+          date: opts.date !== undefined ? opts.date : null,
+          originDate: opts.originDate || opts.date || todayStr(),
+          futureMonth: opts.futureMonth || null,
+          collectionId: opts.collectionId || null,
+          stage: opts.stage || 'raw',
+          priority: Boolean(opts.priority),
+          inspiration: Boolean(opts.inspiration),
+          migrateCount: Number(opts.migrateCount || 0),
+          deleted: false,
+          deletedAt: null,
+          createdAt: new Date().toISOString()
+        };
+        state.entries.push(entry);
+        saveState(true);
+        return entry;
+      }
+
+      function updateEntry(id, patch) {
+        const e = state.entries.find(x => x.id === id);
+        if (!e) return null;
+        Object.assign(e, patch);
+        saveState(true);
+        return e;
+      }
+
+      function softDeleteEntry(id) {
+        const e = state.entries.find(x => x.id === id);
+        if (!e) return;
+        e.deleted = true;
+        e.deletedAt = new Date().toISOString();
+        saveState(true);
+        render();
+        showToast('Moved to Trash', () => {
+          e.deleted = false;
+          e.deletedAt = null;
+          saveState(true);
+          render();
+        });
+      }
+
+      function dropEntry(id) {
+        const e = state.entries.find(x => x.id === id);
+        if (!e) return;
+        const prev = e.status;
+        e.status = 'cancelled';
+        saveState(true);
+        render();
+        showToast('Dropped (—)', () => {
+          e.status = prev;
+          saveState(true);
+          render();
+        });
+      }
+
+      function migrateTaskToDate(id, targetDate, isScheduled = false) {
+        const orig = state.entries.find(x => x.id === id);
+        if (!orig) return;
+        const origOrigin = orig.originDate || orig.date || String(orig.createdAt).slice(0, 10);
+
+        // Duplicate guard: check if an identical open task already exists on targetDate
+        const dup = getActiveEntries().find(x =>
+          x.id !== orig.id &&
+          x.type === 'task' &&
+          x.status === 'open' &&
+          x.date === targetDate &&
+          x.text.trim().toLowerCase() === orig.text.trim().toLowerCase()
+        );
+        if (dup) {
+          if (origOrigin < (dup.originDate || targetDate)) dup.originDate = origOrigin;
+          orig.status = isScheduled ? 'scheduled' : 'migrated';
+          saveState(true);
+          showToast(`Already on ${formatDateFull(targetDate)} — linked`);
+          render();
+          return;
+        }
+
+        orig.status = isScheduled ? 'scheduled' : 'migrated';
+        addEntry({
+          text: orig.text, detail: orig.detail, type: 'task', status: 'open',
+          date: targetDate, originDate: origOrigin, futureMonth: null,
+          collectionId: orig.collectionId, stage: orig.stage,
+          priority: orig.priority, inspiration: orig.inspiration,
+          migrateCount: (orig.migrateCount || 0) + (isScheduled ? 0 : 1)
+        });
+        showToast(`${isScheduled ? 'Scheduled' : 'Migrated'} to ${formatDateFull(targetDate)}`);
+        render();
+      }
+
+      /* ================= 7. RENDERING HELPERS ================= */
+      function bulletSymbol(type, status) {
+        if (type === 'event') return status === 'done' ? '●' : '○';
+        if (type === 'note') return '–';
+        if (type === 'spark') return '~';
+        if (status === 'done') return '×';
+        if (status === 'migrated') return '&gt;';
+        if (status === 'scheduled') return '&lt;';
+        if (status === 'cancelled') return '—';
+        return '•';
+      }
+
+      function renderRichText(text) {
+        const escaped = escapeHtml(text);
+        return escaped.replace(/#([\p{L}\p{N}_-]+)/gu, '<span class="tag-pill" data-click-tag="$1">#$1</span>');
+      }
+
+      function renderEntryRow(e, opts = {}) {
+        const today = todayStr();
+        const col = e.collectionId ? getCollection(e.collectionId) : null;
+        const pal = col ? getPalette(col.colorId) : null;
+        const url = extractUrl(e.text);
+        const textCls = e.status === 'done' ? 'done' : e.status === 'cancelled' ? 'cancelled' : (e.status === 'migrated' || e.status === 'scheduled') ? 'migrated' : '';
+
+        // Multi-Year Origin Date & Pending Age badge
+        let pendingHtml = '';
+        const origin = e.originDate || e.date || String(e.createdAt).slice(0, 10);
+        const isOpenTask = e.type === 'task' && e.status === 'open';
+        const isOverdue = Boolean(e.date && e.date < today);
+        const isDelayed = Boolean(origin && ((e.date && origin < e.date) || isOverdue || (e.migrateCount || 0) > 0));
+        if (isOpenTask && isDelayed) {
+          const days = Math.max(0, diffDays(origin, today));
+          const age = formatAge(origin, today);
+          const tone = days >= 30 ? 'urgent' : (days >= 7 || (e.migrateCount || 0) >= 2) ? 'amber' : '';
+          const mig = (e.migrateCount || 0) > 0 ? ` · Migrated ${e.migrateCount}×` : '';
+          pendingHtml = `<span class="pending-badge ${tone}">Since ${escapeHtml(origin)} · ${age}${mig}</span>`;
+        }
+
+        const stageLabel = e.stage === 'distilled' ? 'Distilled' : e.stage === 'learning' ? 'Learning' : 'Raw';
+        const stageHtml = (opts.showStage || e.stage !== 'raw') ? `<span class="meta-tag">${stageLabel}</span>` : '';
+        const colHtml = col ? `<span class="col-badge" style="background:${pal.soft};color:${pal.ink}"><span class="col-dot" style="background:${pal.ink}"></span>${escapeHtml(col.title)}</span>` : '';
+        const urlHtml = url ? `<a href="${escapeHtml(url)}" target="_blank" rel="noopener" class="url-chip" onclick="event.stopPropagation()">↗ Link</a>` : '';
+        const detailHtml = (e.detail && e.detail.trim()) ? `<span class="meta-tag">▤ Note</span>` : '';
+        const spreadHtml = opts.showDate && e.date ? `<span class="meta-tag">${formatDateFull(e.date)}</span>` : '';
+        const hasMeta = pendingHtml || colHtml || stageHtml || urlHtml || detailHtml || spreadHtml;
+
+        return `
+          <div class="entry-row ${e.priority && e.status === 'open' ? 'is-priority' : ''}">
+            <div class="signifier-col">
+              ${e.priority ? `<span style="color:var(--accent)">*</span>` : ''}
+              ${e.inspiration ? `<span style="color:var(--ochre)">!</span>` : ''}
+            </div>
+            <button type="button" class="bullet-btn" data-toggle-bullet="${e.id}" aria-label="Toggle status" style="font-size:17px;font-weight:700">${bulletSymbol(e.type, e.status)}</button>
+            <div class="entry-body" data-open-entry="${e.id}">
+              <div class="entry-text ${textCls}">${renderRichText(e.text)}</div>
+              ${hasMeta ? `<div class="entry-meta-row">${pendingHtml}${colHtml}${stageHtml}${urlHtml}${detailHtml}${spreadHtml}</div>` : ''}
+            </div>
+            ${opts.quickToday && isOpenTask ? `<button type="button" class="row-quick-btn" data-quick-today="${e.id}">&gt; Today</button>` : ''}
+          </div>
+        `;
+      }
+
+      /* ================= 8. TAB 1: DAILY ================= */
+      let eveningSaveTimer = null;
+      function toggleEveningCheckIn() {
+        ui.eveningOpen = !ui.eveningOpen;
+        const body = document.getElementById('evening-body');
+        const chev = document.getElementById('evening-chev');
+        if (body) body.classList.toggle('collapsed', !ui.eveningOpen);
+        if (chev) chev.classList.toggle('open', ui.eveningOpen);
+      }
+
+      function renderDaily() {
+        headerTitle.textContent = 'Daily Log';
+        headerSub.textContent = formatDateWithDay(ui.selectedDate).toUpperCase();
+        const pastOpen = getOpenPastTasks();
+        let list = getActiveEntries().filter(e => e.date === ui.selectedDate);
+        if (ui.dailyFilter === 'tasks') list = list.filter(e => e.type === 'task');
+        if (ui.dailyFilter === 'priority') list = list.filter(e => e.priority);
+        const ref = state.reflections[ui.selectedDate] || { friction: '', win: '' };
+
+        mainEl.innerHTML = `
+          <div class="date-bar">
+            <button type="button" class="date-nav-btn" id="day-prev" aria-label="Previous day">◀</button>
+            <div class="date-picker-wrap">
+              <span class="date-label-btn">${formatDateFull(ui.selectedDate)}</span>
+              <input type="date" id="native-date-input" value="${ui.selectedDate}" aria-label="Pick date" />
+            </div>
+            <button type="button" class="today-chip" id="day-today">Today</button>
+            <button type="button" class="date-nav-btn" id="day-next" aria-label="Next day">▶</button>
+          </div>
+
+          ${pastOpen.length ? `
+            <button type="button" class="mig-banner" id="open-past-mig">
+              <span style="font-size:12.5px;font-weight:650">↪ ${pastOpen.length} unfinished ${pastOpen.length === 1 ? 'task' : 'tasks'} from earlier days</span>
+              <span style="font-size:12px;font-weight:750;color:var(--ochre)">Review ›</span>
+            </button>
+          ` : ''}
+
+          <div class="filter-row no-scrollbar">
+            <button type="button" class="filter-pill ${ui.dailyFilter === 'all' ? 'active' : ''}" data-dfilter="all">All</button>
+            <button type="button" class="filter-pill ${ui.dailyFilter === 'tasks' ? 'active' : ''}" data-dfilter="tasks">Tasks</button>
+            <button type="button" class="filter-pill ${ui.dailyFilter === 'priority' ? 'active' : ''}" data-dfilter="priority">* Priority</button>
+          </div>
+
+          <div class="entries-list">
+            ${list.length
+              ? list.map(e => renderEntryRow(e)).join('')
+              : `<div class="empty-state"><div class="empty-icon">•</div><div style="font-size:14px;font-weight:650;color:var(--ink-sec)">Blank page for ${formatDateFull(ui.selectedDate)}</div><div style="font-size:12px;color:var(--ink-muted);margin-top:4px">Use the Quick Capture bar below to log tasks, events, or notes.</div></div>`
+            }
+          </div>
+
+          <div class="evening-card">
+            <button type="button" class="evening-head" id="evening-toggle-btn">
+              <div style="display:flex;align-items:center;gap:7px">
+                <span style="font-size:14px">🌙</span>
+                <span style="font-size:13px;font-weight:700">Evening Check-in · 睡前兩句微復盤</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:8px">
+                <span class="meta-tag" id="evening-saved-pill" style="color:var(--sage);background:var(--sage-soft)">${(ref.friction || ref.win) ? 'Saved ✓' : 'Optional'}</span>
+                <svg id="evening-chev" class="evening-chevron ${ui.eveningOpen ? 'open' : ''}" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </div>
+            </button>
+            <div id="evening-body" class="evening-body ${ui.eveningOpen ? '' : 'collapsed'}">
+              <label class="field-label" for="ev-friction">Friction · 今日不舒服點</label>
+              <textarea id="ev-friction" class="text-area" placeholder="What drained your energy or caused friction today?">${escapeHtml(ref.friction || '')}</textarea>
+              <label class="field-label" for="ev-win">Win · 今日高光／專業感</label>
+              <textarea id="ev-win" class="text-area" placeholder="One sharp moment or win you are proud of today...">${escapeHtml(ref.win || '')}</textarea>
+            </div>
+          </div>
+        `;
+
+        document.getElementById('day-prev')?.addEventListener('click', () => { ui.selectedDate = addDays(ui.selectedDate, -1); render(); });
+        document.getElementById('day-next')?.addEventListener('click', () => { ui.selectedDate = addDays(ui.selectedDate, 1); render(); });
+        document.getElementById('day-today')?.addEventListener('click', () => { ui.selectedDate = todayStr(); render(); });
+        document.getElementById('native-date-input')?.addEventListener('change', e => { if (e.target.value) { ui.selectedDate = e.target.value; render(); } });
+        document.getElementById('open-past-mig')?.addEventListener('click', openPastMigrationSheet);
+        mainEl.querySelectorAll('[data-dfilter]').forEach(b => b.addEventListener('click', () => { ui.dailyFilter = b.dataset.dfilter; render(); }));
+        document.getElementById('evening-toggle-btn')?.addEventListener('click', toggleEveningCheckIn);
+
+        const saveReflectionDebounced = () => {
+          const pill = document.getElementById('evening-saved-pill');
+          if (pill) pill.textContent = 'Saving...';
+          clearTimeout(eveningSaveTimer);
+          eveningSaveTimer = setTimeout(() => {
+            const f = document.getElementById('ev-friction')?.value || '';
+            const w = document.getElementById('ev-win')?.value || '';
+            if (!f.trim() && !w.trim()) delete state.reflections[ui.selectedDate];
+            else state.reflections[ui.selectedDate] = { friction: f, win: w };
+            saveState(true);
+            if (pill) pill.textContent = 'Saved ✓';
+          }, 400);
+        };
+        document.getElementById('ev-friction')?.addEventListener('input', saveReflectionDebounced);
+        document.getElementById('ev-win')?.addEventListener('input', saveReflectionDebounced);
+      }
+
+      /* ================= 9. TAB 2: INBOX ================= */
+      function renderInbox() {
+        const all = getInboxEntries();
+        headerTitle.textContent = 'Inbox · 收集箱';
+        headerSub.textContent = `${all.length} UNPROCESSED ${all.length === 1 ? 'SPARK' : 'SPARKS'}`;
+        const ext = all.filter(e => Boolean(extractUrl(e.text)));
+        const intr = all.filter(e => !extractUrl(e.text));
+        const list = ui.inboxFilter === 'external' ? ext : ui.inboxFilter === 'internal' ? intr : all;
+
+        mainEl.innerHTML = `
+          <button type="button" id="open-inbox-guide" class="pinned-slim-card" style="border-left-color:var(--slate)">
+            <span style="font-size:13px;font-weight:680;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">📘 Inbox Guide · Capture &amp; Weekly Zero Flow</span>
+            <span style="color:var(--ink-muted);font-weight:700">›</span>
+          </button>
+
+          <div class="filter-row no-scrollbar">
+            <button type="button" class="filter-pill ${ui.inboxFilter === 'all' ? 'active' : ''}" data-ifilter="all">All (${all.length})</button>
+            <button type="button" class="filter-pill ${ui.inboxFilter === 'external' ? 'active' : ''}" data-ifilter="external">↗ External (${ext.length})</button>
+            <button type="button" class="filter-pill ${ui.inboxFilter === 'internal' ? 'active' : ''}" data-ifilter="internal">~ Internal (${intr.length})</button>
+          </div>
+
+          ${list.length
+            ? list.map(e => `
+                <div class="inbox-card">
+                  ${renderEntryRow(e, { showStage: true })}
+                  <div class="inbox-actions">
+                    <button type="button" class="inbox-btn" style="background:var(--accent-soft);color:var(--accent)" data-inb-today="${e.id}">→ Today Task</button>
+                    <button type="button" class="inbox-btn" style="background:var(--plum-soft);color:var(--plum)" data-inb-distill="${e.id}">→ Distill</button>
+                    <button type="button" class="inbox-btn" style="background:var(--bg-subtle);color:var(--ink-sec);padding:6px 12px" data-inb-trash="${e.id}" aria-label="Move to Trash">✕</button>
+                  </div>
+                </div>
+              `).join('')
+            : `<div class="empty-state"><div class="empty-icon" style="color:var(--ochre)">~</div><div style="font-size:14.5px;font-weight:680;color:var(--ink-sec)">Inbox Zero</div><div style="font-size:12.5px;color:var(--ink-muted);margin-top:4px">Drop external links or sudden thoughts here using ~ Spark.</div></div>`
+          }
+        `;
+
+        document.getElementById('open-inbox-guide')?.addEventListener('click', openInboxGuideSheet);
+        mainEl.querySelectorAll('[data-ifilter]').forEach(b => b.addEventListener('click', () => { ui.inboxFilter = b.dataset.ifilter; render(); }));
+        mainEl.querySelectorAll('[data-inb-today]').forEach(b => b.addEventListener('click', () => {
+          updateEntry(b.dataset.inbToday, { type: 'task', status: 'open', date: todayStr() });
+          showToast('Moved to Today as • Task');
+          render();
+        }));
+        mainEl.querySelectorAll('[data-inb-distill]').forEach(b => b.addEventListener('click', () => openEntrySheet(b.dataset.inbDistill)));
+        mainEl.querySelectorAll('[data-inb-trash]').forEach(b => b.addEventListener('click', () => softDeleteEntry(b.dataset.inbTrash)));
+      }
+
+      /* ================= 10. TAB 3: PLAN ================= */
+      function renderPlan() {
+        headerTitle.textContent = 'Plan · 月誌與未來誌';
+        headerSub.textContent = ui.planMode === 'monthly' ? formatMonthTitle(ui.planMonth).toUpperCase() : 'FUTURE HORIZON';
+
+        let bodyHtml = '';
+        if (ui.planMode === 'monthly') {
+          const [y, m] = ui.planMonth.split('-').map(Number);
+          const daysInMonth = new Date(y, m, 0).getDate();
+          const t = todayStr();
+          const active = getActiveEntries();
+          const monthTasks = active.filter(e => e.futureMonth === ui.planMonth && e.type === 'task');
+
+          let calRows = '';
+          for (let d = 1; d <= daysInMonth; d++) {
+            const ds = `${y}-${pad2(m)}-${pad2(d)}`;
+            const wd = WEEKDAYS_SHORT[new Date(y, m - 1, d).getDay()];
+            const dayItems = active.filter(e => e.date === ds);
+            calRows += `
+              <div class="cal-day-row ${ds === t ? 'is-today' : ''}">
+                <div class="cal-day-num">${pad2(d)} ${wd}</div>
+                <div class="cal-day-entries">
+                  ${dayItems.map(it => `<div class="cal-mini-item" data-open-entry="${it.id}">${bulletSymbol(it.type, it.status)} ${escapeHtml(it.text)}</div>`).join('')}
+                </div>
+                <button type="button" class="cal-add-btn" data-cal-add="${ds}" aria-label="Add on ${ds}">+</button>
+              </div>
+            `;
+          }
+
+          bodyHtml = `
+            <div class="date-bar">
+              <button type="button" class="date-nav-btn" id="m-prev">◀</button>
+              <span class="date-label-btn">${formatMonthTitle(ui.planMonth)}</span>
+              <button type="button" class="date-nav-btn" id="m-next">▶</button>
+            </div>
+            <div class="card" style="margin-bottom:11px">
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:7px">
+                <p class="section-label" style="margin:0">Monthly Tasks (${monthTasks.length})</p>
+                <button type="button" class="today-chip" id="add-month-task">+ Add</button>
+              </div>
+              <div class="entries-list">
+                ${monthTasks.length ? monthTasks.map(e => renderEntryRow(e, { quickToday: true })).join('') : `<div style="font-size:12.5px;color:var(--ink-muted)">No monthly tasks for ${formatMonthShort(ui.planMonth)}.</div>`}
+              </div>
+            </div>
+            <div class="card" style="padding:0;overflow:hidden">${calRows}</div>
+          `;
+        } else {
+          const baseYm = todayStr().slice(0, 7);
+          const active = getActiveEntries();
+          let cards = '';
+          for (let i = 0; i < ui.futureCount; i++) {
+            const ym = addMonths(baseYm, i);
+            const items = active.filter(e => e.futureMonth === ym);
+            cards += `
+              <div class="card" style="margin-bottom:10px">
+                <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:7px">
+                  <p class="section-label" style="margin:0">${formatMonthTitle(ym)}</p>
+                  <button type="button" class="today-chip" data-fut-add="${ym}">+ Add</button>
+                </div>
+                <div class="entries-list">
+                  ${items.length ? items.map(e => renderEntryRow(e, { quickToday: true })).join('') : `<div style="font-size:12px;color:var(--ink-faint)">Nothing scheduled yet.</div>`}
+                </div>
+              </div>
+            `;
+          }
+          bodyHtml = cards + `<button type="button" id="fut-more" class="btn btn-subtle btn-full">+ Show 3 More Months</button>`;
+        }
+
+        mainEl.innerHTML = `
+          <div class="segmented">
+            <button type="button" class="seg-btn ${ui.planMode === 'monthly' ? 'active' : ''}" data-pmode="monthly">Monthly Log</button>
+            <button type="button" class="seg-btn ${ui.planMode === 'future' ? 'active' : ''}" data-pmode="future">Future Log</button>
+          </div>
+          ${bodyHtml}
+        `;
+
+        mainEl.querySelectorAll('[data-pmode]').forEach(b => b.addEventListener('click', () => { ui.planMode = b.dataset.pmode; render(); }));
+        document.getElementById('m-prev')?.addEventListener('click', () => { ui.planMonth = addMonths(ui.planMonth, -1); render(); });
+        document.getElementById('m-next')?.addEventListener('click', () => { ui.planMonth = addMonths(ui.planMonth, 1); render(); });
+        document.getElementById('add-month-task')?.addEventListener('click', () => openQuickAddModal({ futureMonth: ui.planMonth, title: `Add to ${formatMonthTitle(ui.planMonth)}` }));
+        mainEl.querySelectorAll('[data-cal-add]').forEach(b => b.addEventListener('click', () => openQuickAddModal({ date: b.dataset.calAdd, title: `Add on ${formatDateFull(b.dataset.calAdd)}` })));
+        mainEl.querySelectorAll('[data-fut-add]').forEach(b => b.addEventListener('click', () => openQuickAddModal({ futureMonth: b.dataset.futAdd, title: `Schedule for ${formatMonthTitle(b.dataset.futAdd)}` })));
+        document.getElementById('fut-more')?.addEventListener('click', () => { ui.futureCount += 3; render(); });
+      }
+
+      /* ================= 11. TAB 4: INDEX (ZERO-SCROLL 2x3) ================= */
+      function renderIndex() {
+        headerTitle.textContent = 'Index · 人生領域';
+        headerSub.textContent = 'MANUAL · 5 DOMAINS · TAGS';
+        const active = getActiveEntries();
+        const tags = getAllTags('count');
+
+        const domainCards = state.domains.map(dom => {
+          const pal = getPalette(dom.colorId);
+          const cols = state.collections.filter(c => c.domainId === dom.id);
+          const cnt = active.filter(e => getEntryDomain(e)?.id === dom.id).length;
+          const preview = cols.slice(0, 4);
+          const extra = cols.length - preview.length;
+          return `
+            <button type="button" class="domain-square-card" data-open-dom="${dom.id}">
+              <div class="domain-square-bar" style="background:${pal.ink}"></div>
+              <div class="domain-square-body">
+                <div class="domain-square-head">
+                  <div class="domain-square-title">${escapeHtml(dom.name)} <span style="font-weight:500;font-size:11px;color:var(--ink-muted)">${escapeHtml(dom.zh || '')}</span></div>
+                  <span class="domain-square-count">${cnt}</span>
+                </div>
+                <ul class="domain-bullet-list">
+                  ${preview.length
+                    ? preview.map(c => `<li>• ${escapeHtml(c.title)}</li>`).join('') + (extra > 0 ? `<li style="color:var(--ink-faint);font-family:var(--font-mono);font-size:10.5px">+${extra} more</li>` : '')
+                    : `<li style="color:var(--ink-faint);font-style:italic">No collections</li>`
+                  }
+                </ul>
+              </div>
+            </button>
+          `;
+        }).join('');
+
+        const topTags = tags.slice(0, 4);
+        const extraTags = tags.length - topTags.length;
+
+        mainEl.innerHTML = `
+          <button type="button" id="open-manual-btn" class="pinned-slim-card">
+            <span style="font-size:13.5px;font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">📖 Personal User Manual &amp; SOP</span>
+            <span style="color:var(--ink-muted);font-weight:700">›</span>
+          </button>
+
+          <div class="domain-square-grid">
+            ${domainCards}
+            <button type="button" id="open-tags-card" class="domain-square-card">
+              <div class="domain-square-bar" style="background:var(--tag-ink)"></div>
+              <div class="domain-square-body">
+                <div class="domain-square-head">
+                  <div class="domain-square-title" style="color:var(--tag-ink)"># Hashtags</div>
+                  <span class="domain-square-count">${tags.length}</span>
+                </div>
+                <ul class="domain-bullet-list">
+                  ${topTags.length
+                    ? topTags.map(t => `<li style="color:var(--tag-ink)">#${escapeHtml(t.display)} <span style="color:var(--ink-faint)">(${t.count})</span></li>`).join('') + (extraTags > 0 ? `<li style="color:var(--ink-faint);font-family:var(--font-mono);font-size:10.5px">+${extraTags} more</li>` : '')
+                    : `<li style="color:var(--ink-faint);font-style:italic">No #tags yet</li>`
+                  }
+                </ul>
+              </div>
+            </button>
+          </div>
+        `;
+
+        document.getElementById('open-manual-btn')?.addEventListener('click', openManualSheet);
+        mainEl.querySelectorAll('[data-open-dom]').forEach(b => b.addEventListener('click', () => openDomainSheet(b.dataset.openDom)));
+        document.getElementById('open-tags-card')?.addEventListener('click', openHashtagsSheet);
+      }
+
+      /* ================= 12. TAB 5: INSIGHTS (ZERO-SCROLL COCKPIT) ================= */
+      function getEntriesInRange(rangeKey) {
+        const active = getActiveEntries();
+        if (rangeKey === 'all') return active;
+        const cutoff = addDays(todayStr(), -(rangeKey === '7d' ? 6 : 29));
+        return active.filter(e => {
+          const d = e.date || e.originDate || String(e.createdAt).slice(0, 10);
+          return d >= cutoff;
+        });
+      }
+
+      function renderInsights() {
+        headerTitle.textContent = 'Insights · 上帝視角';
+        headerSub.textContent = 'ATTENTION · RADAR · AI REVIEW';
+        const scoped = getEntriesInRange(ui.insightsRange);
+        const active = getActiveEntries();
+
+        const domStats = state.domains.map(d => {
+          const cnt = scoped.filter(e => getEntryDomain(e)?.id === d.id).length;
+          return { domain: d, count: cnt, pct: scoped.length ? Math.round((cnt / scoped.length) * 100) : 0 };
+        });
+        const totalDom = domStats.reduce((s, x) => s + x.count, 0);
+        const stalled = getStalledTasks();
+        const maxMig = stalled.reduce((m, t) => Math.max(m, t.migrateCount || 0), 0);
+        const rawCnt = active.filter(e => e.stage === 'raw').length;
+        const learnCnt = active.filter(e => e.stage === 'learning').length;
+        const distCnt = active.filter(e => e.stage === 'distilled').length;
+        const refCnt = Object.keys(state.reflections).length;
+        const droppedCnt = getDroppedEntries().length;
+        const trashCnt = getTrashedEntries().length;
+
+        mainEl.innerHTML = `
+          <div class="segmented segmented-3">
+            <button type="button" class="seg-btn ${ui.insightsRange === '7d' ? 'active' : ''}" data-irange="7d">7D</button>
+            <button type="button" class="seg-btn ${ui.insightsRange === '30d' ? 'active' : ''}" data-irange="30d">30D</button>
+            <button type="button" class="seg-btn ${ui.insightsRange === 'all' ? 'active' : ''}" data-irange="all">All</button>
+          </div>
+
+          <div class="card" style="margin-bottom:11px">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+              <p class="section-label" style="margin:0">Life Domain Attention</p>
+              <span class="meta-tag">${scoped.length} entries</span>
+            </div>
+            <div class="stacked-bar">
+              ${totalDom > 0
+                ? domStats.filter(s => s.count > 0).map(s => `<div class="stacked-seg" style="width:${(s.count / totalDom) * 100}%;background:${getPalette(s.domain.colorId).ink}"></div>`).join('')
+                : `<div class="stacked-seg" style="width:100%;background:var(--border)"></div>`
+              }
+            </div>
+            <div class="legend-chips">
+              ${domStats.map(s => `<button type="button" class="legend-chip" data-leg-dom="${s.domain.id}"><span class="col-dot" style="background:${getPalette(s.domain.colorId).ink}"></span><span>${escapeHtml(s.domain.name)} ${s.pct}% (${s.count})</span></button>`).join('')}
+            </div>
+          </div>
+
+          <div class="cockpit-grid">
+            <button type="button" class="cockpit-tile" id="tile-radar">
+              <div class="cockpit-tile-top"><span class="cockpit-tile-label">Procrastination</span><span>›</span></div>
+              <div class="cockpit-tile-val" style="color:${stalled.length ? 'var(--accent)' : 'var(--sage)'}">${stalled.length} <span style="font-size:12px;font-weight:600">stalled</span></div>
+              <div class="cockpit-tile-sub">${stalled.length ? `max ${maxMig}× migrated` : 'All clear'}</div>
+            </button>
+
+            <button type="button" class="cockpit-tile" id="tile-distill">
+              <div class="cockpit-tile-top"><span class="cockpit-tile-label">Distillation</span><span>›</span></div>
+              <div class="cockpit-tile-val" style="color:var(--sage)">${distCnt} <span style="font-size:12px;font-weight:600">distilled</span></div>
+              <div class="cockpit-tile-sub">Raw ${rawCnt} → Learn ${learnCnt}</div>
+            </button>
+
+            <button type="button" class="cockpit-tile" id="tile-reflections">
+              <div class="cockpit-tile-top"><span class="cockpit-tile-label">Reflections</span><span>›</span></div>
+              <div class="cockpit-tile-val" style="color:var(--plum)">${refCnt}</div>
+              <div class="cockpit-tile-sub">Evening check-ins</div>
+            </button>
+
+            <button type="button" class="cockpit-tile" id="tile-archive">
+              <div class="cockpit-tile-top"><span class="cockpit-tile-label">Dropped &amp; Trash</span><span>›</span></div>
+              <div class="cockpit-tile-val">${droppedCnt} <span style="font-size:12px;font-weight:600;color:var(--ink-muted)">—</span></div>
+              <div class="cockpit-tile-sub">${trashCnt} in Trash</div>
+            </button>
+          </div>
+
+          <button type="button" id="btn-ai-packet" class="btn btn-primary btn-full" style="min-height:48px">✦ Generate &amp; Preview AI Review Packet</button>
+        `;
+
+        mainEl.querySelectorAll('[data-irange]').forEach(b => b.addEventListener('click', () => { ui.insightsRange = b.dataset.irange; render(); }));
+        mainEl.querySelectorAll('[data-leg-dom]').forEach(b => b.addEventListener('click', () => openDomainSheet(b.dataset.legDom)));
+        document.getElementById('tile-radar')?.addEventListener('click', openRadarSheet);
+        document.getElementById('tile-distill')?.addEventListener('click', () => openKnowledgeSheet('raw'));
+        document.getElementById('tile-reflections')?.addEventListener('click', openReflectionsSheet);
+        document.getElementById('tile-archive')?.addEventListener('click', () => openArchiveSheet('dropped'));
+        document.getElementById('btn-ai-packet')?.addEventListener('click', openAiReviewSheet);
+      }
+
+      /* ================= 13. SHEETS & MODALS ================= */
+      function openInboxGuideSheet() {
+        openSheet(`
+          <div style="display:flex;flex-direction:column;gap:12px">
+            <div style="display:flex;align-items:center;justify-content:space-between">
+              <h2 style="margin:0;font-size:17px;font-weight:750">📘 Inbox Guide</h2>
+              <button type="button" id="sh-done" style="font-weight:700;color:var(--accent)">Done</button>
+            </div>
+            <div class="card">
+              <p class="section-label">1. The 2-Second Rule (Inbox vs. Daily Log)</p>
+              <p style="margin:0;font-size:13px;color:var(--ink-sec)"><strong>Daily Log (• ○ –):</strong> Commitments or notes tied to <em>today</em>.<br/><strong>Inbox (~ Spark):</strong> External links, sudden ideas, or uncommitted thoughts. Dump them here in 2 seconds so your Daily Log stays calm.</p>
+            </div>
+            <div class="card">
+              <p class="section-label">2. When to Tidy</p>
+              <p style="margin:0;font-size:13px;color:var(--ink-sec)">• <strong>Daily (30s):</strong> Quick glance at bedtime only to rescue urgent items.<br/>• <strong>Weekly Inbox Zero (10 min):</strong> Clear Inbox completely to 0 once a week.<br/>• <strong>15-Item Cap:</strong> If the badge hits 15+, purge obvious noise immediately.</p>
+            </div>
+            <div class="card">
+              <p class="section-label">3. The 4 Triage Decisions</p>
+              <p style="margin:0;font-size:13px;color:var(--ink-sec)">1. <strong>Noise → ✕ Trash</strong> (safe in Trash Archive).<br/>2. <strong>Actionable → → Today Task</strong> (or Schedule).<br/>3. <strong>Worth Learning → → Distill</strong> into a Life Domain Collection (automatically clears from Inbox!).<br/>4. <strong>Someday Idea →</strong> Assign to an Ideas Collection.</p>
+            </div>
+          </div>
+        `);
+        document.getElementById('sh-done')?.addEventListener('click', closeSheet);
+      }
+
+      function openManualSheet() {
+        openSheet(`
+          <div style="display:flex;flex-direction:column;gap:12px">
+            <div style="display:flex;align-items:center;justify-content:space-between">
+              <h2 style="margin:0;font-size:17px;font-weight:750">📖 Personal User Manual &amp; SOP</h2>
+              <button type="button" id="man-save" style="font-weight:700;color:var(--accent)">Save</button>
+            </div>
+            <p style="margin:0;font-size:12.5px;color:var(--ink-muted)">Store your personal operating rules, energy peaks, and AI Review takeaways here.</p>
+            <textarea id="man-text" class="text-area" style="min-height:240px">${escapeHtml(state.manual)}</textarea>
+          </div>
+        `);
+        document.getElementById('man-save')?.addEventListener('click', () => {
+          state.manual = document.getElementById('man-text').value;
+          saveState(true);
+          closeSheet();
+          showToast('User Manual saved');
+        });
+      }
+
+      function openEntrySheet(id) {
+        const e = state.entries.find(x => x.id === id);
+        if (!e) return;
+        const today = todayStr();
+        const origin = e.originDate || e.date || String(e.createdAt).slice(0, 10);
+        const age = formatAge(origin, today);
+
+        const colOptions = `<option value="">None (No Collection)</option>` + state.domains.map(d => {
+          const cols = state.collections.filter(c => c.domainId === d.id);
+          if (!cols.length) return '';
+          return `<optgroup label="${escapeHtml(d.name)} ${escapeHtml(d.zh || '')}">${cols.map(c => `<option value="${c.id}" ${e.collectionId === c.id ? 'selected' : ''}>${escapeHtml(c.title)}</option>`).join('')}</optgroup>`;
+        }).join('');
+
+        openSheet(`
+          <div style="display:flex;flex-direction:column;gap:11px">
+            <div style="display:flex;align-items:center;justify-content:space-between">
+              <div>
+                <h2 style="margin:0;font-size:16.5px;font-weight:750">Detail &amp; Distillation</h2>
+                <div style="font-family:var(--font-mono);font-size:11px;color:var(--ink-muted);margin-top:2px">Origin: ${escapeHtml(origin)} (pending ${age})${e.migrateCount ? ` · Migrated ${e.migrateCount}×` : ''}</div>
+              </div>
+              <button type="button" id="ed-save" style="font-weight:750;color:var(--accent);padding:6px 10px">Save</button>
+            </div>
+
+            <input type="text" id="ed-text" class="text-input" value="${escapeHtml(e.text)}" />
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+              <div>
+                <label class="field-label" style="margin-top:0">Type</label>
+                <select id="ed-type" class="select-input">
+                  <option value="task" ${e.type === 'task' ? 'selected' : ''}>• Task</option>
+                  <option value="event" ${e.type === 'event' ? 'selected' : ''}>○ Event</option>
+                  <option value="note" ${e.type === 'note' ? 'selected' : ''}>– Note</option>
+                  <option value="spark" ${e.type === 'spark' ? 'selected' : ''}>~ Spark</option>
+                </select>
+              </div>
+              <div>
+                <label class="field-label" style="margin-top:0">Status</label>
+                <select id="ed-status" class="select-input">
+                  <option value="open" ${e.status === 'open' ? 'selected' : ''}>Open</option>
+                  <option value="done" ${e.status === 'done' ? 'selected' : ''}>× Done</option>
+                  <option value="migrated" ${e.status === 'migrated' ? 'selected' : ''}>&gt; Migrated</option>
+                  <option value="scheduled" ${e.status === 'scheduled' ? 'selected' : ''}>&lt; Scheduled</option>
+                  <option value="cancelled" ${e.status === 'cancelled' ? 'selected' : ''}>— Dropped</option>
+                </select>
+              </div>
+            </div>
+
+            <div style="display:flex;gap:8px">
+              <button type="button" id="ed-prio" class="type-pill ${e.priority ? 'active' : ''}" style="flex:1;justify-content:center;min-height:36px">* Priority</button>
+              <button type="button" id="ed-insp" class="type-pill ${e.inspiration ? 'prio-on' : ''}" style="flex:1;justify-content:center;min-height:36px">! Inspiration</button>
+            </div>
+
+            <div>
+              <label class="field-label" style="margin-top:0">Collection (Assigning clears Inbox)</label>
+              <select id="ed-col" class="select-input">${colOptions}</select>
+            </div>
+
+            <div>
+              <label class="field-label" style="margin-top:0">Knowledge Stage</label>
+              <div class="segmented segmented-3" style="margin-bottom:0">
+                <button type="button" class="seg-btn ${e.stage === 'raw' ? 'active' : ''}" data-ed-stage="raw">Raw 剛收集</button>
+                <button type="button" class="seg-btn ${e.stage === 'learning' ? 'active' : ''}" data-ed-stage="learning">Learning 學習</button>
+                <button type="button" class="seg-btn ${e.stage === 'distilled' ? 'active' : ''}" data-ed-stage="distilled">Distilled 沉澱</button>
+              </div>
+            </div>
+
+            <div>
+              <label class="field-label" style="margin-top:0">Structured Detail Note</label>
+              <textarea id="ed-detail" class="text-area" style="min-height:92px" placeholder="Expand takeaways, outlines, or post-action feedback...">${escapeHtml(e.detail || '')}</textarea>
+            </div>
+
+            <button type="button" id="ed-spawn" class="btn btn-subtle btn-full">✦ Spawn Linked • Task to Today</button>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px">
+              <button type="button" id="ed-tom" class="btn btn-subtle">&gt; Tomorrow</button>
+              <button type="button" id="ed-sched" class="btn btn-subtle">&lt; Schedule</button>
+              <button type="button" id="ed-drop" class="btn btn-subtle">— Drop</button>
+              <button type="button" id="ed-trash" class="btn btn-danger">Move to Trash</button>
+            </div>
+
+            <div id="ed-sched-box" style="display:none;padding:10px;background:var(--bg-card);border:1px solid var(--border);border-radius:11px">
+              <label class="field-label" style="margin-top:0">Pick Target Date</label>
+              <div style="display:flex;gap:6px">
+                <input type="date" id="ed-sched-date" class="text-input" value="${addDays(today, 2)}" />
+                <button type="button" id="ed-sched-go" class="btn btn-primary">Set</button>
+              </div>
+            </div>
+          </div>
+        `);
+
+        let curPrio = e.priority;
+        let curInsp = e.inspiration;
+        let curStage = e.stage;
+
+        document.getElementById('ed-prio')?.addEventListener('click', ev => { curPrio = !curPrio; ev.currentTarget.classList.toggle('active', curPrio); });
+        document.getElementById('ed-insp')?.addEventListener('click', ev => { curInsp = !curInsp; ev.currentTarget.classList.toggle('prio-on', curInsp); });
+        sheetBody.querySelectorAll('[data-ed-stage]').forEach(b => b.addEventListener('click', () => {
+          curStage = b.dataset.edStage;
+          sheetBody.querySelectorAll('[data-ed-stage]').forEach(x => x.classList.toggle('active', x.dataset.edStage === curStage));
+        }));
+
+        const saveEdits = () => {
+          updateEntry(e.id, {
+            text: document.getElementById('ed-text').value.trim() || e.text,
+            type: document.getElementById('ed-type').value,
+            status: document.getElementById('ed-status').value,
+            collectionId: document.getElementById('ed-col').value || null,
+            stage: curStage,
+            priority: curPrio,
+            inspiration: curInsp,
+            detail: document.getElementById('ed-detail').value
+          });
+        };
+
+        document.getElementById('ed-save')?.addEventListener('click', () => { saveEdits(); closeSheet(); render(); showToast('Saved'); });
+        document.getElementById('ed-spawn')?.addEventListener('click', () => {
+          saveEdits();
+          addEntry({ text: e.text, detail: e.detail, type: 'task', status: 'open', date: today, originDate: today, collectionId: e.collectionId, stage: curStage });
+          closeSheet(); render(); showToast('Spawned • Task on Today');
+        });
+        document.getElementById('ed-tom')?.addEventListener('click', () => { saveEdits(); closeSheet(); migrateTaskToDate(e.id, addDays(today, 1), false); });
+        document.getElementById('ed-sched')?.addEventListener('click', () => {
+          const box = document.getElementById('ed-sched-box');
+          box.style.display = box.style.display === 'none' ? 'block' : 'none';
+        });
+        document.getElementById('ed-sched-go')?.addEventListener('click', () => {
+          const d = document.getElementById('ed-sched-date').value;
+          if (!d) return;
+          saveEdits(); closeSheet(); migrateTaskToDate(e.id, d, true);
+        });
+        document.getElementById('ed-drop')?.addEventListener('click', () => { saveEdits(); closeSheet(); dropEntry(e.id); });
+        document.getElementById('ed-trash')?.addEventListener('click', () => { closeSheet(); softDeleteEntry(e.id); });
+      }
+
+      function openPastMigrationSheet() {
+        const past = getOpenPastTasks();
+        const t = todayStr();
+        openSheet(`
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <div style="display:flex;align-items:center;justify-content:space-between">
+              <h2 style="margin:0;font-size:17px;font-weight:750">Unfinished Past Tasks (${past.length})</h2>
+              <button type="button" id="pm-done" style="font-weight:700;color:var(--accent)">Done</button>
+            </div>
+            ${past.length
+              ? past.map(e => `
+                  <div class="inbox-card">
+                    ${renderEntryRow(e, { showDate: true })}
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px">
+                      <button type="button" class="inbox-btn" style="background:var(--accent-soft);color:var(--accent)" data-pm-today="${e.id}">&gt; Move to Today</button>
+                      <button type="button" class="inbox-btn" style="background:var(--bg-subtle);color:var(--ink-sec)" data-pm-drop="${e.id}">— Drop</button>
+                    </div>
+                  </div>
+                `).join('')
+              : `<div class="empty-state">All caught up!</div>`
+            }
+          </div>
+        `);
+        document.getElementById('pm-done')?.addEventListener('click', closeSheet);
+        sheetBody.querySelectorAll('[data-pm-today]').forEach(b => b.addEventListener('click', () => { migrateTaskToDate(b.dataset.pmToday, t, false); openPastMigrationSheet(); }));
+        sheetBody.querySelectorAll('[data-pm-drop]').forEach(b => b.addEventListener('click', () => { dropEntry(b.dataset.pmDrop); openPastMigrationSheet(); }));
+      }
+
+      function openDomainSheet(domId) {
+        const dom = getDomain(domId);
+        if (!dom) return;
+        const pal = getPalette(dom.colorId);
+        const cols = state.collections.filter(c => c.domainId === dom.id);
+        const active = getActiveEntries();
+
+        openSheet(`
+          <div style="display:flex;flex-direction:column;gap:12px">
+            <div style="display:flex;align-items:center;justify-content:space-between">
+              <div style="display:flex;align-items:center;gap:8px">
+                <span class="col-dot" style="width:11px;height:11px;background:${pal.ink}"></span>
+                <h2 style="margin:0;font-size:17px;font-weight:750">${escapeHtml(dom.name)} <span style="font-size:13px;font-weight:500;color:var(--ink-muted)">${escapeHtml(dom.zh || '')}</span></h2>
+              </div>
+              <button type="button" id="dm-done" style="font-weight:700;color:var(--accent)">Done</button>
+            </div>
+            <button type="button" id="dm-new-col" class="btn btn-primary btn-full">+ New Collection in ${escapeHtml(dom.name)}</button>
+            <div class="collections-grid">
+              ${cols.map(c => {
+                const cp = getPalette(c.colorId);
+                const cnt = active.filter(e => e.collectionId === c.id).length;
+                return `
+                  <button type="button" class="collection-card" data-open-col="${c.id}">
+                    <div class="collection-card-bar" style="background:${cp.ink}"></div>
+                    <div class="collection-card-body">
+                      <div class="collection-card-title">${escapeHtml(c.title)}</div>
+                      <div class="collection-card-meta">${cnt} ${cnt === 1 ? 'item' : 'items'}</div>
+                    </div>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `);
+        document.getElementById('dm-done')?.addEventListener('click', closeSheet);
+        document.getElementById('dm-new-col')?.addEventListener('click', () => openNewCollectionSheet(dom.id));
+        sheetBody.querySelectorAll('[data-open-col]').forEach(b => b.addEventListener('click', () => openCollectionEntriesSheet(b.dataset.openCol)));
+      }
+
+      function openNewCollectionSheet(domId) {
+        const dom = getDomain(domId) || state.domains[0];
+        let pickedColor = dom.colorId;
+        openSheet(`
+          <div style="display:flex;flex-direction:column;gap:12px">
+            <div style="display:flex;align-items:center;justify-content:space-between">
+              <h2 style="margin:0;font-size:17px;font-weight:750">New Collection</h2>
+              <button type="button" id="nc-cancel" style="font-weight:700;color:var(--ink-muted)">Cancel</button>
+            </div>
+            <input type="text" id="nc-title" class="text-input" placeholder="Collection title (e.g. Side Project)" />
+            <div>
+              <label class="field-label" style="margin-top:0">Colour</label>
+              <div class="swatch-row">
+                ${PALETTE.map(p => `<button type="button" class="swatch-btn ${p.id === pickedColor ? 'selected' : ''}" style="background:${p.hex}" data-sw="${p.id}" aria-label="${p.name}"></button>`).join('')}
+              </div>
+            </div>
+            <button type="button" id="nc-save" class="btn btn-primary btn-full">Create Collection</button>
+          </div>
+        `);
+        document.getElementById('nc-cancel')?.addEventListener('click', () => openDomainSheet(dom.id));
+        sheetBody.querySelectorAll('[data-sw]').forEach(b => b.addEventListener('click', () => {
+          pickedColor = b.dataset.sw;
+          sheetBody.querySelectorAll('[data-sw]').forEach(x => x.classList.toggle('selected', x.dataset.sw === pickedColor));
+        }));
+        document.getElementById('nc-save')?.addEventListener('click', () => {
+          const title = document.getElementById('nc-title').value.trim();
+          if (!title) return;
+          state.collections.push({ id: genId(), title, domainId: dom.id, colorId: pickedColor });
+          saveState(true);
+          render();
+          openDomainSheet(dom.id);
+        });
+      }
+
+      function openCollectionEntriesSheet(colId) {
+        const col = getCollection(colId);
+        if (!col) return;
+        const pal = getPalette(col.colorId);
+        const list = getActiveEntries().filter(e => e.collectionId === col.id);
+        openSheet(`
+          <div style="display:flex;flex-direction:column;gap:11px">
+            <div style="display:flex;align-items:center;justify-content:space-between">
+              <div style="display:flex;align-items:center;gap:8px">
+                <span class="col-dot" style="width:10px;height:10px;background:${pal.ink}"></span>
+                <h2 style="margin:0;font-size:17px;font-weight:750">${escapeHtml(col.title)}</h2>
+              </div>
+              <button type="button" id="ce-done" style="font-weight:700;color:var(--accent)">Done</button>
+            </div>
+            <div style="display:flex;gap:6px">
+              <input type="text" id="ce-input" class="text-input" placeholder="Add directly to ${escapeHtml(col.title)}..." />
+              <button type="button" id="ce-add" class="btn btn-primary">Add</button>
+            </div>
+            <div class="entries-list">
+              ${list.length ? list.map(e => renderEntryRow(e, { showDate: true, showStage: true })).join('') : `<div class="empty-state">No entries in this collection yet.</div>`}
+            </div>
+          </div>
+        `);
+        document.getElementById('ce-done')?.addEventListener('click', closeSheet);
+        document.getElementById('ce-add')?.addEventListener('click', () => {
+          const val = document.getElementById('ce-input').value.trim();
+          if (!val) return;
+          addEntry({ text: val, type: 'note', date: todayStr(), collectionId: col.id });
+          render();
+          openCollectionEntriesSheet(col.id);
+        });
+      }
+
+      function openHashtagsSheet() {
+        const tags = getAllTags(ui.tagSort);
+        openSheet(`
+          <div style="display:flex;flex-direction:column;gap:12px">
+            <div style="display:flex;align-items:center;justify-content:space-between">
+              <h2 style="margin:0;font-size:17px;font-weight:750"># Hashtags (${tags.length})</h2>
+              <div style="display:flex;gap:8px;align-items:center">
+                <button type="button" id="ts-sort" class="today-chip">${ui.tagSort === 'count' ? 'Most Used' : 'A-Z'}</button>
+                <button type="button" id="ts-done" style="font-weight:700;color:var(--accent)">Done</button>
+              </div>
+            </div>
+            ${tags.length
+              ? `<div class="tag-cloud">${tags.map(t => `<button type="button" class="tag-cloud-pill" data-open-tag="${escapeHtml(t.display)}">#${escapeHtml(t.display)} <span class="tag-cloud-count">${t.count}</span></button>`).join('')}</div>`
+              : `<div class="empty-state">Add #tags to any entry to group them here.</div>`
+            }
+          </div>
+        `);
+        document.getElementById('ts-done')?.addEventListener('click', closeSheet);
+        document.getElementById('ts-sort')?.addEventListener('click', () => { ui.tagSort = ui.tagSort === 'count' ? 'name' : 'count'; openHashtagsSheet(); });
+        sheetBody.querySelectorAll('[data-open-tag]').forEach(b => b.addEventListener('click', () => openTagViewSheet(b.dataset.openTag)));
+      }
+
+      function openTagViewSheet(tagDisplay) {
+        const key = tagDisplay.toLowerCase();
+        const list = getActiveEntries().filter(e => extractTags(e.text).some(t => t.toLowerCase() === key));
+        openSheet(`
+          <div style="display:flex;flex-direction:column;gap:11px">
+            <div style="display:flex;align-items:center;justify-content:space-between">
+              <h2 style="margin:0;font-size:17px;font-weight:750;color:var(--tag-ink)">#${escapeHtml(tagDisplay)} (${list.length})</h2>
+              <button type="button" id="tv-done" style="font-weight:700;color:var(--accent)">Done</button>
+            </div>
+            <div style="display:flex;gap:6px">
+              <input type="text" id="tv-input" class="text-input" placeholder="Log new entry with #${escapeHtml(tagDisplay)}..." />
+              <button type="button" id="tv-add" class="btn btn-primary">Add</button>
+            </div>
+            <div class="entries-list">
+              ${list.length ? list.map(e => renderEntryRow(e, { showDate: true, showStage: true })).join('') : `<div class="empty-state">No entries found.</div>`}
+            </div>
+          </div>
+        `);
+        document.getElementById('tv-done')?.addEventListener('click', closeSheet);
+        document.getElementById('tv-add')?.addEventListener('click', () => {
+          const val = document.getElementById('tv-input').value.trim();
+          if (!val) return;
+          const text = val.toLowerCase().includes('#' + key) ? val : `${val} #${tagDisplay}`;
+          addEntry({ text, type: 'note', date: todayStr() });
+          render();
+          openTagViewSheet(tagDisplay);
+        });
+      }
+
+      function openRadarSheet() {
+        const today = todayStr();
+        const stalled = getStalledTasks();
+        openSheet(`
+          <div style="display:flex;flex-direction:column;gap:11px">
+            <div style="display:flex;align-items:center;justify-content:space-between">
+              <div><h2 style="margin:0;font-size:17px;font-weight:750">Procrastination Radar (${stalled.length})</h2><p style="margin:2px 0 0;font-size:12px;color:var(--ink-muted)">Open tasks migrated 2+ times</p></div>
+              <button type="button" id="rad-done" style="font-weight:700;color:var(--accent)">Done</button>
+            </div>
+            ${stalled.length
+              ? stalled.map(t => {
+                  const orig = t.originDate || t.date || String(t.createdAt).slice(0, 10);
+                  const days = Math.max(0, diffDays(orig, today));
+                  const tone = days >= 30 ? 'urgent' : 'amber';
+                  const onToday = t.date === today;
+                  return `
+                    <div class="inbox-card">
+                      <div style="font-size:14.5px;font-weight:600">${escapeHtml(t.text)}</div>
+                      <div class="entry-meta-row" style="margin-top:6px">
+                        <span class="pending-badge ${tone}">Since ${escapeHtml(orig)} · ${formatAge(orig, today)} · Migrated ${t.migrateCount}×</span>
+                        ${t.date ? `<span class="meta-tag">${formatDateFull(t.date)}</span>` : ''}
+                      </div>
+                      <div style="display:grid;grid-template-columns:1.2fr 0.9fr 0.9fr;gap:6px;margin-top:9px;padding-top:8px;border-top:1px solid var(--border-soft)">
+                        ${onToday
+                          ? `<button type="button" class="inbox-btn" style="background:var(--sage-soft);color:var(--sage)" data-rad-jump="1">On Today ✓</button>`
+                          : `<button type="button" class="inbox-btn" style="background:var(--accent-soft);color:var(--accent)" data-rad-today="${t.id}">→ Today</button>`
+                        }
+                        <button type="button" class="inbox-btn" style="background:var(--bg-subtle);color:var(--ink)" data-rad-edit="${t.id}">Edit</button>
+                        <button type="button" class="inbox-btn" style="background:var(--bg-subtle);color:var(--ink-sec)" data-rad-drop="${t.id}">Drop —</button>
+                      </div>
+                    </div>
+                  `;
+                }).join('')
+              : `<div class="empty-state"><div class="empty-icon" style="color:var(--sage)">✓</div><div>Zero stalled tasks!</div></div>`
+            }
+          </div>
+        `);
+        document.getElementById('rad-done')?.addEventListener('click', closeSheet);
+        sheetBody.querySelectorAll('[data-rad-jump]').forEach(b => b.addEventListener('click', () => { closeSheet(); ui.selectedDate = today; ui.tab = 'daily'; render(); }));
+        sheetBody.querySelectorAll('[data-rad-today]').forEach(b => b.addEventListener('click', () => { migrateTaskToDate(b.dataset.radToday, today, false); openRadarSheet(); }));
+        sheetBody.querySelectorAll('[data-rad-edit]').forEach(b => b.addEventListener('click', () => openEntrySheet(b.dataset.radEdit)));
+        sheetBody.querySelectorAll('[data-rad-drop]').forEach(b => b.addEventListener('click', () => { dropEntry(b.dataset.radDrop); openRadarSheet(); }));
+      }
+
+      function openKnowledgeSheet(stage = 'raw') {
+        const active = getActiveEntries();
+        const r = active.filter(e => e.stage === 'raw').length;
+        const l = active.filter(e => e.stage === 'learning').length;
+        const d = active.filter(e => e.stage === 'distilled').length;
+        const list = active.filter(e => e.stage === stage);
+        openSheet(`
+          <div style="display:flex;flex-direction:column;gap:11px">
+            <div style="display:flex;align-items:center;justify-content:space-between">
+              <h2 style="margin:0;font-size:17px;font-weight:750">Distillation Funnel</h2>
+              <button type="button" id="kn-done" style="font-weight:700;color:var(--accent)">Done</button>
+            </div>
+            <div class="segmented segmented-3" style="margin-bottom:0">
+              <button type="button" class="seg-btn ${stage === 'raw' ? 'active' : ''}" data-kstage="raw">Raw (${r})</button>
+              <button type="button" class="seg-btn ${stage === 'learning' ? 'active' : ''}" data-kstage="learning">Learn (${l})</button>
+              <button type="button" class="seg-btn ${stage === 'distilled' ? 'active' : ''}" data-kstage="distilled">Distill (${d})</button>
+            </div>
+            <div class="entries-list">
+              ${list.length ? list.map(e => renderEntryRow(e, { showDate: true, showStage: true })).join('') : `<div class="empty-state">No items at this stage.</div>`}
+            </div>
+          </div>
+        `);
+        document.getElementById('kn-done')?.addEventListener('click', closeSheet);
+        sheetBody.querySelectorAll('[data-kstage]').forEach(b => b.addEventListener('click', () => openKnowledgeSheet(b.dataset.kstage)));
+      }
+
+      function openReflectionsSheet() {
+        const refs = Object.entries(state.reflections).sort(([a], [b]) => b.localeCompare(a));
+        openSheet(`
+          <div style="display:flex;flex-direction:column;gap:11px">
+            <div style="display:flex;align-items:center;justify-content:space-between">
+              <h2 style="margin:0;font-size:17px;font-weight:750">Evening Reflections (${refs.length})</h2>
+              <button type="button" id="rf-done" style="font-weight:700;color:var(--accent)">Done</button>
+            </div>
+            ${refs.length
+              ? refs.map(([d, r]) => `
+                  <div class="card">
+                    <div style="font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--ink-muted);margin-bottom:5px">${formatDateWithDay(d)}</div>
+                    ${r.friction ? `<div style="font-size:13px;margin-bottom:4px"><strong style="color:var(--accent)">Friction:</strong> ${escapeHtml(r.friction)}</div>` : ''}
+                    ${r.win ? `<div style="font-size:13px"><strong style="color:var(--sage)">Win:</strong> ${escapeHtml(r.win)}</div>` : ''}
+                  </div>
+                `).join('')
+              : `<div class="empty-state">Use Evening Check-in on Daily Log to build your reflection history.</div>`
+            }
+          </div>
+        `);
+        document.getElementById('rf-done')?.addEventListener('click', closeSheet);
+      }
+
+      function openArchiveSheet(tab = 'dropped') {
+        const dropped = getDroppedEntries();
+        const trashed = getTrashedEntries();
+        let armed = false;
+
+        const listHtml = tab === 'dropped'
+          ? (dropped.length ? dropped.map(e => {
+              const orig = e.originDate || e.date || String(e.createdAt).slice(0, 10);
+              const col = e.collectionId ? getCollection(e.collectionId) : null;
+              return `
+                <div class="inbox-card">
+                  <div class="entry-text cancelled">${escapeHtml(e.text)}</div>
+                  <div class="entry-meta-row" style="margin-top:6px">
+                    <span class="meta-tag">Since ${escapeHtml(orig)}</span>
+                    ${col ? `<span class="meta-tag">${escapeHtml(col.title)}</span>` : ''}
+                    ${e.migrateCount ? `<span class="meta-tag">Migrated ${e.migrateCount}×</span>` : ''}
+                  </div>
+                  <div style="display:grid;grid-template-columns:1.2fr 0.9fr auto;gap:6px;margin-top:9px;padding-top:8px;border-top:1px solid var(--border-soft)">
+                    <button type="button" class="inbox-btn" style="background:var(--sage-soft);color:var(--sage)" data-arc-today="${e.id}">Restore to Today</button>
+                    <button type="button" class="inbox-btn" style="background:var(--bg-subtle);color:var(--ink)" data-arc-reopen="${e.id}">Reopen</button>
+                    <button type="button" class="inbox-btn" style="background:var(--accent-soft);color:var(--accent)" data-arc-trash="${e.id}">Trash</button>
+                  </div>
+                </div>
+              `;
+            }).join('') : `<div class="empty-state">No dropped (—) items yet.</div>`)
+          : (trashed.length ? `
+              <button type="button" id="arc-empty-btn" class="btn btn-danger btn-full" style="margin-bottom:8px">Empty Trash (${trashed.length})</button>
+              ${trashed.map(e => `
+                <div class="inbox-card">
+                  <div class="entry-text">${escapeHtml(e.text)}</div>
+                  <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:9px;padding-top:8px;border-top:1px solid var(--border-soft)">
+                    <button type="button" class="inbox-btn" style="background:var(--sage-soft);color:var(--sage)" data-tr-restore="${e.id}">Restore</button>
+                    <button type="button" class="inbox-btn" style="background:var(--accent-soft);color:var(--accent)" data-tr-perm="${e.id}">Delete Forever</button>
+                  </div>
+                </div>
+              `).join('')}
+            ` : `<div class="empty-state">Trash is empty.</div>`);
+
+        openSheet(`
+          <div style="display:flex;flex-direction:column;gap:11px">
+            <div style="display:flex;align-items:center;justify-content:space-between">
+              <h2 style="margin:0;font-size:17px;font-weight:750">Dropped &amp; Trash</h2>
+              <button type="button" id="arc-done" style="font-weight:700;color:var(--accent)">Done</button>
+            </div>
+            <div class="segmented" style="margin-bottom:0">
+              <button type="button" class="seg-btn ${tab === 'dropped' ? 'active' : ''}" data-atab="dropped">Dropped — (${dropped.length})</button>
+              <button type="button" class="seg-btn ${tab === 'trash' ? 'active' : ''}" data-atab="trash">Trash (${trashed.length})</button>
+            </div>
+            ${listHtml}
+          </div>
+        `);
+
+        document.getElementById('arc-done')?.addEventListener('click', closeSheet);
+        sheetBody.querySelectorAll('[data-atab]').forEach(b => b.addEventListener('click', () => openArchiveSheet(b.dataset.atab)));
+        sheetBody.querySelectorAll('[data-arc-today]').forEach(b => b.addEventListener('click', () => {
+          updateEntry(b.dataset.arcToday, { status: 'open', type: 'task', date: todayStr() });
+          render(); openArchiveSheet('dropped'); showToast('Restored to Today');
+        }));
+        sheetBody.querySelectorAll('[data-arc-reopen]').forEach(b => b.addEventListener('click', () => {
+          updateEntry(b.dataset.arcReopen, { status: 'open' });
+          render(); openArchiveSheet('dropped'); showToast('Reopened');
+        }));
+        sheetBody.querySelectorAll('[data-arc-trash]').forEach(b => b.addEventListener('click', () => {
+          softDeleteEntry(b.dataset.arcTrash); openArchiveSheet('dropped');
+        }));
+        sheetBody.querySelectorAll('[data-tr-restore]').forEach(b => b.addEventListener('click', () => {
+          updateEntry(b.dataset.trRestore, { deleted: false, deletedAt: null });
+          render(); openArchiveSheet('trash'); showToast('Restored from Trash');
+        }));
+        sheetBody.querySelectorAll('[data-tr-perm]').forEach(b => b.addEventListener('click', () => {
+          state.entries = state.entries.filter(x => x.id !== b.dataset.trPerm);
+          saveState(true); render(); openArchiveSheet('trash'); showToast('Deleted forever');
+        }));
+        document.getElementById('arc-empty-btn')?.addEventListener('click', ev => {
+          if (!armed) {
+            armed = true;
+            ev.currentTarget.textContent = 'Tap again to permanently Empty Trash';
+            return;
+          }
+          state.entries = state.entries.filter(x => !x.deleted);
+          saveState(true); render(); openArchiveSheet('trash'); showToast('Trash emptied');
+        });
+      }
+
+      function openAiReviewSheet() {
+        const today = todayStr();
+        const scoped = getEntriesInRange(ui.insightsRange);
+        const active = getActiveEntries();
+        const rangeLabel = ui.insightsRange === '7d' ? 'Last 7 Days' : ui.insightsRange === '30d' ? 'Last 30 Days' : 'All Time';
+        const domLines = state.domains.map(d => {
+          const cnt = scoped.filter(e => getEntryDomain(e)?.id === d.id).length;
+          const pct = scoped.length ? Math.round((cnt / scoped.length) * 100) : 0;
+          return `- ${d.name} (${d.zh || ''}): ${pct}% (${cnt} entries)`;
+        }).join('\n');
+        const stalled = getStalledTasks();
+        const dropped = getDroppedEntries().slice(0, 15);
+        const distilled = active.filter(e => e.stage === 'distilled').slice(0, 12);
+        const refs = Object.entries(state.reflections).sort(([a], [b]) => b.localeCompare(a)).slice(0, 14);
+
+        const packet = [
+          `Act as my personal Chief of Staff & Self-Awareness Coach ("God's-Eye View").`,
+          `Review my Dot & Ink Bullet Journal data for [${rangeLabel}] (as of ${today}) and give me:`,
+          `1. Life Domain Attention Audit (over-indexed vs neglected areas)`,
+          `2. Procrastination & Dropped Patterns (spot fake goals & friction)`,
+          `3. Energy Leaks & Strengths from Evening Check-ins`,
+          `4. Updated Personal User Manual & 5-point Daily SOP`,
+          ``,
+          `=== 1. LIFE DOMAIN ATTENTION ===`,
+          domLines,
+          ``,
+          `=== 2. PROCRASTINATION RADAR (${stalled.length}) ===`,
+          stalled.length ? stalled.map(t => `- [Since ${t.originDate} · ${formatAge(t.originDate, today)} · Migrated ${t.migrateCount}×] ${t.text}`).join('\n') : '- None',
+          ``,
+          `=== 3. RECENTLY DROPPED (—) PATTERNS (${dropped.length}) ===`,
+          dropped.length ? dropped.map(d => `- [— Dropped · Since ${d.originDate} · Migrated ${d.migrateCount}×] ${d.text}`).join('\n') : '- None',
+          ``,
+          `=== 4. DISTILLED KNOWLEDGE (${distilled.length}) ===`,
+          distilled.length ? distilled.map(k => `- ${k.text}${k.detail ? ' | ' + k.detail.replace(/\n/g, ' ') : ''}`).join('\n') : '- None',
+          ``,
+          `=== 5. EVENING REFLECTIONS (${refs.length}) ===`,
+          refs.length ? refs.map(([dt, r]) => `- ${dt}: Friction="${r.friction || ''}" | Win="${r.win || ''}"`).join('\n') : '- None'
+        ].join('\n');
+
+        openSheet(`
+          <div style="display:flex;flex-direction:column;gap:11px">
+            <div style="display:flex;align-items:center;justify-content:space-between">
+              <h2 style="margin:0;font-size:17px;font-weight:750">✦ AI Review Packet</h2>
+              <button type="button" id="ai-done" style="font-weight:700;color:var(--accent)">Done</button>
+            </div>
+            <p style="margin:0;font-size:12.5px;color:var(--ink-muted)">Copy this structured packet and paste it into Gemini to update your Personal User Manual &amp; SOP.</p>
+            <pre class="code-pre" id="ai-packet-pre">${escapeHtml(packet)}</pre>
+            <button type="button" id="ai-copy-btn" class="btn btn-primary btn-full">Copy Packet</button>
+          </div>
+        `);
+        document.getElementById('ai-done')?.addEventListener('click', closeSheet);
+        document.getElementById('ai-copy-btn')?.addEventListener('click', () => {
+          copyTextSafe(packet);
+          showToast('AI Review Packet copied!');
+        });
+      }
+
+      function openQuickAddModal({ date = null, futureMonth = null, title = 'Quick Add' }) {
+        openSheet(`
+          <div style="display:flex;flex-direction:column;gap:11px">
+            <div style="display:flex;align-items:center;justify-content:space-between">
+              <h2 style="margin:0;font-size:17px;font-weight:750">${escapeHtml(title)}</h2>
+              <button type="button" id="qa-cancel" style="font-weight:700;color:var(--ink-muted)">Cancel</button>
+            </div>
+            <input type="text" id="qa-text" class="text-input" placeholder="Write task, event, or note..." />
+            <select id="qa-type" class="select-input">
+              <option value="task">• Task</option>
+              <option value="event">○ Event</option>
+              <option value="note">– Note</option>
+            </select>
+            <button type="button" id="qa-save" class="btn btn-primary btn-full">Add Entry</button>
+          </div>
+        `);
+        document.getElementById('qa-cancel')?.addEventListener('click', closeSheet);
+        document.getElementById('qa-save')?.addEventListener('click', () => {
+          const text = document.getElementById('qa-text').value.trim();
+          if (!text) return;
+          addEntry({ text, type: document.getElementById('qa-type').value, date, futureMonth, originDate: date || todayStr() });
+          closeSheet(); render(); showToast('Added');
+        });
+      }
+
+      /* ================= 14. GLOBAL SEARCH & SETTINGS ================= */
+      function openSearchSheet() {
+        openSheet(`
+          <div style="display:flex;flex-direction:column;gap:11px">
+            <div style="display:flex;align-items:center;justify-content:space-between">
+              <h2 style="margin:0;font-size:17px;font-weight:750">Global Search</h2>
+              <button type="button" id="sr-done" style="font-weight:700;color:var(--accent)">Done</button>
+            </div>
+            <input type="text" id="sr-input" class="text-input" placeholder="Search titles, detail notes, #tags, collections..." autofocus />
+            <div id="sr-results" class="entries-list"></div>
+          </div>
+        `);
+        document.getElementById('sr-done')?.addEventListener('click', closeSheet);
+        const inp = document.getElementById('sr-input');
+        const res = document.getElementById('sr-results');
+        const run = () => {
+          const q = inp.value.trim().toLowerCase();
+          if (!q) { res.innerHTML = `<div style="font-size:12.5px;color:var(--ink-muted);text-align:center;padding:16px">Type to search across all dates &amp; collections.</div>`; return; }
+          const hits = getActiveEntries().filter(e => {
+            const col = e.collectionId ? getCollection(e.collectionId)?.title || '' : '';
+            return e.text.toLowerCase().includes(q) || (e.detail || '').toLowerCase().includes(q) || col.toLowerCase().includes(q);
+          }).slice(0, 40);
+          res.innerHTML = hits.length ? hits.map(e => renderEntryRow(e, { showDate: true, showStage: true })).join('') : `<div class="empty-state">No matches found.</div>`;
+        };
+        inp.addEventListener('input', run);
+        run();
+      }
+
+      async function pushToDrive(silent = false) {
+        if (!state.settings.syncUrl) { if (!silent) showToast('Enter Apps Script URL first'); return; }
+        try {
+          const res = await fetch(state.settings.syncUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ token: state.settings.syncToken || '', data: state })
+          });
+          const json = await res.json();
+          if (json && json.ok) {
+            state.settings.lastSync = new Date().toISOString();
+            saveState(false);
+            if (!silent) showToast('Pushed to Google Drive ✓');
+          } else if (!silent) showToast('Sync failed: ' + (json.error || 'Error'));
+        } catch (err) {
+          if (!silent) showToast('Network error pushing to Drive');
+        }
+      }
+
+      async function pullFromDrive() {
+        if (!state.settings.syncUrl) { showToast('Enter Apps Script URL first'); return; }
+        try {
+          const sep = state.settings.syncUrl.includes('?') ? '&' : '?';
+          const url = state.settings.syncToken ? `${state.settings.syncUrl}${sep}token=${encodeURIComponent(state.settings.syncToken)}` : state.settings.syncUrl;
+          const res = await fetch(url);
+          const json = await res.json();
+          if (json && json.ok && json.data) {
+            state = normalizeState(json.data);
+            state.settings.lastSync = new Date().toISOString();
+            saveState(false); applyTheme(); render();
+            showToast('Pulled from Google Drive ✓');
+          } else showToast('No backup found on Drive yet');
+        } catch (err) {
+          showToast('Network error pulling from Drive');
+        }
+      }
+
+      function openSettingsSheet() {
+        const s = state.settings;
+        const shortcutUrl = `${location.origin}${location.pathname}?capture=[Dictated Text]&type=inbox`;
+        openSheet(`
+          <div style="display:flex;flex-direction:column;gap:13px">
+            <div style="display:flex;align-items:center;justify-content:space-between">
+              <h2 style="margin:0;font-size:17px;font-weight:750">Settings</h2>
+              <button type="button" id="st-done" style="font-weight:700;color:var(--accent)">Done</button>
+            </div>
+
+            <div class="card">
+              <p class="section-label">Appearance</p>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+                <button type="button" id="st-dark" class="btn btn-subtle">${s.dark ? '☀ Light Mode' : '🌙 Dark Mode'}</button>
+                <button type="button" id="st-grid" class="btn btn-subtle">${s.dotGrid ? 'Grid: On' : 'Grid: Off'}</button>
+              </div>
+            </div>
+
+            <div class="card">
+              <p class="section-label">Life Domains Manager</p>
+              <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:8px">
+                ${state.domains.map(d => `
+                  <div style="display:flex;gap:6px;align-items:center">
+                    <span class="col-dot" style="background:${getPalette(d.colorId).ink}"></span>
+                    <input type="text" class="text-input" style="padding:6px 8px;font-size:13px" data-dom-name="${d.id}" value="${escapeHtml(d.name)}" />
+                    <input type="text" class="text-input" style="padding:6px 8px;font-size:13px;max-width:92px" data-dom-zh="${d.id}" value="${escapeHtml(d.zh || '')}" />
+                  </div>
+                `).join('')}
+              </div>
+              <button type="button" id="st-add-dom" class="btn btn-subtle btn-full" style="min-height:36px">+ Add Life Domain</button>
+            </div>
+
+            <div class="card">
+              <p class="section-label">Google Drive Sync (Apps Script)</p>
+              <input type="url" id="st-sync-url" class="text-input" style="margin-bottom:7px" placeholder="https://script.google.com/macros/s/.../exec" value="${escapeHtml(s.syncUrl || '')}" />
+              <input type="password" id="st-sync-tok" class="text-input" style="margin-bottom:8px" placeholder="Optional Secret Token" value="${escapeHtml(s.syncToken || '')}" />
+              <label style="display:flex;align-items:center;gap:8px;font-size:13px;margin-bottom:9px">
+                <input type="checkbox" id="st-autosync" ${s.autoSync ? 'checked' : ''} /> Enable Auto-Sync on changes
+              </label>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:8px">
+                <button type="button" id="st-push" class="btn btn-primary">Push to Drive</button>
+                <button type="button" id="st-pull" class="btn btn-subtle">Pull from Drive</button>
+              </div>
+              ${s.lastSync ? `<div style="font-size:11px;color:var(--ink-muted);margin-bottom:8px">Last sync: ${escapeHtml(s.lastSync.slice(0, 19).replace('T', ' '))}</div>` : ''}
+              <details>
+                <summary style="font-size:12.5px;font-weight:700;color:var(--accent);cursor:pointer">View 2-Minute Google Apps Script Code</summary>
+                <pre class="code-pre" style="margin-top:8px">${escapeHtml(APPS_SCRIPT_CODE)}</pre>
+                <button type="button" id="st-copy-gas" class="btn btn-subtle btn-full" style="margin-top:6px">Copy Apps Script Code</button>
+              </details>
+            </div>
+
+            <div class="card">
+              <p class="section-label">Apple Shortcuts Quick Capture</p>
+              <p style="margin:0 0 6px;font-size:12px;color:var(--ink-sec)">Create a Shortcut: 1) Dictate Text → 2) URL Encode → 3) Open URL:</p>
+              <pre class="code-pre" style="margin:0 0 7px">${escapeHtml(shortcutUrl)}</pre>
+              <button type="button" id="st-copy-sc" class="btn btn-subtle btn-full">Copy Shortcut URL Template</button>
+            </div>
+
+            <div class="card">
+              <p class="section-label">Local Backup &amp; Restore</p>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:7px">
+                <button type="button" id="st-exp-json" class="btn btn-subtle">Export JSON</button>
+                <button type="button" id="st-exp-md" class="btn btn-subtle">Export Markdown</button>
+              </div>
+              <label class="btn btn-subtle btn-full" style="cursor:pointer">
+                Import JSON Backup
+                <input type="file" id="st-imp-file" accept=".json,application/json" style="display:none" />
+              </label>
+            </div>
+
+            <div class="card">
+              <p class="section-label">Install on iPhone</p>
+              <p style="margin:0;font-size:12.5px;color:var(--ink-sec)">Open your GitHub Pages URL in Safari → tap <strong>Share</strong> → <strong>Add to Home Screen</strong>. Always launch from the Home Screen icon for full-screen mode and protected storage.</p>
+            </div>
+          </div>
+        `);
+
+        const saveSyncFields = () => {
+          state.settings.syncUrl = document.getElementById('st-sync-url').value.trim();
+          state.settings.syncToken = document.getElementById('st-sync-tok').value.trim();
+          state.settings.autoSync = document.getElementById('st-autosync').checked;
+          sheetBody.querySelectorAll('[data-dom-name]').forEach(inp => {
+            const d = getDomain(inp.dataset.domName);
+            if (d && inp.value.trim()) d.name = inp.value.trim();
+          });
+          sheetBody.querySelectorAll('[data-dom-zh]').forEach(inp => {
+            const d = getDomain(inp.dataset.domZh);
+            if (d) d.zh = inp.value.trim();
+          });
+          saveState(false);
+        };
+
+        document.getElementById('st-done')?.addEventListener('click', () => { saveSyncFields(); closeSheet(); render(); });
+        document.getElementById('st-dark')?.addEventListener('click', () => { state.settings.dark = !state.settings.dark; saveState(true); applyTheme(); openSettingsSheet(); });
+        document.getElementById('st-grid')?.addEventListener('click', () => { state.settings.dotGrid = !state.settings.dotGrid; saveState(true); applyTheme(); openSettingsSheet(); });
+        document.getElementById('st-add-dom')?.addEventListener('click', () => {
+          saveSyncFields();
+          const pal = PALETTE[state.domains.length % PALETTE.length];
+          state.domains.push({ id: genId(), name: 'New Domain', zh: '', colorId: pal.id });
+          saveState(true); openSettingsSheet();
+        });
+        document.getElementById('st-push')?.addEventListener('click', () => { saveSyncFields(); pushToDrive(false); });
+        document.getElementById('st-pull')?.addEventListener('click', () => { saveSyncFields(); pullFromDrive(); });
+        document.getElementById('st-copy-gas')?.addEventListener('click', () => { copyTextSafe(APPS_SCRIPT_CODE); showToast('Apps Script copied'); });
+        document.getElementById('st-copy-sc')?.addEventListener('click', () => { copyTextSafe(shortcutUrl); showToast('Shortcut URL copied'); });
+        document.getElementById('st-exp-json')?.addEventListener('click', () => {
+          const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+          const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `dot-and-ink-${todayStr()}.json`; a.click();
+        });
+        document.getElementById('st-exp-md')?.addEventListener('click', () => {
+          const md = `# Dot & Ink Export (${todayStr()})\n\n` + getActiveEntries().map(e => `- [${e.status === 'done' ? 'x' : ' '}] (${e.date || 'Unscheduled'}) ${e.text}${e.detail ? '\n  ' + e.detail : ''}`).join('\n');
+          const blob = new Blob([md], { type: 'text/markdown' });
+          const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `dot-and-ink-${todayStr()}.md`; a.click();
+        });
+        document.getElementById('st-imp-file')?.addEventListener('change', ev => {
+          const file = ev.target.files && ev.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            try {
+              state = normalizeState(JSON.parse(reader.result));
+              saveState(true); applyTheme(); closeSheet(); render(); showToast('Backup imported ✓');
+            } catch (err) { showToast('Invalid JSON file'); }
+          };
+          reader.readAsText(file);
+        });
+      }
+
+      /* ================= 15. QUICK CAPTURE BAR LOGIC ================= */
+      function updateCaptureUI() {
+        const show = ui.tab === 'daily' || ui.tab === 'inbox';
+        captureWrap.classList.toggle('hidden', !show);
+        if (ui.tab === 'inbox') ui.capType = 'spark';
+        captureWrap.querySelectorAll('[data-cap-type]').forEach(b => b.classList.toggle('active', b.dataset.capType === ui.capType));
+        document.getElementById('cap-prio-btn').classList.toggle('prio-on', ui.capPriority);
+        const col = ui.capCollectionId ? getCollection(ui.capCollectionId) : null;
+        document.getElementById('cap-col-btn').textContent = col ? `Folder: ${col.title}` : 'Folder: None';
+      }
+
+      function submitCapture() {
+        let raw = captureInput.value.trim();
+        if (!raw) return;
+        let type = ui.capType;
+        let prio = ui.capPriority;
+        if (raw.startsWith('* ')) { prio = true; raw = raw.slice(2).trim(); }
+        if (raw.startsWith('. ')) { type = 'task'; raw = raw.slice(2).trim(); }
+        else if (raw.startsWith('o ')) { type = 'event'; raw = raw.slice(2).trim(); }
+        else if (raw.startsWith('- ')) { type = 'note'; raw = raw.slice(2).trim(); }
+        else if (raw.startsWith('~ ')) { type = 'spark'; raw = raw.slice(2).trim(); }
+        if (!raw) return;
+
+        const isSparkInbox = type === 'spark' && !ui.capCollectionId;
+        addEntry({
+          text: raw, type, priority: prio,
+          date: isSparkInbox ? null : ui.selectedDate,
+          originDate: todayStr(),
+          collectionId: ui.capCollectionId
+        });
+        captureInput.value = '';
+        ui.capPriority = false;
+        tagAcTray.classList.remove('open');
+        render();
+      }
+
+      captureWrap.querySelectorAll('[data-cap-type]').forEach(b => b.addEventListener('click', () => { ui.capType = b.dataset.capType; updateCaptureUI(); captureInput.focus(); }));
+      document.getElementById('cap-prio-btn').addEventListener('click', () => { ui.capPriority = !ui.capPriority; updateCaptureUI(); });
+      document.getElementById('cap-hash-btn').addEventListener('click', () => {
+        captureInput.value = (captureInput.value ? captureInput.value + ' #' : '#');
+        captureInput.focus();
+        captureInput.dispatchEvent(new Event('input'));
+      });
+      document.getElementById('cap-col-btn').addEventListener('click', () => {
+        openSheet(`
+          <div style="display:flex;flex-direction:column;gap:9px">
+            <div style="display:flex;align-items:center;justify-content:space-between">
+              <h2 style="margin:0;font-size:16.5px;font-weight:750">Quick Collection</h2>
+              <button type="button" id="qc-done" style="font-weight:700;color:var(--accent)">Done</button>
+            </div>
+            <button type="button" class="btn btn-subtle btn-full" data-qc-pick="">None (No Collection)</button>
+            ${state.collections.map(c => `<button type="button" class="btn btn-subtle btn-full" style="justify-content:flex-start" data-qc-pick="${c.id}"><span class="col-dot" style="background:${getPalette(c.colorId).ink}"></span>${escapeHtml(c.title)}</button>`).join('')}
+          </div>
+        `);
+        document.getElementById('qc-done')?.addEventListener('click', closeSheet);
+        sheetBody.querySelectorAll('[data-qc-pick]').forEach(b => b.addEventListener('click', () => {
+          ui.capCollectionId = b.dataset.qcPick || null;
+          closeSheet(); updateCaptureUI();
+        }));
+      });
+      document.getElementById('capture-send').addEventListener('click', submitCapture);
+      captureInput.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); submitCapture(); } });
+      captureInput.addEventListener('input', () => {
+        const m = captureInput.value.match(/#([\p{L}\p{N}_-]*)$/u);
+        if (!m) { tagAcTray.classList.remove('open'); return; }
+        const q = m[1].toLowerCase();
+        const matches = getAllTags('count').filter(t => t.key.startsWith(q)).slice(0, 8);
+        if (!matches.length) { tagAcTray.classList.remove('open'); return; }
+        tagAcTray.innerHTML = matches.map(t => `<button type="button" class="ac-pill" data-ac="${escapeHtml(t.display)}">#${escapeHtml(t.display)}</button>`).join('');
+        tagAcTray.classList.add('open');
+        tagAcTray.querySelectorAll('[data-ac]').forEach(b => b.addEventListener('click', () => {
+          captureInput.value = captureInput.value.replace(/#[\p{L}\p{N}_-]*$/u, `#${b.dataset.ac} `);
+          tagAcTray.classList.remove('open');
+          captureInput.focus();
+        }));
+      });
+
+      /* ================= 16. GLOBAL DELEGATED EVENTS ================= */
+      document.addEventListener('click', e => {
+        const tagEl = e.target.closest('[data-click-tag]');
+        if (tagEl) { e.stopPropagation(); openTagViewSheet(tagEl.dataset.clickTag); return; }
+
+        const bulBtn = e.target.closest('[data-toggle-bullet]');
+        if (bulBtn) {
+          const item = state.entries.find(x => x.id === bulBtn.dataset.toggleBullet);
+          if (item && (item.type === 'task' || item.type === 'event')) {
+            item.status = item.status === 'done' ? 'open' : 'done';
+            saveState(true); render();
+          }
+          return;
+        }
+
+        const openEl = e.target.closest('[data-open-entry]');
+        if (openEl) { openEntrySheet(openEl.dataset.openEntry); return; }
+
+        const qtBtn = e.target.closest('[data-quick-today]');
+        if (qtBtn) { migrateTaskToDate(qtBtn.dataset.quickToday, todayStr(), false); return; }
+      });
+
+      document.querySelectorAll('[data-tab]').forEach(btn => btn.addEventListener('click', () => {
+        ui.tab = btn.dataset.tab;
+        if (ui.tab === 'daily' && ui.capType === 'spark') ui.capType = 'task';
+        render();
+      }));
+      document.getElementById('btn-search').addEventListener('click', openSearchSheet);
+      document.getElementById('btn-settings').addEventListener('click', openSettingsSheet);
+
+      /* ================= 17. URL PARAM QUICK CAPTURE & BOOT ================= */
+      function handleUrlCapture() {
+        try {
+          const params = new URLSearchParams(location.search);
+          const text = params.get('capture');
+          if (!text || !text.trim()) return;
+          const typeParam = params.get('type');
+          const colParam = params.get('collection');
+          const col = colParam ? state.collections.find(c => c.id === colParam || c.title.toLowerCase() === colParam.toLowerCase()) : null;
+          const isInbox = typeParam === 'inbox' || typeParam === 'spark';
+          addEntry({
+            text: text.trim(),
+            type: isInbox ? 'spark' : 'task',
+            date: isInbox ? null : todayStr(),
+            originDate: todayStr(),
+            collectionId: col ? col.id : null
+          });
+          if (isInbox) ui.tab = 'inbox';
+          history.replaceState({}, '', location.pathname);
+          showToast('Captured from Shortcut ✓');
+        } catch (e) {}
+      }
+
+      function render() {
+        document.querySelectorAll('[data-tab]').forEach(b => b.classList.toggle('active', b.dataset.tab === ui.tab));
+        const inbCnt = getInboxEntries().length;
+        inboxBadge.textContent = String(inbCnt);
+        inboxBadge.style.display = inbCnt > 0 ? 'inline-flex' : 'none';
+        updateCaptureUI();
+        if (ui.tab === 'daily') renderDaily();
+        else if (ui.tab === 'inbox') renderInbox();
+        else if (ui.tab === 'plan') renderPlan();
+        else if (ui.tab === 'index') renderIndex();
+        else if (ui.tab === 'insights') renderInsights();
+      }
+
+      applyTheme();
+      handleUrlCapture();
+      render();
+    })();
+  </script>
+</body>
+</html>
